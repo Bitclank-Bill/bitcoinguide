@@ -170,13 +170,10 @@ try {
 
   // 3. A PDF guide, from its link on the Literature page.
   await page.goto(`${ORIGIN}/literature`);
-  const link = page.locator('a[href="/guides/Understanding_Money.pdf"]').first();
-  let bytes;
-  if (await link.count()) {
-    const [download] = await Promise.all([page.waitForEvent("download", { timeout: 8000 }).catch(() => null), link.click({ modifiers: [] }).catch(() => {})]);
-    if (download) bytes = readFileSync(await download.path());
-  }
-  if (!bytes) bytes = Buffer.from(await (await page.request.get(`${ORIGIN}/guides/Understanding_Money.pdf`)).body());
+  await page.locator("#evolution-of-money button", { hasText: "View" }).click();
+  await page.waitForTimeout(1000);
+  if (!page.url().endsWith("/literature") || !(await page.locator('iframe[src="/guides/Understanding_Money.pdf"]').count())) failures.push(`pdf: View on an essay didn't open the PDF (now at ${page.url()})`);
+  const bytes = Buffer.from(await (await page.request.get(`${ORIGIN}/guides/Understanding_Money.pdf`)).body());
   if (bytes.subarray(0, 5).toString() !== "%PDF-" || bytes.length < 5000) failures.push(`pdf: /guides/Understanding_Money.pdf isn't a PDF (${bytes.length} bytes)`);
   else notes.push(`pdf: Understanding_Money.pdf downloaded, ${bytes.length} bytes`);
   await page.close();

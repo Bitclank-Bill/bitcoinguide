@@ -8,6 +8,11 @@ function slugify(s) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+const isFile = (url) => /\.(pdf|png|jpe?g|webp|mp4)$/i.test(url.split(/[?#]/)[0]);
+
+// Phones show only the first page of a PDF inside a page (or none of it), so there it opens on its own instead.
+const canPreview = () => navigator.pdfViewerEnabled !== false && window.matchMedia("(min-width: 768px) and (hover: hover)").matches;
+
 export default function LiteratureCard({ item, index }) {
   const navigate = useNavigate();
   const [hovered, setHovered] = useState(false);
@@ -17,15 +22,21 @@ export default function LiteratureCard({ item, index }) {
   const quickViewUrl = quickViewItem ? quickViewItem.url : item.url;
   const quickViewTitle = quickViewItem ? quickViewItem.title : item.title;
 
-  const isInternalLink = (url) => url && url.startsWith("/");
+  // A page of this site. Our own PDFs also start with "/" but are files, so they open in the viewer, never the router.
+  const isInternalLink = (url) => !!url && url.startsWith("/") && !isFile(url);
+
+  const openViewer = (link) => {
+    if (isFile(link.url) && !canPreview()) {
+      window.open(link.url, "_blank", "noopener");
+      return;
+    }
+    setQuickViewItem(link);
+    setQuickViewOpen(true);
+  };
 
   const handleLinkClick = (link) => {
-    if (isInternalLink(link.url)) {
-      navigate(link.url);
-    } else {
-      setQuickViewItem(link);
-      setQuickViewOpen(true);
-    }
+    if (isInternalLink(link.url)) navigate(link.url);
+    else openViewer(link);
   };
 
   return (
@@ -176,7 +187,7 @@ export default function LiteratureCard({ item, index }) {
                 </button>
               ) : (
                 <button
-                  onClick={() => setQuickViewOpen(true)}
+                  onClick={(e) => { e.stopPropagation(); openViewer(item); }}
                   className="x-chip font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300"
                 >
                   View

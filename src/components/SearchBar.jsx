@@ -8,6 +8,8 @@ function slugify(s) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
+const isPdf = (url) => url.toLowerCase().endsWith(".pdf");
+
 function buildIndex() {
   const items = [];
 
@@ -19,10 +21,10 @@ function buildIndex() {
           title: item.title,
           description: item.description || "",
           url: item.url,
-          location: item.url.startsWith("/") ? item.url : anchor,
+          location: item.url.startsWith("/") && !isPdf(item.url) ? item.url : anchor,
           category,
           icon: item.icon || null,
-          type: item.url.startsWith("/") ? "page" : item.url.endsWith(".pdf") ? "pdf" : "external",
+          type: isPdf(item.url) ? "pdf" : item.url.startsWith("/") ? "page" : "external",
         });
       }
       if (item.links) {
@@ -31,10 +33,10 @@ function buildIndex() {
             title: sub.title,
             description: item.description || "",
             url: sub.url,
-            location: sub.url.startsWith("/") ? sub.url : anchor,
+            location: sub.url.startsWith("/") && !isPdf(sub.url) ? sub.url : anchor,
             category,
             icon: item.icon || null,
-            type: sub.url.endsWith(".pdf") ? "pdf" : "external",
+            type: isPdf(sub.url) ? "pdf" : "external",
           });
         });
       }
@@ -117,11 +119,7 @@ export default function SearchBar() {
     if (!loc) return;
 
     if (loc.startsWith("/resources#")) {
-      const anchorId = loc.split("#")[1];
-      navigate("/resources");
-      setTimeout(() => {
-        document.getElementById(anchorId)?.scrollIntoView({ behavior: "smooth" });
-      }, 300);
+      navigate(loc); // the list opens the right section and scrolls to it
     } else if (loc.startsWith("/literature#")) {
       const anchorId = loc.split("#")[1];
       navigate("/literature");

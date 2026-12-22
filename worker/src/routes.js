@@ -329,7 +329,9 @@ export const serveR2 = async (env, request, key) => {
   h.set("accept-ranges", "bytes");
   h.set("cache-control", "public, max-age=86400");
   h.set("x-content-type-options", "nosniff");
-  h.set("content-security-policy", "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox");
+  // Browsers refuse to show a sandboxed PDF. The reading PDFs are ours (visitors can only upload pictures), so they go without.
+  const pdf = key.startsWith("media/") && key.endsWith(".pdf");
+  h.set("content-security-policy", pdf ? "frame-ancestors 'self'" : "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox");
   if (range && obj.range) {
     const offset = obj.range.suffix !== undefined ? obj.size - obj.range.suffix : obj.range.offset || 0, length = obj.range.length ?? obj.size - offset;
     h.set("content-range", `bytes ${offset}-${offset + length - 1}/${obj.size}`);

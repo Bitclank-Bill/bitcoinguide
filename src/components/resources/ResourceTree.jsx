@@ -186,7 +186,7 @@ export default function ResourceTree({ sections }) {
                           const key = `${section.title}/${link.title}`;
                           return <Item key={key} link={link} open={openLinks.has(key)} onToggle={() => toggleLink(key)} noLink={!!section.disableUrls} />;
                         })}
-                        {section.title === "Books & Literature" && !q && <li><ReadingListLink /></li>}
+                        {section.title === "Books & Literature" && !q && <li><ReadingListLink slim /></li>}
                       </ul>
                     </div>
                   )}

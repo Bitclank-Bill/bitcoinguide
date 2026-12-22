@@ -3,6 +3,7 @@ import { Search, X, FileText, BookOpen, Link2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { essays, saifedeanItems, parkerLewisItems, farringtonItems } from "@/components/ArchiveSection";
 import { sections } from "@/pages/Resources";
+import { QUANTUM_SEARCH } from "@/content/quantum";
 
 function slugify(s) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -62,6 +63,11 @@ function buildIndex() {
     });
   });
 
+  QUANTUM_SEARCH.forEach((s) => {
+    const location = s.id ? `/quantum#${s.id}` : "/quantum";
+    items.push({ title: s.title, description: s.description, url: location, location, category: "Quantum", icon: null, type: "page" });
+  });
+
   return items;
 }
 
@@ -118,7 +124,7 @@ export default function SearchBar() {
     setQuery("");
     if (!loc) return;
 
-    if (loc.startsWith("/resources#")) {
+    if (loc.startsWith("/resources#") || loc.startsWith("/quantum")) {
       navigate(loc); // the list opens the right section and scrolls to it
     } else if (loc.startsWith("/literature#")) {
       const anchorId = loc.split("#")[1];

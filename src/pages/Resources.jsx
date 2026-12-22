@@ -167,6 +167,11 @@ export const sections = [
         description: "A free, open-source Linux distribution ideal for a minimal, persistent air-gapped signer. Install it with no desktop (or a minimal one), enable full-disk encryption (LUKS), and never connect the machine to a network after install. Transfer Sparrow or Electrum installers in via USB and verify their GPG signatures offline.",
       },
       {
+        title: "Ubuntu — Beginner-Friendly Linux Desktop",
+        url: "https://ubuntu.com/download/desktop",
+        description: "A free, open-source Linux operating system built on Debian, with a simple installer and wide laptop support. An easy place to start if you're new to Linux — download it from ubuntu.com and check the file before you install it.",
+      },
+      {
         title: "How To Replace the Wi-Fi / Bluetooth Card — ThinkPad T460s",
         url: "https://www.youtube.com/watch?v=672t4g6kIJA",
         thumbnail: "/assets/images/ext/51935e51c9-hqdefault.jpg",

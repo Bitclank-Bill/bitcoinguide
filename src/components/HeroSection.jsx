@@ -33,7 +33,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, delay: 0.5 }}
           className="x-tagline font-heading text-lg text-lead italic mb-3"
         >
-          Twelve essays exploring the economics, philosophy, and technology of sound money.
+          Thirteen essays exploring the economics, philosophy, and technology of sound money.
         </motion.p>
 
         <motion.div

@@ -3,7 +3,8 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
 // The site is built into dist/ and served by the Worker (wrangler.jsonc "assets"). While working on the pages alone,
-// `npm run dev` proxies /api to a `wrangler dev` started with `npm run worker:dev`.
+// `npm run dev` sends /api, /media and /files to the Worker `npm run try` runs on 8797, as if they came from it (the
+// Worker refuses changes from other origins).
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -12,7 +13,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom'],
   },
   server: {
-    proxy: { '/api': 'http://127.0.0.1:8787', '/media': 'http://127.0.0.1:8787', '/files': 'http://127.0.0.1:8787' },
+    proxy: Object.fromEntries(['/api', '/media', '/files'].map((p) => [p, { target: 'http://localhost:8797', changeOrigin: true, headers: { origin: 'http://localhost:8797' } }])),
   },
   build: { outDir: 'dist', emptyOutDir: true },
 });

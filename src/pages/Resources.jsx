@@ -138,11 +138,6 @@ export const sections = [
         fit: "contain",
         description: "A no-KYC Bitcoin toolkit hub — all the pleb tools in one place. Aggregates StackFreedom (personal stacking roadmap), SatChek (future value of today's expenses), BTC Loan Calc (sell vs. borrow), Sovereign Scorecard (self-custody quiz), SatConvert (sats/BTC/fiat), Satoshi Machine (inflation vs. Bitcoin), Halvening (halving countdown), and StackSim (DCA supply modeling). Created by @aastack.",
       },
-      {
-        title: "Learn Me A Bitcoin — How Bitcoin Works",
-        url: "https://learnmeabitcoin.com/",
-        description: "Greg Walker's free, illustrated technical guide to how Bitcoin actually works — keys, transactions, blocks, mining, and script, explained step by step with diagrams and live tools. The place to go when you want to understand what is happening under the hood.",
-      },
     ],
   },
   {

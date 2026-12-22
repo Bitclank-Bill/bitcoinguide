@@ -158,6 +158,11 @@ export const sections = [
         fit: "contain",
         description: "A no-KYC Bitcoin toolkit hub — all the pleb tools in one place. Aggregates StackFreedom (personal stacking roadmap), SatChek (future value of today's expenses), BTC Loan Calc (sell vs. borrow), Sovereign Scorecard (self-custody quiz), SatConvert (sats/BTC/fiat), Satoshi Machine (inflation vs. Bitcoin), Halvening (halving countdown), and StackSim (DCA supply modeling). Created by @aastack.",
       },
+      {
+        title: "Learn Me A Bitcoin — How Bitcoin Works",
+        url: "https://learnmeabitcoin.com/",
+        description: "Greg Walker's free, illustrated technical guide to how Bitcoin actually works — keys, transactions, blocks, mining, and script, explained step by step with diagrams and live tools. The place to go when you want to understand what is happening under the hood.",
+      },
     ],
   },
   {
@@ -245,7 +250,7 @@ export const sections = [
     links: [
       {
         title: "Blockstream Jade — Hardware Wallet",
-        url: "https://blockstream.com/jade/",
+        url: "https://blockstream.com/jade",
         thumbnail: "/assets/images/ext/86367a89ac-plus_compare.svg",
         thumbnailDark: "/assets/images/ext/86367a89ac-plus_compare.svg",
         fit: "contain",
@@ -293,7 +298,7 @@ export const sections = [
       },
       {
         title: "Foundation — Passport Prime Hardware Wallet",
-        url: "https://foundation.xyz/?ref=BITCOINBILL",
+        url: "https://foundation.xyz/",
         thumbnail: "/assets/images/ext/79ca2c0313-gallery-2.jpg",
         fit: "contain",
         description: "Foundation's Passport Prime — the world's first 'Human Authority Hardware,' an open-source device that moves your digital authority onto dedicated, secure hardware. Beyond Bitcoin self-custody keys, it secures 2FA codes, hardware security keys (NFC/USB), and 50GB of encrypted file storage. Runs KeyOS, a Rust microkernel with sandboxed, isolated apps, and pairs with the Envoy mobile app (iOS, Android, and F-Droid) over encrypted QuantumLink Bluetooth. Independently audited and assembled in the USA.",
@@ -342,6 +347,11 @@ export const sections = [
         thumbnail: "/assets/images/4f4adbf06_Stampseed.png",
         description: "A titanium seed stamping kit — stamp your full recovery words into solid titanium with deep, clear letters. Fire-resistant, crush-resistant, non-corrosive, and waterproof. Includes a practice piece and alignment jig.",
       },
+      {
+        title: "Metal Seed Storage Stress Tests — Jameson Lopp",
+        url: "https://jlopp.github.io/metal-bitcoin-storage-reviews/",
+        description: "Jameson Lopp's independent stress tests of metal seed backups — dozens of devices put through fire, corrosion, and a hydraulic press, with the results and photos for each. Check how a backup holds up before you trust it with your seed.",
+      },
     ],
   },
   {
@@ -389,7 +399,7 @@ export const sections = [
     links: [
       {
         title: "The Lightning Network Explained in 90 Seconds",
-        url: "https://x.com/simpleminingio/status/1982794055349334101?s=20",
+        url: "https://x.com/simpleminingio/status/1982794055349334101",
         thumbnail: "/assets/images/78be5a039_Thelightningnetworkexplained.png",
         description: "A short, clear video from Simple Mining that explains the Lightning Network — Bitcoin's layer 2 for instant, low-fee payments — in just 90 seconds.",
       },
@@ -458,6 +468,11 @@ export const sections = [
         fit: "contain",
         description: "An open-source, start-to-finish guide to running a full archival Bitcoin Core node — part of a complete 3-of-7 multisig vault and air-gapped signing workflow built directly on Bitcoin Core's official multisig and offline-signing tutorials. Verify every command against Bitcoin Core's own docs. Read START_HERE.md first, then follow the README.",
       },
+      {
+        title: "Bitcoin Core — Official Project Site",
+        url: "https://bitcoincore.org/",
+        description: "The home of Bitcoin Core, the reference full-node software — signed releases, release notes, and security advisories straight from the project. Download here and verify the signatures before you run it.",
+      },
     ],
   },
   {
@@ -472,7 +487,7 @@ export const sections = [
       },
       {
         title: "Root (@therationalroot) — On-chain & Cycle Analyst",
-        url: "https://x.com/therationalroot?s=20",
+        url: "https://x.com/therationalroot",
         thumbnail: "/assets/images/2da1874b8_TheRationalRootonX.png",
         description: "Root is a Bitcoin on-chain and cycle analyst supported by Bitcoin Magazine and Roxom — sharing data-driven insights on Bitcoin's 4-year cycles, realized price, and market sentiment. Follow for clear, chart-based Bitcoin analysis.",
       },
@@ -494,6 +509,11 @@ export const sections = [
         thumbnail: "/assets/images/4e977d70d_Screenshot2026-07-19at114623AM.png",
         fit: "contain",
         description: "Michael Saylor's Strategy (formerly MicroStrategy) — a live dashboard tracking MSTR price, Bitcoin per share in sats, BTC reserve, market cap, enterprise value, and debt. The world's first publicly traded Bitcoin treasury company.",
+      },
+      {
+        title: "mempool.space — Block Explorer & Fee Estimates",
+        url: "https://mempool.space/",
+        description: "The open-source Bitcoin explorer — watch the mempool, blocks, and current fee rates in real time, and look up any transaction or address. You can also run it yourself on your own node.",
       },
     ],
   },
@@ -551,6 +571,11 @@ export const sections = [
         thumbnail: "/assets/images/256547788_Teachingkidscriticalthinking.png",
         description: "An innovative series of colorful, engaging children's books that use storytelling to teach economics, liberty, civics, and real history — including titles on money, inflation, and free markets. For ages 5–12 and teens.",
       },
+      {
+        title: "Satoshi Nakamoto Institute",
+        url: "https://nakamotoinstitute.org/",
+        description: "A free library of Bitcoin's primary sources — everything Satoshi wrote (the whitepaper, emails, and forum posts), the cypherpunk and monetary writings that came before it, and the Mempool essay series.",
+      },
     ],
   },
   {
@@ -595,9 +620,19 @@ export const sections = [
       },
       {
         title: "Dr. Jeff Ross — Substack",
-        url: "https://substack.com/@drjeffross?r=412k19&utm_medium=ios&utm_source=stories&shareImageVariant=image",
+        url: "https://substack.com/@drjeffross",
         thumbnail: "/assets/images/c1ca445b2_Screenshot2026-07-30at11427PM.png",
         description: "Dr. Jeff Ross's Substack — sharp, data-driven Bitcoin and macro analysis from a medical doctor turned full-time Bitcoiner. Essays on monetary policy, market cycles, and why Bitcoin is the only sound money, plus his The Bitcoin Matrix podcast conversations.",
+      },
+      {
+        title: "What Bitcoin Did — Podcast",
+        url: "https://www.whatbitcoindid.com/",
+        description: "One of the longest-running Bitcoin interview shows — conversations with the developers, economists, miners, and investors shaping Bitcoin, in plain language.",
+      },
+      {
+        title: "Stephan Livera Podcast",
+        url: "https://www.stephanlivera.com/",
+        description: "In-depth interviews on Bitcoin's technology and Austrian economics — self-custody, privacy, Lightning, mining, and protocol development with the people doing the work.",
       },
     ],
   },
@@ -710,12 +745,6 @@ export const sections = [
         description: "The first app to bring private messaging and self-custodial Bitcoin together — send sats like you send a text, settled instantly over Lightning, right inside the conversation. Built on Signal's end-to-end encrypted protocol, fully open source, with no ads or trackers. From the team behind Cake Wallet, trusted by 2M people. Available on iOS and Android.",
       },
       {
-        title: "Airbtc — Bitcoin-Friendly Stays",
-        url: "https://www.airbtc.online/",
-        thumbnail: "/assets/images/7d64109df_Screenshot2026-07-19at111035AM.png",
-        description: "Book Bitcoin-friendly stays and travel the world paying in bitcoin — browse listings, plan your trip, or list your own property. Airbtc is evolving into Hodliday with the same mission and a better experience.",
-      },
-      {
         title: "Fold — Bitcoin Rewards Card",
         url: "https://foldapp.com/",
         thumbnail: "/assets/images/e4d842d0e_Screenshot2026-07-19at110545AM.png",
@@ -727,6 +756,11 @@ export const sections = [
         thumbnail: "/assets/images/c08b957d9_IMG_0051.png",
         fit: "contain",
         description: "Live on Bitcoin without cashing out — buy gift cards for Amazon, Starbucks, Uber, airlines, and thousands of other merchants, pay utility and phone bills, and top up prepaid cards, all with Bitcoin or Lightning. Instant delivery, available globally, and a core pillar of the Bitcoin circular economy.",
+      },
+      {
+        title: "BTC Map — Find Places That Accept Bitcoin",
+        url: "https://btcmap.org/",
+        description: "A free, open-source, community-maintained map of shops, cafés, and services that accept bitcoin around the world — find somewhere to spend sats near you, or add a merchant yourself.",
       },
     ],
   },
@@ -766,7 +800,7 @@ export const sections = [
       },
       {
         title: "15 Quick Bitcoin Videos for Newbies",
-        url: "https://x.com/JayW132/status/1892266476041589090?s=20",
+        url: "https://x.com/JayW132/status/1892266476041589090",
         thumbnail: "/assets/images/6422c5b68_Xbitcoinvideosthread.png",
         description: "Jordan Walker's curated thread of 10+ short videos covering the problem Bitcoin fixes, what it is, scarcity, inflation, resilience, and more — perfect for sharing with friends just starting their Bitcoin journey.",
       },

@@ -4,13 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { DicePassphraseIcon, DiceIcon, PassphraseIcon } from "@/components/icons/sections";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
-import { DICE_LABEL, DICE_TAGLINE } from "@/lib/labs";
+import { DICE_LABEL, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 
 const cardClass =
   "group relative flex flex-col h-full x-card rounded-2xl bg-white dark:bg-card p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/5 transition-shadow duration-300 overflow-hidden";
 
 const tools = [
-  { to: "/dice-entropy", label: "Dice Rolls", tagline: "Generate seeds with dice entropy", icon: DiceIcon, color: "#8B5CF6" },
+  { to: "/dice-entropy", label: "Dice Rolls", tagline: "Generate seeds with dice entropy", icon: DiceIcon, color: DICE_COLOR },
   { to: "/passphrase", label: "Passphrase", tagline: "Dice-based BIP39 passphrase guide", icon: PassphraseIcon, color: "#16A34A" },
 ];
 
@@ -24,7 +24,7 @@ export default function DicePassphrase() {
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-2">
-            <DicePassphraseIcon className="h-12 w-12 md:h-14 md:w-14 text-[#8B5CF6]" />
+            <DicePassphraseIcon className="h-12 w-12 md:h-14 md:w-14" />
             <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">{DICE_LABEL}</h1>
           </div>
           <p className="x-tagline font-heading text-lg text-lead italic mb-3">{DICE_TAGLINE}.</p>

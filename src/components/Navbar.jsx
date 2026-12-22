@@ -10,7 +10,7 @@ import {
   ChevronDown,
   Compass,
 } from "lucide-react";
-import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon } from "@/components/icons/sections";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, MuseumIcon } from "@/components/icons/sections";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -130,7 +130,7 @@ export default function Navbar() {
                   to={DICE_PATH}
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
-                  <DicePassphraseIcon size={16} className="text-[#8B5CF6]" />
+                  <DicePassphraseIcon size={16} />
                   {DICE_LABEL}
                 </Link>
               </DropdownMenuItem>
@@ -150,6 +150,15 @@ export default function Navbar() {
                 >
                   <QuantumIcon size={16} className="text-[#EC4899]" />
                   Quantum
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link
+                  to="/genesis-museum"
+                  className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
+                >
+                  <MuseumIcon size={16} className="text-[#A855F7]" />
+                  Genesis Museum
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -233,7 +242,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
-              <DicePassphraseIcon size={16} className="text-[#8B5CF6]" />
+              <DicePassphraseIcon size={16} />
               {DICE_LABEL}
             </Link>
             <Link
@@ -251,6 +260,14 @@ export default function Navbar() {
             >
               <QuantumIcon size={16} className="text-[#EC4899]" />
               Quantum
+            </Link>
+            <Link
+              to="/genesis-museum"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
+            >
+              <MuseumIcon size={16} className="text-[#A855F7]" />
+              Genesis Museum
             </Link>
           </div>
         </div>

@@ -472,3 +472,6 @@ html {
 }
 .q-view { display: grid; gap: 0.1rem 1.25rem; padding: 0.75rem 0; border-top: 1px solid hsl(var(--border)); }
 @media (min-width: 640px) { .q-view { grid-template-columns: 10rem 1fr; } }
+
+/* The Genesis Museum's tile on the home page: a row of its own under the six. */
+:root .x-tiles > .x-tile-full { grid-column: 1 / -1 !important; }

@@ -1,7 +1,7 @@
 // The tab that holds EntropyLab, Ooga Booga Land, the Genesis Museum and Ooga Chat. Its name is still being settled: change it here only.
 export const LABS_LABEL = "OogaBooga Labs";
 export const LABS_PATH = "/labs";
-export const LABS_TAGLINE = "EntropyLab, Ooga Booga Land, the Genesis Museum and Ooga Chat";
+export const LABS_TAGLINE = "EntropyLab, Ooga Booga Land and Ooga Chat";
 export const LABS_COLOR = "#65A30D";
 
 export const OOGA_CHAT = "https://ooga.chat";
@@ -24,4 +24,4 @@ export const LABS_SEARCH = [
 export const DICE_LABEL = "Dice / Passphrase";
 export const DICE_PATH = "/dice-passphrase";
 export const DICE_TAGLINE = "Seeds and passphrases from dice rolls";
-export const DICE_COLOR = "#8B5CF6";
+export const DICE_COLOR = "#D6D3D1";

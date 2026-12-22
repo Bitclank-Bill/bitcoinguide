@@ -5,12 +5,12 @@ import { Sun, Moon, ExternalLink } from "lucide-react";
 import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
-import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR } from "@/components/icons/sections";
-import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR, MuseumIcon, MUSEUM_COLOR } from "@/components/icons/sections";
+import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR, MUSEUM_PATH } from "@/lib/labs";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
 
 
-// The six main tabs, in Billy's order.
+// The six main tabs, in Billy's order, and the Genesis Museum across the full width below.
 const choices = [
   {
     to: "/literature",
@@ -56,6 +56,14 @@ const choices = [
     tagline: "The threat, the upgrades & what's decided",
     icon: QuantumIcon,
     color: QUANTUM_COLOR,
+  },
+  {
+    to: MUSEUM_PATH,
+    label: "Genesis Museum",
+    tagline: "Walk through the technologies that led to Bitcoin, 1974 to 2009",
+    icon: MuseumIcon,
+    color: MUSEUM_COLOR,
+    full: true,
   },
 ];
 
@@ -131,7 +139,7 @@ export default function Landing() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
-                  className={c.wide ? "sm:col-span-2 lg:col-span-2" : ""}
+                  className={c.full ? "x-tile-full" : c.wide ? "sm:col-span-2 lg:col-span-2" : ""}
                 >
                   {isExpandable ? (
                     <div className={cardClassName}>

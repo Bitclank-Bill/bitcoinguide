@@ -70,15 +70,18 @@ export function LabsIcon(props) {
   );
 }
 
+// The one icon with colours of its own: a white die with black dots, edged so it holds on a light page.
 function Die() {
   return (
     <>
-      <rect className="si-soft" x="13" y="13" width="70" height="70" rx="16" />
-      <circle cx="31" cy="31" r="6.6" />
-      <circle cx="65" cy="31" r="6.6" />
-      <circle cx="48" cy="48" r="6.6" />
-      <circle cx="31" cy="65" r="6.6" />
-      <circle cx="65" cy="65" r="6.6" />
+      <rect fill="#FFFFFF" stroke="#A8A29E" strokeWidth="3" x="13" y="13" width="70" height="70" rx="16" />
+      <g fill="#111111">
+        <circle cx="31" cy="31" r="7" />
+        <circle cx="65" cy="31" r="7" />
+        <circle cx="48" cy="48" r="7" />
+        <circle cx="31" cy="65" r="7" />
+        <circle cx="65" cy="65" r="7" />
+      </g>
     </>
   );
 }

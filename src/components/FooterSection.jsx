@@ -1,7 +1,7 @@
 import React from "react";
 import { Mail, Instagram } from "lucide-react";
 import XLogo from "@/components/icons/XLogo";
-import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon } from "@/components/icons/sections";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, MuseumIcon } from "@/components/icons/sections";
 import { Link } from "react-router-dom";
 import BeerTip from "@/components/BeerTip";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, DICE_LABEL, DICE_PATH } from "@/lib/labs";
@@ -29,13 +29,16 @@ export default function FooterSection() {
               </span>
             </Link>
             <Link to={DICE_PATH} aria-label={DICE_LABEL} className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <DicePassphraseIcon className="text-[#8B5CF6]" size={20} />
+              <DicePassphraseIcon size={20} />
             </Link>
             <Link to="/video-essays" aria-label="Video Essays" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
               <VideoEssaysIcon className="text-[#FACC15]" size={20} />
             </Link>
             <Link to="/quantum" aria-label="Quantum" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
               <QuantumIcon className="text-[#EC4899]" size={20} />
+            </Link>
+            <Link to="/genesis-museum" aria-label="Genesis Museum" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
+              <MuseumIcon className="text-[#A855F7]" size={20} />
             </Link>
           </div>
 

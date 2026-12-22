@@ -15,6 +15,7 @@ const ACCENTS = {
   "/gradually-then-suddenly-summary": { light: "#009DFF", dark: "#00E5FF" },
   "/entropylab": { light: "#8B5CF6", dark: "#A78BFA" },
   "/labs": { light: "#B45309", dark: "#F59E0B" },
+  "/ooga-chat": { light: "#7C3AED", dark: "#B18AFF" },
 };
 
 // Fallback (verdigris) for any route not listed above.

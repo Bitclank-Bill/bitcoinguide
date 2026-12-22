@@ -123,7 +123,7 @@ export const sections = [
         thumbnail: "/assets/images/1bb5221ca_IMG_0225.png",
         thumbnailDark: "/assets/images/6350497ea_IMG_0226.png",
         fit: "contain",
-        description: "A free, open-source, air-gapped Bitcoin calculator built as a collaboration from multiple contributors (github.com/w-s-bitcoin/entropylab). Save it to a removable drive and run it on a computer that never goes online. Turn dice rolls or an existing seed into receive addresses, export an xpub for a watch-only wallet, build multisig, and inspect PSBTs, all without exposing your private keys to the internet. Supports multiple dice-roll methods (COLDCARD, SeedSigner, Keystone, BitBox diceware, D++) and an optional BIP39 passphrase.",
+        description: "A free, open-source, air-gapped Bitcoin calculator built as a collaboration from multiple contributors (github.com/OogaBoogaX/entropylab). Save it to a removable drive and run it on a computer that never goes online. Turn dice rolls or an existing seed into receive addresses, export an xpub for a watch-only wallet, build multisig, and inspect PSBTs, all without exposing your private keys to the internet. Supports multiple dice-roll methods (COLDCARD, SeedSigner, Keystone, BitBox diceware, D++) and an optional BIP39 passphrase. Released, but its makers still call it experimental: for testing and learning, not for real funds.",
       },
       {
         title: "Wicked Smart Bitcoin — Bitcoin Dashboards",

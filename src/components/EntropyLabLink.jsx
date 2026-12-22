@@ -11,10 +11,10 @@ export const ENTROPYLAB_THUMB_DARK =
   "/assets/images/3b4162998_IMG_0226.png";
 
 export const ENTROPYLAB_DESCRIPTION =
-  "EntropyLab is a free, open-source, air-gapped Bitcoin calculator built as a collaboration from multiple contributors (github.com/w-s-bitcoin/entropylab). Save it to a removable drive and run it entirely offline. Turn dice rolls or an existing seed into receive addresses, export an xpub for a watch-only wallet, build multisig, and inspect PSBTs — all without exposing your private keys to the internet. Supports multiple dice-roll methods (COLDCARD, SeedSigner, Keystone, BitBox diceware, D++) and an optional BIP39 passphrase.";
+  "EntropyLab is a free, open-source, air-gapped Bitcoin calculator built as a collaboration from multiple contributors (github.com/OogaBoogaX/entropylab). Save it to a removable drive and run it entirely offline. Turn dice rolls or an existing seed into receive addresses, export an xpub for a watch-only wallet, build multisig, and inspect PSBTs — all without exposing your private keys to the internet. Supports multiple dice-roll methods (COLDCARD, SeedSigner, Keystone, BitBox diceware, D++) and an optional BIP39 passphrase.";
 
 export const ENTROPYLAB_BETA_NOTE =
-  "EntropyLab is in early development and is currently for test purposes only.";
+  "Officially released, but its makers still call it experimental: for testing and learning, by advanced users, offline. They warn that using it with real funds can be dangerous.";
 
 export default function EntropyLabLink({ color = "#8B5CF6", openLabel = "Open EntropyLab" }) {
   const [expanded, setExpanded] = useState(false);

@@ -5,7 +5,6 @@ import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import { Image } from "@/components/ui/image";
 import { useTheme } from "@/components/ThemeProvider";
-import OogaCavemanIcon from "@/components/OogaCavemanIcon";
 import { LabsIcon } from "@/components/icons/sections";
 import {
   ENTROPYLAB_URL,
@@ -14,12 +13,12 @@ import {
   ENTROPYLAB_DESCRIPTION,
   ENTROPYLAB_BETA_NOTE,
 } from "@/components/EntropyLabLink";
-import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR } from "@/lib/labs";
+import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR, OBL_ICON, OOGA_CHAT_ICON } from "@/lib/labs";
 
 const cardClass =
   "group relative flex flex-col h-full x-card rounded-2xl bg-white dark:bg-card p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/5 transition-shadow duration-300 overflow-hidden";
 
-// EntropyLab and Ooga Booga Land, side by side. EntropyLab is a third-party site and opens in a new window, as before.
+// EntropyLab and Ooga Booga Land side by side, Ooga Chat across the full width below. EntropyLab is a third-party site and opens in a new window, as before.
 export default function Labs() {
   const { theme } = useTheme();
   return (
@@ -70,11 +69,21 @@ export default function Labs() {
 
           <Link to="/oogabooga-land" className={cardClass}>
             <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: `linear-gradient(90deg, ${LABS_COLOR}, transparent)` }} />
-            <OogaCavemanIcon className="w-12 h-12 mb-4 transition-transform duration-500 group-hover:scale-110" />
+            <Image src={OBL_ICON} alt="" className="w-12 h-12 rounded-lg mb-4 object-cover" />
             <h2 className="x-card-title font-body font-semibold text-ink text-lg mb-1">Ooga Booga Land</h2>
             <p className="font-body text-sm text-lead leading-relaxed mb-3">Ooga Booga Land is a free 3D floating island you explore in your browser. Its cliff caves hold real projects, its arcade holds games, and the weather is the live Bitcoin mempool. It is built in plain JavaScript by the OogaBoogaX community, with no frameworks and no dependencies.</p>
             <p className="font-body text-sm text-lead leading-relaxed mb-3">Every voxel caveman on the island is a real contributor, and yours can be up there too. You don&apos;t need to be a programmer: describe your character, let AI write the one small file, and add it on GitHub with a few clicks.</p>
             <p className="font-body text-sm text-lead leading-relaxed mb-4">Inside: the Ooga Booga Land film and the step-by-step guide to getting your own Ooga and becoming a contributor, AI prompt included.</p>
+            <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.15em] uppercase text-lead group-hover:text-ink">
+              Enter <ArrowRight size={12} />
+            </span>
+          </Link>
+
+          <Link to="/ooga-chat" className={`${cardClass} md:col-span-2`}>
+            <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: "linear-gradient(90deg, #7C3AED, transparent)" }} />
+            <Image src={OOGA_CHAT_ICON} alt="" className="w-12 h-12 rounded-lg mb-4 object-cover" />
+            <h2 className="x-card-title font-body font-semibold text-ink text-lg mb-1">Ooga Chat</h2>
+            <p className="font-body text-sm text-lead leading-relaxed mb-4 max-w-prose">Live voice chats from Ooga Booga Land, as an app of its own made for phones. Sign in with GitHub or X to listen, and ask the host if you&apos;d like to speak.</p>
             <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.15em] uppercase text-lead group-hover:text-ink">
               Enter <ArrowRight size={12} />
             </span>

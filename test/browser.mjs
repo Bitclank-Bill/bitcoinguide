@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PAGES = [
   ["/", "landing"], ["/literature", "literature"], ["/gradually-then-suddenly-summary", "gradually-then-suddenly"], ["/resources", "resources"],
 ["/social-card", "social-card"], ["/dice-passphrase", "dice-passphrase"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
-  ["/video-essays", "video-essays"], ["/labs", "labs"], ["/quantum", "quantum"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
+  ["/video-essays", "video-essays"], ["/labs", "labs"], ["/quantum", "quantum"], ["/oogabooga-land", "oogabooga-land"], ["/ooga-chat", "ooga-chat"], ["/login", "login"], ["/register", "register"],
   ["/forgot-password", "forgot-password"], ["/reset-password?token=nothing", "reset-password"], ["/no-such-page", "not-found"],
 ];
 

@@ -2,10 +2,10 @@ import React from "react";
 import { ExternalLink, GitPullRequest, MessageCircle } from "lucide-react";
 import OogaCavemanIcon from "@/components/OogaCavemanIcon";
 import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
+import { OOGA_CHAT } from "@/lib/labs";
 
 export const OOGA_REPO = "https://github.com/OogaBoogaX/oogaboogaland";
 export const OOGA_SITE = "https://oogabooga.land";
-export const OOGA_CHAT = "https://ooga.chat";
 
 export default function OogaHero() {
   return (
@@ -64,8 +64,8 @@ export default function OogaHero() {
       </div>
 
       <p className="font-body text-sm text-lead leading-relaxed mt-4">
-        Ooga Chat is the island's live voice chat as an app of its own, made for phones. Sign in to listen;
-        contributors can speak.
+        Ooga Chat is the island's live voice chat as an app of its own, made for phones. Sign in to listen,
+        and ask the host if you'd like to speak.
       </p>
 
       <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead/50 mt-4 flex items-center gap-1.5">

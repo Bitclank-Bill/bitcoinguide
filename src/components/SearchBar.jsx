@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { essays, saifedeanItems, parkerLewisItems, farringtonItems } from "@/components/ArchiveSection";
 import { sections } from "@/pages/Resources";
 import { QUANTUM_SEARCH } from "@/content/quantum";
+import { LABS_LABEL, LABS_SEARCH } from "@/lib/labs";
 
 function slugify(s) {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -67,6 +68,8 @@ function buildIndex() {
     const location = s.id ? `/quantum#${s.id}` : "/quantum";
     items.push({ title: s.title, description: s.description, url: location, location, category: "Quantum", icon: null, type: "page" });
   });
+
+  LABS_SEARCH.forEach((s) => items.push({ ...s, location: s.url, category: LABS_LABEL, icon: null, type: "page" }));
 
   return items;
 }

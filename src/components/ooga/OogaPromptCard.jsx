@@ -1,28 +1,8 @@
 import React, { useState } from "react";
 import { Copy, Check } from "lucide-react";
 
-const AI_PROMPT = `You are writing ONE character file for Ooga Booga Land, a plain-JavaScript WebGL2 game. I will paste a real character file at the end: treat it as the exact template.
-
-Output ONLY the finished file contents. No explanation, no markdown code fences.
-
-Hard rules:
-- Keep the same wrapper and the same key names as my template. Change only the values.
-- Plain data only: no functions, loops, callbacks, getters, spread operators, template strings, imports, DOM access, network calls or console output.
-- Keep "handle" and "github" exactly as I give them below.
-- "voice.poke" is one short, non-empty line.
-- "voice.idle" is a list of 1 to 24 short lines of plain text, 160 characters each at most.
-- Do not invent new keys. If you are unsure whether a look option exists, use one that already appears in my template.
-
-Values to use:
-  handle: "[your-github-username]"
-  github: "[your-github-username]"
-  display: "[optional prettier name]"
-
-My caveman: [describe hair, skin tone, face, build, hat, and the catchphrase or lines you want them to say]
-
---- MY TEMPLATE ---
-[paste a real file from src/characters/ here]
---- END TEMPLATE ---`;
+// The official prompt, word for word, from the top of docs/make-your-ooga.md in the OBL repository.
+const AI_PROMPT = `Make me an Ooga for https://oogabooga.land using the guide at https://raw.githubusercontent.com/OogaBoogaX/oogaboogaland/rock/docs/make-your-ooga.md and ask one simple question at a time. If you can't read the guide, tell me and help me plan my look only. Wait for my approval before creating anything.`;
 
 export default function OogaPromptCard() {
   const [copied, setCopied] = useState(false);
@@ -51,12 +31,13 @@ export default function OogaPromptCard() {
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre className="px-5 py-4 overflow-x-auto font-mono text-[11px] leading-relaxed text-lead whitespace-pre">
+      <pre className="px-5 py-4 overflow-x-auto font-mono text-[11px] leading-relaxed text-lead whitespace-pre-wrap break-words">
         {AI_PROMPT}
       </pre>
       <p className="px-5 pb-4 font-body text-xs text-lead/70 leading-relaxed">
-        Fill in the two bracketed names before sending. Anything still in square brackets is a
-        placeholder for you to replace.
+        This is the project's own prompt. It points the assistant at the live guide, so it always follows
+        the current rules. Never give an assistant your password or a login code: you type those on GitHub
+        yourself.
       </p>
     </div>
   );

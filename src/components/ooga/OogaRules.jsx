@@ -3,56 +3,61 @@ import { ShieldAlert, ExternalLink, FileText } from "lucide-react";
 
 const RULES = [
   {
-    title: "The character has to be yours",
-    body: "The ownership check matches the file's github value to the account opening the pull request. You cannot claim someone else's caveman, and you cannot edit or delete another person's.",
-  },
-  {
-    title: "Never edit oogaboogaland.html",
-    body: "That big single file is generated automatically after merges and published by their build. Hand edits get overwritten or rejected.",
-  },
-  {
-    title: "Plain JavaScript only",
-    body: "No frameworks, packages, TypeScript, bundlers or external scripts. The project is deliberately dependency-free.",
-  },
-  {
-    title: "One small change per pull request",
-    body: "Add your character file and stop there. Do not reformat or rename anything else — unrelated edits make a change much harder to review.",
+    title: "Your Ooga has to be yours",
+    body: "It lives on your own GitHub account under your own username. You cannot change someone else's, or use a real person's likeness, voice or music without their permission.",
   },
   {
     title: "Assume everything is public forever",
-    body: "Your file is public and stays in the project's history. Do not put real names, emails, addresses or anything private in it.",
+    body: "Your ooga repository is public. Do not put reference photos, real names, emails, addresses, passwords or keys in it.",
   },
   {
-    title: "It is a shared space",
-    body: "The island is played by everyone who visits. Keep your character and its voice lines friendly.",
+    title: "Everything merged is public domain",
+    body: "Work merged into the game is given away under The Ooga Booga License. Only submit what you made yourself or are licensed to share that way.",
+  },
+  {
+    title: "Plain JavaScript only",
+    body: "For changes to the game: no frameworks, npm packages, TypeScript, bundlers, external scripts or fonts, and no tracking of visitors.",
+  },
+  {
+    title: "One change, one pull request",
+    body: "Keep it small, update the one you have instead of opening another, and leave other people's work alone. If a proposal is closed, do not rebuild it.",
+  },
+  {
+    title: "No promotion, and keep it friendly",
+    body: "Do not advertise products or projects unless a maintainer has allowed it. Players can report an Ooga, and the team can remove it.",
   },
 ];
 
 const LINKS = [
   {
-    title: "The repository",
-    body: "Source, issues and every open pull request.",
-    href: "https://github.com/OogaBoogaX/oogaboogaland",
+    title: "make-your-ooga.md",
+    body: "The official guide to making an Ooga, from first idea to published.",
+    href: "https://github.com/OogaBoogaX/oogaboogaland/blob/rock/docs/make-your-ooga.md",
   },
   {
-    title: "src/characters — real examples",
-    body: "Every contributor's file. Copy one to start from.",
-    href: "https://github.com/OogaBoogaX/oogaboogaland/tree/rock/src/characters",
+    title: "CONTRIBUTING.md",
+    body: "Who counts as a contributor, what needs a yes first, and what is not wanted.",
+    href: "https://github.com/OogaBoogaX/oogaboogaland/blob/rock/CONTRIBUTING.md",
   },
   {
-    title: "contributor-onboarding.md",
-    body: "How identities, ownership and attribution are checked.",
-    href: "https://github.com/OogaBoogaX/oogaboogaland/blob/rock/docs/contributor-onboarding.md",
+    title: "pull-requests.md",
+    body: "How a change moves from issue to the live island.",
+    href: "https://github.com/OogaBoogaX/oogaboogaland/blob/rock/docs/pull-requests.md",
   },
   {
-    title: "character-bundles.md",
-    body: "The exact accepted file format and how submissions get merged.",
-    href: "https://github.com/OogaBoogaX/oogaboogaland/blob/rock/docs/character-bundles.md",
+    title: "character-repos.md",
+    body: "How your own ooga repository works, pets and wardrobe included.",
+    href: "https://github.com/OogaBoogaX/oogaboogaland/blob/rock/docs/character-repos.md",
   },
   {
     title: "AGENTS.md",
     body: "The project's ground rules, for people and for AI agents.",
     href: "https://github.com/OogaBoogaX/oogaboogaland/blob/rock/AGENTS.md",
+  },
+  {
+    title: "The repository",
+    body: "Source, issues and every open pull request.",
+    href: "https://github.com/OogaBoogaX/oogaboogaland",
   },
 ];
 
@@ -60,10 +65,10 @@ export default function OogaRules() {
   return (
     <div>
       <h2 className="font-heading text-2xl md:text-3xl font-light text-ink mb-2">
-        Before you hit submit
+        Before you share anything
       </h2>
       <p className="font-body text-base text-lead leading-relaxed mb-7">
-        Six rules that save you a rejected pull request.
+        Six rules that keep you out of trouble.
       </p>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -106,7 +111,7 @@ export default function OogaRules() {
       </div>
 
       <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead/50 mt-4">
-        All links open an external site
+        All links open an external site · Checked against the project on 22 December 2026
       </p>
     </div>
   );

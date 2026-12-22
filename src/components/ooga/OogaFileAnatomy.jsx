@@ -3,32 +3,28 @@ import { AlertTriangle } from "lucide-react";
 
 const FIELDS = [
   {
-    key: "handle",
-    body: "Your caveman's name in the game. Use your GitHub username, lowercase.",
+    key: "ooga.json",
+    body: "A one-line list that names your character. The island looks for this file to know the repository is meant for it.",
   },
   {
-    key: "github",
-    body: "Your GitHub username again. This is what proves the character belongs to you — the ownership check compares it to whoever opens the pull request.",
+    key: "character.json",
+    body: "Your finished Ooga as plain data: shapes, colours, voice lines. A tool writes it (this is called baking). It is never written by hand, and it is the only part the island draws.",
   },
   {
-    key: "display",
-    body: "Optional prettier name shown to players. Purely cosmetic; it does not change who owns the character.",
+    key: "src/",
+    body: "Optional. The source your Ooga was built from, kept so you or your assistant can change it later.",
   },
   {
-    key: "joined / lastCommit",
-    body: "Timestamps in seconds. Copy the format from your template — the numbers themselves do not matter much.",
+    key: "Your name",
+    body: "Your GitHub username in lower case. You can set a different display name on the island.",
   },
   {
-    key: "look",
-    body: "How your caveman looks: skin colour, bald, face and build, height, hat position, eye glow. Copy the exact key names from the file you started from. Made-up keys are rejected.",
+    key: "Your look",
+    body: "Male or female build, height, skin, hair and eye colours, beard or bald. Clothes, hats, hair shapes, held items and pets can be custom built.",
   },
   {
-    key: "voice.poke",
-    body: "The one line they say when someone pokes them. Required, short, plain text.",
-  },
-  {
-    key: "voice.idle",
-    body: "Between one and twenty-four short lines they say while standing around. Plain text, 160 characters max each.",
+    key: "Your voice",
+    body: "One line for when somebody pokes you, and one to twenty-four lines to say while standing around. Plain text, 160 characters each at most.",
   },
 ];
 
@@ -36,10 +32,10 @@ export default function OogaFileAnatomy() {
   return (
     <div className="pb-14">
       <h2 className="font-heading text-2xl md:text-3xl font-light text-ink mb-2">
-        What is actually inside the file
+        What is in your ooga repository
       </h2>
       <p className="font-body text-base text-lead leading-relaxed mb-7">
-        It looks like code, but it is only a settings block. Here is every part in plain English.
+        Your assistant sets all of this up. Here is what each part is, in plain English.
       </p>
 
       <div className="rounded-sm border border-border bg-white dark:bg-card divide-y divide-border">
@@ -54,9 +50,9 @@ export default function OogaFileAnatomy() {
       <div className="mt-5 flex items-start gap-3 rounded-sm border border-[#B45309]/25 bg-[#B45309]/[0.06] px-5 py-4">
         <AlertTriangle size={16} className="text-[#B45309] shrink-0 mt-0.5" />
         <p className="font-body text-sm text-lead leading-relaxed">
-          Only plain data goes in automatically. No functions, loops, imports or clever tricks. If you
-          add hand-written drawing code instead — a custom <code className="font-mono text-xs">dress</code>{" "}
-          hook, for example — a maintainer has to read and approve it by hand, which takes longer.
+          The island never runs code from your repository. It checks the finished file and draws it, and if
+          something is wrong it keeps your last good version. New animations, sounds and behaviours cannot
+          come from a character: those are changes to the game, so ask a maintainer first.
         </p>
       </div>
     </div>

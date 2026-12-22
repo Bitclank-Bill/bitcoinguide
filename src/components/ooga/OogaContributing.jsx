@@ -1,30 +1,38 @@
 import React from "react";
 import { GitFork, Check, Lightbulb } from "lucide-react";
 
+const WAYS = [
+  { term: "Change something", body: "Code, a fix, docs, a test, art or sound. It counts when your pull request is merged." },
+  { term: "Report something", body: "A clear bug report counts when a merged pull request closes your issue, whoever wrote the fix." },
+  { term: "Design something", body: "It counts when a maintainer approves your proposal for building, in writing on its issue." },
+  { term: "Work with somebody", body: "It counts when their pull request is merged with you credited as co-author." },
+  { term: "Report a security problem", body: "Send it privately, the way SECURITY.md describes, never in a public issue. You can ask for credit once it leads to a fix." },
+];
+
 const STEPS = [
   {
-    title: "Make a GitHub account",
-    body: "Free, takes a minute. Your username becomes your caveman's name, so pick one you are happy to see on the island permanently.",
+    title: "Play first, and notice something",
+    body: "The best first change is small and comes from playing. For example: \"I got stuck trying to find the arcade. Help me make the directions clearer.\"",
   },
   {
-    title: "Fork the repository",
-    body: "\"Fork\" just means \"give me my own copy to work in.\" Press Fork on the repository page. You now have a version nobody else can change.",
+    title: "Check whether you need a yes",
+    body: "Bug fixes, corrections to docs, and speed or accessibility fixes need no permission. Anything new on the main island, a new place or game, shared controls, new panel tabs or anything on the server does: open a proposal issue and wait for a maintainer's written yes before building.",
   },
   {
-    title: "Add your file, right in the browser",
-    body: "In your fork, open src/characters, click \"Add file\", then \"Create new file\", and name it after your GitHub username with a .js ending. Paste in what your AI wrote. No installs, no terminal, nothing to download.",
+    title: "Fork it and make the change",
+    body: "\"Fork\" means \"give me my own copy to work in\". Your AI assistant can do this and write the code. Have it read AGENTS.md and CONTRIBUTING.md first. You answer for the result, so look at it yourself.",
   },
   {
-    title: "Commit the change",
-    body: "\"Commit\" is just \"save with a note.\" Something like add my character is fine. This saves the file into your fork.",
+    title: "Open a draft pull request to rock",
+    body: "A pull request means \"please consider my change\". Open it as a draft at the first commit, and make sure it targets rock, this project's main branch.",
   },
   {
-    title: "Open a pull request",
-    body: "A pull request means \"please consider my change.\" Press \"Contribute\", then \"Open pull request\" — and check that it targets rock, not main. rock is this project's main branch.",
+    title: "Mark it ready when it is finished",
+    body: "Run the checks, describe what you did, then choose Ready for review. An automated reviewer called Watchtower usually answers within minutes. Fix what it finds and stay with it: about half of first reviews ask for fixes.",
   },
   {
-    title: "Wait for checks, then get merged",
-    body: "Automated checks run on your pull request. A clean, data-only character that belongs to you normally gets bundled and merged on its own shortly after midnight UTC. If you included custom code, a maintainer reads it first.",
+    title: "A maintainer decides",
+    body: "Maintainers play community changes before merging them, and put them on the live island by hand, so a merged change can take a while to appear.",
   },
 ];
 
@@ -32,23 +40,43 @@ const JARGON = [
   { term: "Repository (repo)", body: "The folder holding all the project's files and their history." },
   { term: "Fork", body: "Your own copy of somebody else's repository." },
   { term: "Branch", body: "A parallel version of the project. This one's main branch is called rock." },
-  { term: "Commit", body: "A saved change with a short message attached." },
+  { term: "Commit", body: "A saved change with a short note attached." },
+  { term: "Draft", body: "A pull request that is not finished yet. Reviewers wait until you mark it ready." },
   { term: "Pull request (PR)", body: "A request for your change to be merged into the real project." },
   { term: "Merge", body: "Accepting those changes into the real thing." },
   { term: "Maintainer", body: "A person who reviews changes and approves them." },
-  { term: "Checks", body: "Automatic scripts that test whether your change is valid before anyone looks at it." },
+  { term: "Checks", body: "Automatic tests that must pass before a change can be merged." },
 ];
 
 export default function OogaContributing() {
   return (
     <div className="pb-14">
       <h2 className="font-heading text-2xl md:text-3xl font-light text-ink mb-2">
-        Crash course: contributing without being a developer
+        Become a contributor
       </h2>
       <p className="font-body text-base text-lead leading-relaxed mb-7">
-        GitHub looks intimidating and is mostly three ideas: copy, save, ask. Here is the whole
-        process, in order.
+        Making an Ooga lets you play. You become a contributor when something you did makes one of the
+        OogaBoogaX projects better. Any one of these is enough, and you do not need to write code.
       </p>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+        {WAYS.map((w) => (
+          <div key={w.term} className="rounded-sm border border-border bg-white dark:bg-card px-4 py-3">
+            <p className="font-body font-semibold text-ink text-sm mb-1">{w.term}</p>
+            <p className="font-body text-sm text-lead leading-relaxed">{w.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <p className="font-body text-sm text-lead leading-relaxed mb-10">
+        Contributors are listed under Contributing Oogas, and their Ooga lives on the island while they are
+        away. Making or restyling your own Ooga, comments, donations and unmerged pull requests do not count
+        on their own.
+      </p>
+
+      <h3 className="font-heading text-xl md:text-2xl font-light text-ink mb-5">
+        Your first change, step by step
+      </h3>
 
       <ol className="space-y-5 mb-10">
         {STEPS.map((step, i) => (
@@ -80,14 +108,13 @@ export default function OogaContributing() {
       <div className="flex items-start gap-3 rounded-sm border border-border bg-white dark:bg-card px-5 py-4">
         <Lightbulb size={16} className="text-[#B45309] shrink-0 mt-0.5" />
         <p className="font-body text-sm text-lead leading-relaxed">
-          You do not need to install anything, use git, or touch a terminal. Everything above happens
-          on github.com in a browser. Once you have merged your first one, the next one takes about
-          two minutes.
+          Not ready to change anything? A good bug report is one of the quickest ways in. Say what you did,
+          what happened and what you expected, and open it as an issue on GitHub.
         </p>
       </div>
 
       <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead/50 mt-4 flex items-center gap-1.5">
-        <Check size={11} /> A merged character shows up on the island after the next rebuild
+        <Check size={11} /> New contributors appear after the next merge and the deploy that follows it
       </p>
     </div>
   );

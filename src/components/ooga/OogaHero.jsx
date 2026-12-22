@@ -17,21 +17,21 @@ export default function OogaHero() {
         <OogaPalmTreeIcon className="h-10 w-10 md:h-12 md:w-12 shrink-0" />
       </div>
       <p className="x-tagline font-heading text-lg text-lead italic mb-3">
-        A floating island of caves, cavemen and arcade games — and one small file that puts you on it.
+        A floating island of caves, cavemen and arcade games. Sign in with GitHub and you have an Ooga of your own.
       </p>
       <div className="x-rule w-12 h-px bg-[#B45309]" />
 
       <div className="mt-6 space-y-4 font-body text-base text-lead leading-relaxed">
         <p>
-          Ooga Booga Land is a free 3D island you fly around in your browser. Its cliff caves hold real
+          Ooga Booga Land is a free 3D island you explore in your browser. Its cliff caves hold real
           projects, its arcade holds games, and the weather is the live Bitcoin mempool. It is built in
           plain JavaScript by the OogaBoogaX community, with no frameworks and no dependencies.
         </p>
         <p>
-          Every voxel caveman standing on that island is a real contributor. Feed one a banana and it
-          perks up. Your own caveman can be up there too — and you do not need to be a programmer to
-          make one. If you can copy and paste, describe a character, and click a few buttons on GitHub,
-          you can do this.
+          Your caveman is called an Ooga, and anyone with a free GitHub account can have one: sign in and
+          play. Want it to look like you? An AI coding assistant can build a custom one while you describe
+          it, no coding needed. Oogas whose owners helped improve the project live on the island even when
+          those people are away.
         </p>
       </div>
 

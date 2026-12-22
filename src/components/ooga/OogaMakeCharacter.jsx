@@ -1,36 +1,34 @@
 import React from "react";
-import { Sparkles, FolderOpen, Bot, Save, GitPullRequest } from "lucide-react";
+import { Sparkles, LogIn, Bot, Eye, Github, Info } from "lucide-react";
 import OogaPromptCard from "@/components/ooga/OogaPromptCard";
 
 const STEPS = [
   {
-    icon: Bot,
-    title: "Pick whatever AI you already like",
-    body: "ChatGPT, Claude, Gemini, Grok, a coding agent — any of them can do this. There is nothing special to install and no account to connect. The only thing that matters is that the AI follows the file format exactly.",
+    icon: LogIn,
+    title: "Get your first Ooga: just sign in",
+    body: "Open oogabooga.land and choose Sign in with GitHub. You get a ready-made Ooga straight away, named after your GitHub username. No file, no pull request, no waiting. If that is all you want, you are done.",
+    link: { label: "Open the island", href: "https://oogabooga.land" },
   },
   {
-    icon: FolderOpen,
-    title: "Copy a real character file as your template",
-    body: "Open the characters folder in the repository and open any file. Copy the whole thing. This is your template — it has the real, exact key names, so you are not guessing at what the game accepts.",
-    link: {
-      label: "Browse src/characters",
-      href: "https://github.com/OogaBoogaX/oogaboogaland/tree/rock/src/characters",
-    },
+    icon: Bot,
+    title: "Want your own look? Open an AI coding assistant",
+    body: "Use one that can search the web and work on your computer, such as Claude Code or Codex. An ordinary chat window can help you plan the look, but it cannot build it. Start in an empty folder and paste the prompt below.",
   },
   {
     icon: Sparkles,
-    title: "Describe your caveman to the AI",
-    body: "Paste the prompt below into your AI, replace the placeholders with your GitHub username, and paste the template file at the end. Then describe your character in your own words: hair, skin tone, face, build, hat, and the lines they should say.",
+    title: "Describe your caveman",
+    body: "The assistant reads the official guide and asks one simple question at a time: build, colours, clothes, hair, what it holds, what it says, and whether it has a pet. A photo helps but is optional, and \"you pick\" is a fine answer.",
   },
   {
-    icon: Save,
-    title: "Save the answer as one .js file",
-    body: "Your AI's answer should be a single file. Save it as src/characters/your-github-username.js — lowercase, matching your GitHub username exactly. If the AI wrapped it in markdown code fences, strip those lines out.",
+    icon: Eye,
+    title: "Look at it in the character studio",
+    body: "The assistant opens the game's own studio on your computer and shows you pictures after every round. Ask for changes until you are happy. Nothing is public until you say so.",
+    link: { label: "Try the studio on the island", href: "https://oogabooga.land/?scene=studio" },
   },
   {
-    icon: GitPullRequest,
-    title: "Upload it with a pull request",
-    body: "You can do this entirely on github.com — no command line. The crash course below walks through every click, including the one thing people get wrong: the pull request has to target the rock branch.",
+    icon: Github,
+    title: "Publish it to your own repository",
+    body: "Your finished Ooga goes into a public GitHub repository of your own, named ooga. Sign in on the island and your look appears within about a minute. Later changes go to the same repository, with no pull request and nobody to wait for.",
   },
 ];
 
@@ -41,8 +39,8 @@ export default function OogaMakeCharacter() {
         Make your own Ooga with AI
       </h2>
       <p className="font-body text-base text-lead leading-relaxed mb-7">
-        A character is a tiny data file — a name, a look, and a few things to say. That makes it a
-        perfect job for an AI assistant.
+        You talk, the assistant does the technical work, and you approve every step before anything is
+        shared.
       </p>
 
       <ol className="space-y-5">
@@ -76,6 +74,15 @@ export default function OogaMakeCharacter() {
       </ol>
 
       <OogaPromptCard />
+
+      <div className="mt-5 flex items-start gap-3 rounded-sm border border-[#B45309]/25 bg-[#B45309]/[0.06] px-5 py-4">
+        <Info size={16} className="text-[#B45309] shrink-0 mt-0.5" />
+        <p className="font-body text-sm text-lead leading-relaxed">
+          Followed an older version of this guide? You no longer send a character file to the island in a
+          pull request. New Oogas live in their owner's own repository. Characters that were already in the
+          island's cast before the change can keep updating the old way or move to a repository of their own.
+        </p>
+      </div>
     </div>
   );
 }

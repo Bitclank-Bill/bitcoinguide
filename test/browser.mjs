@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PAGES = [
   ["/", "landing"], ["/literature", "literature"], ["/gradually-then-suddenly-summary", "gradually-then-suddenly"], ["/resources", "resources"],
 ["/this-week", "this-week"], ["/social-card", "social-card"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
-  ["/video-essays", "video-essays"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
+  ["/video-essays", "video-essays"], ["/labs", "labs"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
   ["/forgot-password", "forgot-password"], ["/reset-password?token=nothing", "reset-password"], ["/no-such-page", "not-found"],
 ];
 
@@ -84,6 +84,19 @@ try {
   {
     const r = await fetch(`${ORIGIN}/faq`, { redirect: "manual" });
     if (r.status !== 301 || new URL(r.headers.get("location") || "", ORIGIN).pathname !== "/") failures.push(`/faq: expected a 301 to /, got ${r.status} ${r.headers.get("location")}`);
+  }
+
+  // The Labs page: EntropyLab opens its own site in a new window; Ooga Booga Land is a page here. The home page has
+  // one Labs bubble in place of the two.
+  {
+    const page = await context.newPage(); watch(page, "labs");
+    await page.goto(`${ORIGIN}/labs`);
+    const el = page.locator('a[href="https://entropylab.online/"]');
+    if ((await el.count()) !== 1 || (await el.getAttribute("target")) !== "_blank") failures.push("labs: no EntropyLab link opening a new window");
+    if (!(await page.locator('a[href="/oogabooga-land"]').count())) failures.push("labs: no way into Ooga Booga Land");
+    await page.goto(`${ORIGIN}/`);
+    if ((await page.locator('h1 a[href="/labs"]').count()) !== 1 || (await page.locator('h1 a[href="/oogabooga-land"], h1 button[aria-label^="EntropyLab"]').count())) failures.push("landing: expected exactly one Labs bubble beside the title");
+    await page.close();
   }
 
   // 2. Register with the mailed code, sign out, sign in.

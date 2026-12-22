@@ -3,13 +3,11 @@ import { BookOpen, Boxes, Newspaper, Twitter, Mail, Dices, KeyRound, Clapperboar
 import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
 import { Link } from "react-router-dom";
 import BeerTip from "@/components/BeerTip";
-import { Image } from "@/components/ui/image";
-import { useTheme } from "@/components/ThemeProvider";
-import { ENTROPYLAB_URL, ENTROPYLAB_THUMB_LIGHT, ENTROPYLAB_THUMB_DARK } from "@/components/EntropyLabLink";
+import { LABS_LABEL, LABS_PATH, LABS_TAGLINE } from "@/lib/labs";
 
 
 export default function FooterSection() {
-  const { theme } = useTheme();
+
   return (
     <footer className="relative border-t border-border py-3 md:py-4">
       <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
@@ -36,28 +34,12 @@ export default function FooterSection() {
               <Clapperboard className="text-[#FACC15]" size={18} strokeWidth={1.4} />
             </Link>
             <span className="font-mono text-xs text-lead/40 select-none" aria-hidden="true">/</span>
-            <Link to="/oogabooga-land" aria-label="Ooga Booga Land — make your own caveman" className="group relative flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
+            <Link to={LABS_PATH} aria-label={`${LABS_LABEL}: ${LABS_TAGLINE}`} className="group relative flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
               <OogaPalmTreeIcon className="w-[18px] h-[18px] shrink-0" />
               <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 font-mono text-[9px] tracking-[0.15em] uppercase text-parchment opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                Ooga Booga Land · make a caveman
+                {LABS_LABEL}
               </span>
             </Link>
-            <a
-              href={ENTROPYLAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="EntropyLab — air-gapped Bitcoin calculator (third-party site)"
-              className="group relative flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300"
-            >
-              <Image
-                src={theme === "dark" ? ENTROPYLAB_THUMB_DARK : ENTROPYLAB_THUMB_LIGHT}
-                alt="EntropyLab"
-                className="w-[18px] h-[18px] rounded-sm object-cover"
-              />
-              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 font-mono text-[9px] tracking-[0.15em] uppercase text-parchment opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                EntropyLab · beta · test only
-              </span>
-            </a>
           </div>
 
           <div className="flex items-center gap-3 md:flex-1 md:justify-end shrink-0">

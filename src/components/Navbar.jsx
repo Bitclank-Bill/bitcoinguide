@@ -31,8 +31,7 @@ import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import SearchBar from "@/components/SearchBar";
 import BeerTip from "@/components/BeerTip";
 import { useTheme } from "@/components/ThemeProvider";
-import { Image } from "@/components/ui/image";
-import { ENTROPYLAB_URL, ENTROPYLAB_THUMB_LIGHT, ENTROPYLAB_THUMB_DARK } from "@/components/EntropyLabLink";
+import { LABS_LABEL, LABS_PATH } from "@/lib/labs";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -41,7 +40,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const pageOrder = ["/", "/literature", "/resources", "/this-week", "/dice-entropy", "/passphrase", "/video-essays", "/oogabooga-land"];
+  const pageOrder = ["/", "/literature", "/resources", "/this-week", "/dice-entropy", "/passphrase", "/video-essays", "/labs", "/oogabooga-land"];
   const goRelative = (dir) => {
     const idx = pageOrder.indexOf(location.pathname);
     const next = idx === -1 ? 0 : (idx + dir + pageOrder.length) % pageOrder.length;
@@ -163,29 +162,12 @@ export default function Navbar() {
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
                 <Link
-                  to="/oogabooga-land"
+                  to={LABS_PATH}
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
                   <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
-                  Ooga Booga Land
-                  <span className="font-mono text-[9px] tracking-[0.15em] uppercase text-lead/50 ml-auto">(make a caveman)</span>
+                  {LABS_LABEL}
                 </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <a
-                  href={ENTROPYLAB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
-                >
-                  <Image
-                    src={theme === "dark" ? ENTROPYLAB_THUMB_DARK : ENTROPYLAB_THUMB_LIGHT}
-                    alt="EntropyLab"
-                    className="w-[15px] h-[15px] rounded-sm object-cover"
-                  />
-                  EntropyLab
-                  <span className="font-mono text-[9px] tracking-[0.15em] uppercase text-lead/50 ml-auto">(third-party site)</span>
-                </a>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -288,29 +270,13 @@ export default function Navbar() {
               Video Essays
             </Link>
             <Link
-              to="/oogabooga-land"
+              to={LABS_PATH}
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
               <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
-              Ooga Booga Land
-              <span className="font-mono text-[9px] tracking-[0.15em] uppercase text-lead/50">(make a caveman)</span>
+              {LABS_LABEL}
             </Link>
-            <a
-              href={ENTROPYLAB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
-            >
-              <Image
-                src={theme === "dark" ? ENTROPYLAB_THUMB_DARK : ENTROPYLAB_THUMB_LIGHT}
-                alt="EntropyLab"
-                className="w-[15px] h-[15px] rounded-sm object-cover"
-              />
-              EntropyLab
-              <span className="font-mono text-[9px] tracking-[0.15em] uppercase text-lead/50">(third-party site)</span>
-            </a>
           </div>
         </div>
       )}

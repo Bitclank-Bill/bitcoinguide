@@ -13,17 +13,22 @@ const GROUPS = [
   { label: "Store", color: "#16A34A", titles: ["Cold Storage & Hardware Wallets", "Hot Wallets (App Wallets)", "Desktop Wallet Software", "Seed Backup", "Build Your Own Air-Gapped Wallet", "Yeti 2.0 — Full 3-of-7 Multisig Setup", "Cold Storage with Inheritance"] },
   { label: "Run & Track", color: "#8B5CF6", titles: ["Nodes", "Lightning Payment Infrastructure", "Bitcoin Services", "Charts & Data"] },
 ];
+// Always the last heading on the page, below "More".
+const LAST = { label: "Catalogue", color: "#22C55E", titles: ["Built by Bitclank Bill"] };
 
 const grouped = (sections) => {
-  const placed = new Set(GROUPS.flatMap((g) => g.titles));
+  const placed = new Set([...GROUPS, LAST].flatMap((g) => g.titles));
   const more = sections.filter((s) => !placed.has(s.title));
+  const fill = (g) => ({ ...g, sections: g.titles.map((t) => sections.find((s) => s.title === t)).filter(Boolean) });
   return [
-    ...GROUPS.map((g) => ({ ...g, sections: g.titles.map((t) => sections.find((s) => s.title === t)).filter(Boolean) })),
+    ...GROUPS.map(fill),
     ...(more.length ? [{ label: "More", color: "#EC4899", sections: more }] : []),
+    fill(LAST),
   ];
 };
 
 function linkType(url) {
+  if (!url) return null;
   const u = url.toLowerCase();
   if (u.includes("youtube.com") || u.includes("youtu.be")) return "Video";
   if (u.includes("://x.com") || u.includes("twitter.com")) return "X";
@@ -184,7 +189,7 @@ export default function ResourceTree({ sections }) {
                       <ul>
                         {links.map((link) => {
                           const key = `${section.title}/${link.title}`;
-                          return <Item key={key} link={link} open={openLinks.has(key)} onToggle={() => toggleLink(key)} noLink={!!section.disableUrls} />;
+                          return <Item key={key} link={link} open={openLinks.has(key)} onToggle={() => toggleLink(key)} noLink={!!section.disableUrls || !link.url} />;
                         })}
                         {section.title === "Books & Literature" && !q && <li><ReadingListLink slim /></li>}
                       </ul>

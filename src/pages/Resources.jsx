@@ -859,6 +859,29 @@ export const sections = [
       },
     ],
   },
+  {
+    title: "Built by Bitclank Bill",
+    subtitle: "Apps by the maker of this guide.",
+    links: [
+      {
+        title: "Tee Sniper — Golf Tee Times",
+        url: "https://teesniper.app/",
+        thumbnail: "/assets/images/ext/teesniper-icon.png",
+        description: "Books your tee time the second the booking window opens. Works on Club Prophet courses.",
+      },
+      {
+        title: "My Go-To — Workers for a Day",
+        url: "https://mygoto.trade/",
+        thumbnail: "/assets/images/ext/mygoto-icon.png",
+        description: "Contractors find a worker for a day, and workers show the days they're open. A web app made for phones.",
+      },
+      {
+        title: "Nohoch — Club App",
+        thumbnail: "/assets/images/ext/nohoch-icon.png",
+        description: "The private app of an outdoor adventure club, for its families, coaches and crew. Members join through the club.",
+      },
+    ],
+  },
 ];
 
 export default function Resources() {

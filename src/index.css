@@ -1,88 +1,95 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+@tailwind variants;
 
+/* Look C — "Cypherpunk Terminal": phosphor green on black, square panes, monospace headings, amber for emphasis. */
 @layer base {
   :root {
-    --background: 40 33% 96%;
-    --foreground: 220 15% 12%;
-    --card: 40 33% 96%;
-    --card-foreground: 220 15% 12%;
-    --popover: 40 33% 96%;
-    --popover-foreground: 220 15% 12%;
-    --primary: 160 25% 27%;
-    --primary-foreground: 40 33% 96%;
-    --secondary: 40 20% 91%;
-    --secondary-foreground: 220 15% 12%;
-    --muted: 40 15% 90%;
-    --muted-foreground: 0 0% 55%;
-    --accent: 160 25% 27%;
-    --accent-foreground: 40 33% 96%;
-    --destructive: 0 84.2% 60.2%;
+    --background: 72 22% 94%;
+    --foreground: 150 30% 9%;
+    --card: 72 28% 97%;
+    --card-foreground: 150 30% 9%;
+    --popover: 72 28% 97%;
+    --popover-foreground: 150 30% 9%;
+    --primary: 146 78% 23%;
+    --primary-foreground: 72 28% 97%;
+    --secondary: 80 16% 88%;
+    --secondary-foreground: 150 30% 9%;
+    --muted: 80 14% 88%;
+    --muted-foreground: 140 8% 33%;
+    --accent: 146 78% 23%;
+    --accent-foreground: 72 28% 97%;
+    --destructive: 0 72% 48%;
     --destructive-foreground: 0 0% 98%;
-    --border: 40 15% 85%;
-    --input: 40 15% 85%;
-    --ring: 160 25% 27%;
-    --chart-1: 160 25% 27%;
+    --border: 100 10% 72%;
+    --input: 100 10% 68%;
+    --ring: 146 78% 23%;
+    --chart-1: 146 78% 23%;
     --chart-2: 30 60% 55%;
-    --chart-3: 220 15% 25%;
+    --chart-3: 150 30% 9%;
     --chart-4: 40 40% 70%;
-    --chart-5: 0 0% 55%;
-    --radius: 0.25rem;
-    --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
-    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --sidebar-background: 40 33% 96%;
-    --sidebar-foreground: 220 15% 12%;
-    --sidebar-primary: 160 25% 27%;
-    --sidebar-primary-foreground: 40 33% 96%;
-    --sidebar-accent: 40 20% 91%;
-    --sidebar-accent-foreground: 220 15% 12%;
-    --sidebar-border: 40 15% 85%;
-    --sidebar-ring: 160 25% 27%;
-    --parchment: 40 33% 96%;
-    --ink: 220 15% 12%;
-    --verdigris: 156 23% 24%;
-    --page-accent: #2D5247;
-    --lead: 0 0% 55%;
-    --copper: 29 57% 46%;
+    --chart-5: 140 8% 33%;
+    --sidebar-background: 72 22% 94%;
+    --sidebar-foreground: 150 30% 9%;
+    --sidebar-primary: 146 78% 23%;
+    --sidebar-primary-foreground: 72 28% 97%;
+    --sidebar-accent: 80 16% 88%;
+    --sidebar-accent-foreground: 150 30% 9%;
+    --sidebar-border: 100 10% 72%;
+    --sidebar-ring: 146 78% 23%;
+    --parchment: 72 22% 94%;
+    --ink: 150 30% 9%;
+    --verdigris: 146 78% 23%;
+    --page-accent: #12703A;
+    --lead: 140 8% 33%;
+    --copper: 32 95% 36%;
+    --radius: 0px;
+    --font-heading: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-display: 'JetBrains Mono Variable', ui-monospace, monospace;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   .dark {
-    --background: 220 18% 10%;
-    --foreground: 40 30% 90%;
-    --card: 220 18% 12%;
-    --card-foreground: 40 30% 90%;
-    --popover: 220 18% 12%;
-    --popover-foreground: 40 30% 90%;
-    --primary: 156 30% 50%;
-    --primary-foreground: 220 18% 10%;
-    --secondary: 220 15% 16%;
-    --secondary-foreground: 40 30% 90%;
-    --muted: 220 15% 16%;
-    --muted-foreground: 40 10% 65%;
-    --accent: 156 30% 50%;
-    --accent-foreground: 220 18% 10%;
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 40 30% 90%;
-    --border: 220 12% 22%;
-    --input: 220 12% 22%;
-    --ring: 156 30% 50%;
-    --sidebar-background: 220 18% 10%;
-    --sidebar-foreground: 40 30% 90%;
-    --sidebar-primary: 156 30% 50%;
-    --sidebar-primary-foreground: 220 18% 10%;
-    --sidebar-accent: 220 15% 16%;
-    --sidebar-accent-foreground: 40 30% 90%;
-    --sidebar-border: 220 12% 22%;
-    --sidebar-ring: 156 30% 50%;
-    --parchment: 220 18% 10%;
-    --ink: 40 30% 90%;
-    --verdigris: 156 35% 55%;
-    --page-accent: #5FAE8E;
-    --lead: 40 10% 65%;
-    --copper: 30 60% 60%;
+    --background: 140 16% 3.5%;
+    --foreground: 110 20% 86%;
+    --card: 140 14% 6%;
+    --card-foreground: 110 20% 86%;
+    --popover: 140 14% 7%;
+    --popover-foreground: 110 20% 86%;
+    --primary: 136 76% 56%;
+    --primary-foreground: 140 16% 3.5%;
+    --secondary: 140 10% 10%;
+    --secondary-foreground: 110 20% 86%;
+    --muted: 140 10% 10%;
+    --muted-foreground: 120 9% 58%;
+    --accent: 136 76% 56%;
+    --accent-foreground: 140 16% 3.5%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 136 16% 17%;
+    --input: 136 16% 22%;
+    --ring: 136 76% 56%;
+    --chart-1: 136 76% 56%;
+    --chart-2: 30 60% 55%;
+    --chart-3: 110 20% 86%;
+    --chart-4: 40 40% 70%;
+    --chart-5: 120 9% 58%;
+    --sidebar-background: 140 16% 3.5%;
+    --sidebar-foreground: 110 20% 86%;
+    --sidebar-primary: 136 76% 56%;
+    --sidebar-primary-foreground: 140 16% 3.5%;
+    --sidebar-accent: 140 10% 10%;
+    --sidebar-accent-foreground: 110 20% 86%;
+    --sidebar-border: 136 16% 17%;
+    --sidebar-ring: 136 76% 56%;
+    --parchment: 140 16% 3.5%;
+    --ink: 110 20% 86%;
+    --verdigris: 136 76% 56%;
+    --page-accent: #3BE477;
+    --lead: 120 9% 58%;
+    --copper: 40 100% 56%;
   }
 }
 
@@ -91,14 +98,21 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
     @apply bg-background text-foreground font-body;
-    font-size: 18px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.7;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    font-synthesis: none;
   }
 }
 
@@ -121,8 +135,8 @@ html {
 
 /* Selection color */
 ::selection {
-  background: hsl(160 25% 27% / 0.15);
-  color: hsl(220 15% 12%);
+  background: hsl(var(--primary) / 0.28);
+  color: hsl(var(--ink));
 }
 
 /* Menu icon pulse */
@@ -233,11 +247,114 @@ html {
 .np-serif { font-family: Georgia, 'Times New Roman', 'STIX Two Text', serif; }
 .np-dropcap::first-letter {
   float: left;
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 3.4rem;
   line-height: 0.78;
   font-weight: 700;
   margin-right: 0.45rem;
   margin-top: 0.2rem;
   color: #2a2520;
+}
+/* ───────────────────────── Look C: Cypherpunk Terminal ───────────────────────── */
+
+:root .font-heading { font-weight: 600; letter-spacing: -0.035em; font-style: normal; }
+:root .font-heading.font-light { font-weight: 500; }
+:root .font-mono { font-feature-settings: "zero"; }
+
+@keyframes x-cursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Page shell: a faint grid, like graph paper behind glass, and a glow from the top */
+:root .x-page {
+  background-image:
+    radial-gradient(ellipse 900px 380px at 50% -120px, color-mix(in srgb, var(--page-accent) 14%, transparent), transparent 70%),
+    linear-gradient(hsl(var(--border) / 0.38) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.38) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  background-repeat: no-repeat, repeat, repeat;
+}
+:root .x-rail { background: none; border-left: 1px dashed hsl(var(--border)); }
+:root .x-nav { background: hsl(var(--parchment) / 0.92); border-bottom: 1px solid hsl(var(--border)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+:root .x-brand { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.02em; }
+:root .x-brand::after { content: "\2588"; margin-left: 0.3em; color: hsl(var(--primary)); font-size: 0.8em; animation: x-cursor 1.1s steps(1) infinite; }
+:root .x-footer { background: hsl(var(--parchment)); }
+
+/* Page heads: a prompt, a command, a comment */
+:root .x-head svg.lucide { height: 2rem; width: 2rem; }
+:root .x-title { font-weight: 700; font-size: clamp(1.75rem, 4.4vw, 3.1rem); line-height: 1.08; letter-spacing: -0.05em; }
+:root .x-title::before { content: "> "; color: var(--page-accent); font-weight: 500; }
+:root .x-h2 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.045em; }
+:root .x-h2::before { content: "# "; color: var(--page-accent); font-weight: 500; }
+:root .x-tagline { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 0.92rem; line-height: 1.6; letter-spacing: 0; color: hsl(var(--lead)); margin-top: 0.75rem; }
+:root .x-tagline::before { content: "// "; color: var(--page-accent); }
+:root .x-rule:not(.shrink-0):not(.mx-auto) { width: 100%; height: 0; background: none !important; border-top: 1px dashed hsl(var(--border)); margin-top: 1.1rem; }
+:root .x-eyebrow { color: var(--page-accent); letter-spacing: 0.12em; font-size: 0.72rem; }
+:root .x-eyebrow::before { content: "[ "; } 
+:root .x-eyebrow::after { content: " ]"; }
+
+/* Cards: square panes with a coloured edge that glow when touched */
+:root .x-card { background: hsl(var(--card) / 0.92); border: 1px solid hsl(var(--border)); border-radius: 0; box-shadow: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease; }
+:root .x-card:hover { border-color: var(--page-accent); box-shadow: 0 0 0 1px var(--page-accent), 0 0 34px -10px var(--page-accent); }
+:root .x-strip { top: 0; bottom: 0; left: 0; right: auto; height: auto; width: 3px; }
+:root .x-card-title { font-family: var(--font-mono); font-weight: 700; font-size: 1.04rem; letter-spacing: -0.02em; }
+:root .x-chip { border-radius: 0; border-style: dashed; letter-spacing: 0.12em; }
+:root .x-chip:hover { border-style: solid; }
+:root .x-reslink { border-radius: 0; background: hsl(var(--parchment)); }
+:root .x-reslink h3 { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.45; }
+
+/* Literature list */
+:root .x-lit { border-bottom-style: dashed; }
+:root .x-lit-title { font-size: 1.08rem; font-weight: 600; line-height: 1.4; letter-spacing: -0.03em; }
+
+/* Reading: the essays stay in a plain sans for comfort; only their headings speak terminal */
+:root .x-prose { font-size: 1.08rem; line-height: 1.82; max-width: 40rem; color: hsl(var(--ink) / 0.88); }
+:root .x-prose > section + section { margin-top: 3rem; }
+:root .x-prose h2 { font-size: 1.28rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.04em; margin-bottom: 0.9rem; color: hsl(var(--ink)); }
+:root .x-prose h2::before { content: "## "; color: var(--page-accent); font-weight: 500; }
+:root .x-prose p + p { margin-top: 1.1em; }
+:root .x-prose strong { font-weight: 600; color: hsl(var(--primary)); }
+:root .x-prose em { color: hsl(var(--copper)); }
+
+/* The Ooga Booga Land film sits in a window; so does the reel placeholder */
+:root .x-film { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); box-shadow: 0 0 60px -24px hsl(var(--primary) / 0.55); }
+:root .x-film::before { content: "\25CF  \25CF  \25CF"; display: block; padding: 0.35rem 0.8rem; font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.1em; color: hsl(var(--lead) / 0.7); border-bottom: 1px solid hsl(var(--border)); }
+:root .x-film video { border: 0; border-radius: 0; display: block; }
+:root .x-empty { border-radius: 0; border-style: dashed; background: repeating-linear-gradient(0deg, hsl(136 76% 56% / 0.05) 0 1px, transparent 1px 4px), #050805; }
+:root .x-empty-poster { filter: grayscale(1) blur(2px); opacity: 0.14; }
+:root .x-empty-icon { border-radius: 0; }
+:root .x-empty-title { font-size: 1.15rem; font-weight: 700; }
+:root .x-empty-title::after { content: "\2588"; margin-left: 0.25em; animation: x-cursor 1.1s steps(1) infinite; }
+:root .x-empty-action { border-radius: 0; border-style: dashed; }
+
+/* Landing: one terminal window, five panes */
+:root .x-landing-main { padding-top: 5.5rem; }
+:root .x-landing-main > div { max-width: 66rem; width: calc(100% - 2rem); padding: 0; border: 1px solid hsl(var(--border)); background: hsl(var(--parchment) / 0.88); box-shadow: 0 0 0 1px hsl(var(--primary) / 0.05), 0 0 90px -30px hsl(var(--primary) / 0.5); }
+:root .x-landing-main > div::before { content: "\25CF  \25CF  \25CF"; display: block; padding: 0.5rem 1rem; font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em; color: hsl(var(--lead) / 0.7); border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
+:root .x-hero { text-align: left; margin: 0; padding: 2.75rem 2.25rem 2.5rem; }
+:root .x-hero-title { display: flex; justify-content: flex-start; align-items: center; gap: 0.35em; font-weight: 700; font-size: clamp(1.9rem, 6.2vw, 4.2rem); line-height: 1; letter-spacing: -0.06em; }
+:root .x-hero-title > span:first-child { position: static; margin: 0; height: 0.95em; width: 0.95em; flex: none; }
+:root .x-hero-title > div { position: static; transform: none; margin: 0; }
+:root .x-hero-title > div > a { height: 0.95em; width: 0.95em; }
+:root .x-hero-sub { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: clamp(0.82rem, 1.35vw, 0.98rem); line-height: 1.6; letter-spacing: 0; color: hsl(var(--lead)); margin: 1.4rem 0 0; max-width: none; }
+:root .x-hero-sub::before { content: "$ "; color: hsl(var(--primary)); }
+:root .x-hero-sub::after { content: "\2588"; margin-left: 0.3em; color: hsl(var(--primary)); animation: x-cursor 1.1s steps(1) infinite; }
+:root .x-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: hsl(var(--border)); border-top: 1px solid hsl(var(--border)); counter-reset: tile; }
+:root .x-tiles > * { grid-column: span 2 !important; }
+:root .x-tiles > *:nth-child(-n+2) { grid-column: span 3 !important; }
+:root .x-tile { background: hsl(var(--parchment)); border: 0; padding: 1.6rem 1.5rem 1.5rem 1.75rem; min-height: 10rem; counter-increment: tile; }
+:root .x-tile:hover { background: hsl(var(--card)); box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.6), inset 0 0 40px -18px hsl(var(--primary) / 0.6); border: 0; }
+:root .x-tile::after { content: "0x0" counter(tile); position: absolute; top: 1.05rem; right: 1.1rem; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.1em; color: hsl(var(--lead) / 0.65); }
+:root .x-tile-icon { margin-bottom: 1.5rem; }
+:root .x-tile-label { font-family: var(--font-mono); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.035em; }
+:root .x-tile-label::before { content: "./"; color: hsl(var(--primary)); font-weight: 500; }
+:root .x-tile-tag { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6; }
+:root .x-themebtn { border-radius: 0; top: 1.25rem; }
+@media (max-width: 767px) {
+  :root .x-tiles > *, :root .x-tiles > *:nth-child(-n+2) { grid-column: 1 / -1 !important; }
+  :root .x-tile { min-height: 0; padding: 1.25rem 1.25rem 1.2rem 1.5rem; }
+  :root .x-tile-icon { margin-bottom: 0.9rem; }
+  :root .x-hero { padding: 1.75rem 1.25rem 1.6rem; }
+  :root .x-landing-main { padding-top: 4.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .x-brand::after, :root .x-hero-sub::after, :root .x-empty-title::after { animation: none; }
 }

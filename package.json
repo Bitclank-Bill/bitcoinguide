@@ -16,6 +16,8 @@
     "deploy:production": "node scripts/ready.mjs && sh scripts/clean-tree.sh && npm test && npm run build && wrangler d1 migrations apply DB --remote --env production && wrangler deploy --env production"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@hello-pangea/dnd": "^17.0.0",
     "@hookform/resolvers": "^4.1.2",
     "@radix-ui/react-accordion": "^1.2.3",

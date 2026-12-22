@@ -13,12 +13,12 @@ import {
   ENTROPYLAB_DESCRIPTION,
   ENTROPYLAB_BETA_NOTE,
 } from "@/components/EntropyLabLink";
-import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR, OBL_ICON, OOGA_CHAT_ICON } from "@/lib/labs";
+import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR, OBL_ICON, OOGA_CHAT_ICON, MUSEUM_IMAGE, MUSEUM_PATH } from "@/lib/labs";
 
 const cardClass =
   "group relative flex flex-col h-full x-card rounded-2xl bg-white dark:bg-card p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/5 transition-shadow duration-300 overflow-hidden";
 
-// EntropyLab and Ooga Booga Land side by side, Ooga Chat across the full width below. EntropyLab is a third-party site and opens in a new window, as before.
+// EntropyLab and Ooga Booga Land side by side, the Genesis Museum and Ooga Chat across the full width below. EntropyLab is a third-party site and opens in a new window, as before.
 export default function Labs() {
   const { theme } = useTheme();
   return (
@@ -77,6 +77,20 @@ export default function Labs() {
             <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.15em] uppercase text-lead group-hover:text-ink">
               Enter <ArrowRight size={12} />
             </span>
+          </Link>
+
+          <Link to={MUSEUM_PATH} className={`${cardClass} md:col-span-2`}>
+            <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: "linear-gradient(90deg, #22D3EE, transparent)" }} />
+            <div className="grid md:grid-cols-[1fr_1.1fr] gap-5 md:gap-7 items-center">
+              <img src={MUSEUM_IMAGE} alt="" loading="lazy" className="w-full aspect-video object-cover rounded-lg md:order-2" />
+              <div>
+                <h2 className="x-card-title font-body font-semibold text-ink text-lg mb-1">Genesis Museum</h2>
+                <p className="font-body text-sm text-lead leading-relaxed mb-4">Walk through the technologies that led to Bitcoin, from 1974 to the first block, in a 3D room in your browser. No account needed.</p>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.15em] uppercase text-lead group-hover:text-ink">
+                  Enter <ArrowRight size={12} />
+                </span>
+              </div>
+            </div>
           </Link>
 
           <Link to="/ooga-chat" className={`${cardClass} md:col-span-2`}>

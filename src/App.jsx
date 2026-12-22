@@ -22,6 +22,7 @@ import VideoEssays from '@/pages/VideoEssays';
 import OogaBoogaLand from '@/pages/OogaBoogaLand';
 import Labs from '@/pages/Labs';
 import OogaChat from '@/pages/OogaChat';
+import GenesisMuseum from '@/pages/GenesisMuseum';
 import DicePassphrase from '@/pages/DicePassphrase';
 import Quantum from '@/pages/Quantum';
 // Add page imports here
@@ -58,6 +59,7 @@ const AuthenticatedApp = () => {
       <Route path="/dice-passphrase" element={<DicePassphrase />} />
       <Route path="/oogabooga-land" element={<OogaBoogaLand />} />
       <Route path="/ooga-chat" element={<OogaChat />} />
+      <Route path="/genesis-museum" element={<GenesisMuseum />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

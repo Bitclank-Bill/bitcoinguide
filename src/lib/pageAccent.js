@@ -16,6 +16,7 @@ const ACCENTS = {
   "/entropylab": { light: "#8B5CF6", dark: "#A78BFA" },
   "/labs": { light: "#4D7C0F", dark: "#84CC16" },
   "/oogabooga-land": { light: "#4D7C0F", dark: "#84CC16" },
+  "/genesis-museum": { light: "#0E7490", dark: "#22D3EE" },
   "/ooga-chat": { light: "#7C3AED", dark: "#B18AFF" },
 };
 

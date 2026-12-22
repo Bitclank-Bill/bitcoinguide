@@ -1,0 +1,671 @@
+{
+ "eras": [
+  {
+   "title": "Keys, hashes and packets",
+   "years": "1974 to 1985",
+   "color": "#22D3EE",
+   "exhibits": [
+    {
+     "key": "tcpip",
+     "title": "Packets",
+     "name": "TCP: packet network intercommunication",
+     "when": "May 1974",
+     "line": "Cerf and Kahn's protocol let different networks pass packets to one another: the Internet's design.",
+     "about": "Vinton Cerf and Robert Kahn's paper, \"A Protocol for Packet Network Intercommunication\", appeared in the IEEE Transactions on Communications in May 1974. It described a Transmission Control Program that let packets cross from one network to another through gateways, with the end hosts, not the network, responsible for getting every byte through. Split into TCP and IP in 1978 and switched on across the ARPANET on 1 January 1983, it is the open network Bitcoin's nodes still gossip over, on port 8333: anyone may join it, and no central server stands in it.",
+     "gave": "A network any computer can join and talk over",
+     "missing": "Nothing you could own or pay with",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://doi.org/10.1109/TCOM.1974.1092259",
+       "label": "Cerf & Kahn · A Protocol for Packet Network Intercommunication (1974)"
+      }
+     ]
+    },
+    {
+     "key": "dh",
+     "title": "Public keys",
+     "name": "Diffie–Hellman key exchange",
+     "when": "Nov 1976",
+     "line": "Two strangers agree a secret over an open line. Cryptography stops needing a courier.",
+     "about": "Whitfield Diffie and Martin Hellman's \"New Directions in Cryptography\" (IEEE Transactions on Information Theory, November 1976) proposed public-key cryptography: a key you can publish paired with one you keep, and a way for two parties who have never met to settle on a shared secret while anyone listens. Ralph Merkle had reached the same idea independently. Every Bitcoin address and signature rests on the public-key idea it opened, and since 2024 (BIP324, on by default from Bitcoin Core 27.0) nodes use the exchange itself, as ECDH on the curve secp256k1, to encrypt the links between them.",
+     "gave": "Keys you can publish, and secrets without a meeting",
+     "missing": "A way to sign, and anything worth owning",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://doi.org/10.1109/TIT.1976.1055638",
+       "label": "Diffie & Hellman · New Directions in Cryptography (1976)"
+      },
+      {
+       "href": "https://github.com/bitcoin/bips/blob/master/bip-0324.mediawiki",
+       "label": "BIP324 · version 2 P2P encrypted transport"
+      },
+      {
+       "href": "https://bitcoincore.org/en/releases/27.0/",
+       "label": "Bitcoin Core 27.0 (April 2024): v2 transport on by default"
+      }
+     ]
+    },
+    {
+     "key": "rsa",
+     "title": "Signatures",
+     "name": "RSA: public-key cryptosystems and digital signatures",
+     "when": "1977-78",
+     "line": "A lock anyone can shut and only one key opens, and the first practical digital signature.",
+     "about": "Ron Rivest, Adi Shamir and Leonard Adleman found the first practical public-key cryptosystem at MIT in 1977; their memo, MIT/LCS/TM-82, is dated April 1977, Martin Gardner's Scientific American column carried it that August, and \"A Method for Obtaining Digital Signatures and Public-Key Cryptosystems\" appeared in Communications of the ACM in February 1978. It made digital signatures real: a message signed with a private key that anyone can check with the public one. Every Bitcoin spend is such a signature, though on an elliptic curve rather than RSA's large primes.",
+     "gave": "Proof that the owner, and nobody else, agreed",
+     "missing": "Something to sign that is money",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://doi.org/10.1145/359340.359342",
+       "label": "Rivest, Shamir & Adleman · CACM (1978)"
+      }
+     ]
+    },
+    {
+     "key": "merkle",
+     "title": "Merkle trees",
+     "name": "Merkle's tree authentication",
+     "when": "Apr 1980",
+     "line": "Hash the leaves in pairs up to one root, and one short value vouches for them all.",
+     "about": "Ralph Merkle's \"Protocols for Public Key Cryptosystems\", given at the IEEE Symposium on Security and Privacy in April 1980, described tree authentication: hash the items in pairs, hash the pairs, and so on up to one root, so a short path of hashes proves any one item belongs. The whitepaper cites it as reference 7. Every Bitcoin block header carries the Merkle root of its transactions, so the block's proof of work seals every transaction in it, and a light wallet checks a payment with the block headers and a Merkle branch.",
+     "gave": "One hash that stands for a whole block of transactions",
+     "missing": "Who orders the leaves in time",
+     "link": "cite",
+     "ref": 7,
+     "sources": [
+      {
+       "href": "https://doi.org/10.1109/SP.1980.10006",
+       "label": "Merkle · Protocols for Public Key Cryptosystems (1980)"
+      }
+     ]
+    },
+    {
+     "key": "byzantine",
+     "title": "Byzantine generals",
+     "name": "Lamport, Shostak & Pease: the Byzantine Generals Problem",
+     "when": "Jul 1982",
+     "line": "Generals round a city must agree on one plan by messenger, though some of them lie.",
+     "about": "Leslie Lamport, Robert Shostak and Marshall Pease published \"The Byzantine Generals Problem\" in ACM Transactions on Programming Languages and Systems in July 1982: how can generals camped round a city agree on a plan by messenger when some generals, or messengers, are traitors? On 13 November 2008 Satoshi wrote to the cryptography list that the proof-of-work chain is a solution to the Byzantine Generals' Problem, and told the story as generals brute-forcing a password together.",
+     "gave": "The exact problem proof of work solves: agreement with traitors",
+     "missing": "A solution that needs no roll of known members",
+     "link": "named",
+     "sources": [
+      {
+       "href": "https://doi.org/10.1145/357172.357176",
+       "label": "Lamport, Shostak & Pease · The Byzantine Generals Problem (TOPLAS, Jul 1982)"
+      },
+      {
+       "href": "https://satoshi.nakamotoinstitute.org/emails/cryptography/11/",
+       "label": "Nakamoto · cryptography list, 13 Nov 2008 (Byzantine Generals)"
+      }
+     ]
+    },
+    {
+     "key": "chaum",
+     "title": "Blind signatures",
+     "name": "Chaum: blind signatures for untraceable payments",
+     "when": "Aug 1982",
+     "line": "A bank signs a note through a carbon-lined envelope and never sees the number inside.",
+     "about": "David Chaum presented \"Blind Signatures for Untraceable Payments\" at CRYPTO '82 in Santa Barbara in August 1982; the proceedings came out in 1983. His picture is a carbon-lined envelope: the bank signs the outside, the signature goes through onto the note inside, and the bank never sees which note it signed. It is the root of private digital cash. Every such scheme still needed the bank, to sign the notes and to keep the list of numbers already spent, and the bank is what Bitcoin set out to remove. It did not keep the blinding: its payments are public, under keys that carry no names.",
+     "gave": "Digital cash that keeps the payer private",
+     "missing": "The bank: a mint that can be shut",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://doi.org/10.1007/978-1-4757-0602-4_18",
+       "label": "Chaum · Blind Signatures for Untraceable Payments (1982)"
+      }
+     ]
+    },
+    {
+     "key": "ecc",
+     "title": "Elliptic curves",
+     "name": "Elliptic-curve cryptography",
+     "when": "1985",
+     "line": "Koblitz and Miller, separately, put public keys on a curve: same strength, far shorter keys.",
+     "about": "In 1985 Neal Koblitz and Victor Miller each, independently, proposed building public-key systems on the points of an elliptic curve, where adding points is easy and undoing it is hard. A 256-bit curve key is as strong as a 3,072-bit RSA key, and small keys keep every transaction short. Bitcoin signs with ECDSA, and with Schnorr signatures since Taproot in 2021, on the curve secp256k1, y² = x³ + 7 over a 256-bit prime field: a private key is a number, the public key that number of additions of the curve's base point.",
+     "gave": "The small, fast keys Bitcoin signs with",
+     "missing": "A use that was money",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://doi.org/10.1007/3-540-39799-X_31",
+       "label": "Miller · Use of Elliptic Curves in Cryptography (1985)"
+      },
+      {
+       "href": "https://doi.org/10.1090/S0025-5718-1987-0866109-5",
+       "label": "Koblitz · Elliptic Curve Cryptosystems (1987)"
+      },
+      {
+       "href": "https://www.secg.org/sec2-v2.pdf",
+       "label": "SECG · SEC 2, recommended curve secp256k1"
+      },
+      {
+       "href": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+       "label": "NIST SP 800-57 Part 1, table 2 · comparable key strengths"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cypherpunks and first digital cash",
+   "years": "1988 to 1994",
+   "color": "#A78BFA",
+   "exhibits": [
+    {
+     "key": "may88",
+     "title": "Crypto anarchy",
+     "name": "May: The Crypto Anarchist Manifesto",
+     "when": "1988",
+     "line": "Tim May's leaflet: cryptography will let people trade and speak beyond any state's reach.",
+     "about": "Timothy C. May wrote \"The Crypto Anarchist Manifesto\" in 1988 (his own FAQ dates it to August 1988) and handed it round at the Crypto '88 conference; he read it at the first cypherpunks meeting in September 1992, and posted it to the list that November. Deliberately echoing an older manifesto, it argued that public-key cryptography and anonymous networks would let people deal with one another without governments able to watch or stop them. It is the political soil the later money ideas grew in.",
+     "gave": "The idea that code, not law, could protect value",
+     "missing": "Any working money to trade in",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://nakamotoinstitute.org/library/crypto-anarchist-manifesto/",
+       "label": "May · The Crypto Anarchist Manifesto (1988)"
+      }
+     ]
+    },
+    {
+     "key": "digicash",
+     "title": "DigiCash",
+     "name": "DigiCash and ecash",
+     "when": "1989",
+     "line": "Chaum's company put blind signatures to work: ecash on a PC, trials from 1994, bankrupt in 1998.",
+     "about": "David Chaum founded DigiCash in Amsterdam to sell ecash, the blind-signature money of his papers; most accounts date the company to 1989, Wired's 1994 profile to 1990. Its CyberBucks trial ran from 1994 and Mark Twain Bank in St. Louis issued real-dollar ecash from 1995. Few merchants joined, the company went bankrupt in November 1998, and the lesson stuck: cash that depends on one issuer dies with it. In Bitcoin no company issues or clears the coins; every node keeps the record of what has been spent.",
+     "gave": "Proof that private digital cash could run",
+     "missing": "It ran on one company's server",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://www.wired.com/1994/12/emoney/",
+       "label": "Wired · E-Money (That's What I Want) (1994)"
+      }
+     ]
+    },
+    {
+     "key": "timestamp",
+     "title": "Time-stamping",
+     "name": "Haber & Stornetta: how to time-stamp a digital document",
+     "when": "Aug 1990",
+     "line": "Each stamp holds the hash of the one before; the newest is printed in the newspaper for all.",
+     "about": "Stuart Haber and W. Scott Stornetta presented \"How to Time-Stamp a Digital Document\" at CRYPTO '90 in August 1990; it appeared in the Journal of Cryptology in 1991. Each certificate carries the hash of the one before it, so a record altered or backdated no longer matches the hash the next one holds, and hiding that means remaking every later certificate; with Dave Bayer in 1993 they batched records under one Merkle root, as every Bitcoin block does. Their company, Surety, printed the chain's latest hash in the New York Times' classified ads every week from 1995. The whitepaper's \"timestamp server\" (its section 3) is this idea, and it cites them three times, as references 3, 4 and 5.",
+     "gave": "The linked hash chain, with its root published where nobody can change it",
+     "missing": "Still one stamping service to trust",
+     "link": "cite",
+     "ref": 3,
+     "sources": [
+      {
+       "href": "https://doi.org/10.1007/BF00196791",
+       "label": "Haber & Stornetta · How to Time-Stamp a Digital Document (1991)"
+      },
+      {
+       "href": "https://en.wikipedia.org/wiki/Stuart_Haber",
+       "label": "Surety and the New York Times hashes"
+      }
+     ]
+    },
+    {
+     "key": "pgp",
+     "title": "PGP",
+     "name": "Pretty Good Privacy",
+     "when": "Jun 1991",
+     "line": "Zimmermann gave strong encryption to anyone with a PC, free, and spread it on floppies and Usenet.",
+     "about": "Phil Zimmermann released PGP 1.0 in June 1991, free, so that ordinary people could encrypt and sign email with public keys. It spread by floppy and Usenet beyond US borders, which brought a three-year criminal export investigation, dropped in 1996. PGP made key pairs, fingerprints and signed messages everyday tools for the people who would later argue about digital money on the cypherpunks list.",
+     "gave": "Strong crypto in ordinary hands, and the web of trust",
+     "missing": "Money",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://www.philzimmermann.com/EN/essays/WhyIWrotePGP.html",
+       "label": "Zimmermann · Why I Wrote PGP (1991)"
+      }
+     ]
+    },
+    {
+     "key": "cypherpunks",
+     "title": "Cypherpunks",
+     "name": "The cypherpunks mailing list",
+     "when": "Sep 1992",
+     "line": "Hughes, May and Gilmore start the list where Hashcash and b-money were first posted.",
+     "about": "Eric Hughes, Timothy C. May and John Gilmore held the first meeting in September 1992 in the Bay Area; Jude Milhon named them cypherpunks. The mailing list that followed is where anonymous remailers, digital cash schemes, Hashcash (1997) and b-money (1998) were announced and picked apart. Satoshi later said of b-money that it had appeared \"on Cypherpunks\", though the whitepaper itself went to the Cryptography list. Hal Finney, on the cypherpunks list from its early days, ran Bitcoin from the start and received the first payment, in block 170, on 12 January 2009.",
+     "gave": "The room where the pieces were argued out",
+     "missing": "The design that joined them",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://nakamotoinstitute.org/library/cypherpunk-manifesto/",
+       "label": "Hughes · A Cypherpunk's Manifesto (1993)"
+      },
+      {
+       "href": "https://bitcointalk.org/index.php?topic=342.msg4508#msg4508",
+       "label": "Satoshi · bitcointalk, 20 Jul 2010 (b-money and Bitgold)"
+      }
+     ]
+    },
+    {
+     "key": "hughes93",
+     "title": "The manifesto",
+     "name": "Hughes: A Cypherpunk's Manifesto",
+     "when": "9 Mar 1993",
+     "line": "\"Cypherpunks write code.\" Privacy is built, not asked for.",
+     "about": "Eric Hughes's \"A Cypherpunk's Manifesto\", dated 9 March 1993, set the list's rule: privacy in an open society needs anonymous transaction systems, and the people who want them have to write the software themselves and give it away. \"Cypherpunks write code.\" In 2009 the Bitcoin software was released the same way, free and open, under a pen name, Satoshi Nakamoto, never tied to a real person. Its ledger is public: the privacy it gives comes from keys with no names on them.",
+     "gave": "The rule that the tools must exist, in the open",
+     "missing": "A money the tools could carry",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://nakamotoinstitute.org/library/cypherpunk-manifesto/",
+       "label": "Hughes · A Cypherpunk's Manifesto (1993)"
+      }
+     ]
+    },
+    {
+     "key": "cybercash",
+     "title": "CyberCash",
+     "name": "CyberCash and CyberCoin",
+     "when": "Aug 1994",
+     "line": "Card payments over the new web, then CyberCoin micropayments. Bankrupt in 2001.",
+     "about": "CyberCash was founded in Reston, Virginia, in August 1994 (William Melton, Daniel Lynch, Steve Crocker and Bruce Wilson) to move card payments across the Internet safely, with a wallet on the buyer's PC that sealed the card details so only CyberCash's gateway to the banks could open them; the shop passed them on unread. CyberCoin, its 1996 micropayment system, let people pay cents for a page. It filed for bankruptcy in 2001. Each payment still passed through a middleman, and the whitepaper opens on that cost: mediation makes small, casual payments impractical.",
+     "gave": "Proof people would pay online",
+     "missing": "It all went through one company's gateway",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://www.sec.gov/cgi-bin/browse-edgar?company=cybercash&type=10-K",
+       "label": "SEC EDGAR · CyberCash, Inc. filings"
+      },
+      {
+       "href": "https://www.rfc-editor.org/rfc/rfc1898",
+       "label": "RFC 1898 · CyberCash credit card protocol version 0.8 (1996)"
+      }
+     ]
+    },
+    {
+     "key": "cyphernomicon",
+     "title": "The FAQ",
+     "name": "May: The Cyphernomicon",
+     "when": "Sep 1994",
+     "line": "Tim May's book-length FAQ of the list: digital cash, reputations, remailers, all of it.",
+     "about": "In September 1994 Timothy C. May posted the Cyphernomicon, the cypherpunks' FAQ: hundreds of pages on anonymous remailers, digital cash, reputations and the politics round them. Its digital cash is still Chaum's kind: a bank issues the coins and catches double spending. It is a record of what the list already knew it wanted when Bitcoin arrived.",
+     "gave": "What the list wanted, written down years before the answer",
+     "missing": "Digital cash that needs no bank",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://nakamotoinstitute.org/library/cyphernomicon/",
+       "label": "May · The Cyphernomicon (1994)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Work, contracts and online money",
+   "years": "1996 to 1999",
+   "color": "#FF8C00",
+   "exhibits": [
+    {
+     "key": "mint",
+     "title": "How to make a mint",
+     "name": "The NSA's survey of anonymous electronic cash",
+     "when": "Jun 1996",
+     "line": "Three NSA researchers write up Chaum-style ecash: how it works and how it could be abused.",
+     "about": "\"How to Make a Mint: The Cryptography of Anonymous Electronic Cash\", dated 18 June 1996, was written by Laurie Law, Susan Sabett and Jerry Solinas of the NSA's Cryptology Division and later printed in the American University Law Review. It explains blind signatures, withdrawal and payment, and the double-spending problem that makes every such scheme lean on its bank. A public, careful statement of exactly what Bitcoin would have to solve without one: the whitepaper names the same trap, \"a trusted central authority, or mint, that checks every transaction for double spending\", and removes it.",
+     "gave": "A clear public account of ecash, double spending and all",
+     "missing": "Any way round the mint",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://groups.csail.mit.edu/mac/classes/6.805/articles/money/nsamint/nsamint.htm",
+       "label": "Law, Sabett & Solinas · How to Make a Mint (NSA, 1996)"
+      }
+     ]
+    },
+    {
+     "key": "egold",
+     "title": "e-gold",
+     "name": "e-gold: digital gold currency",
+     "when": "1996",
+     "line": "Grams of gold in a vault, moved between accounts online. Its founders pleaded guilty in 2008; transfers stopped in 2009.",
+     "about": "Douglas Jackson and Barry Downey launched e-gold in 1996: accounts denominated in grams of gold held in vaults, transferable to any other account on the web. By 2004 it had over a million accounts. In 2007 the company and its founders were indicted for running an unlicensed money transmitter; they pleaded guilty in July 2008, and transfers were suspended in 2009. Value with a single operator ends when the operator does.",
+     "gave": "Over a million accounts moving value online",
+     "missing": "The vault and the company could be seized",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://www.justice.gov/archive/opa/pr/2008/July/08-crm-635.html",
+       "label": "US DOJ · e-gold guilty plea (2008)"
+      }
+     ]
+    },
+    {
+     "key": "hashcash",
+     "title": "Hashcash",
+     "name": "Back: Hashcash proof of work",
+     "when": "28 Mar 1997",
+     "line": "Burn a little CPU to mint a stamp: a hash with leading zeros that anyone can check in an instant.",
+     "about": "Adam Back announced hash cash on the cypherpunks list on 28 March 1997 as postage against spam: the sender finds a header whose SHA-1 hash begins with twenty zero bits, which takes work, and the receiver checks it with one hash. His paper \"Hashcash – A Denial of Service Counter-Measure\" followed on 1 August 2002, and the whitepaper cites it as reference 6: Bitcoin's mining is a Hashcash-style proof of work on double SHA-256, chained block to block, so that changing an old block means redoing its work and all the work after it.",
+     "gave": "Proof of work: cost that can be verified",
+     "missing": "Stamps could not be passed on or counted",
+     "link": "cite",
+     "ref": 6,
+     "sources": [
+      {
+       "href": "http://www.hashcash.org/papers/announce.txt",
+       "label": "Back · hash cash postage implementation, cypherpunks (28 Mar 1997)"
+      },
+      {
+       "href": "http://www.hashcash.org/papers/hashcash.pdf",
+       "label": "Back · Hashcash, a Denial of Service Counter-Measure (2002)"
+      }
+     ]
+    },
+    {
+     "key": "szabo97",
+     "title": "Smart contracts",
+     "name": "Szabo: Formalizing and Securing Relationships on Public Networks",
+     "when": "Sep 1997",
+     "line": "A vending machine is a contract in hardware. Szabo asks what contracts in software could do.",
+     "about": "Nick Szabo's essay appeared in First Monday in September 1997. His humble example is the vending machine: put in the coin, get the drink, no clerk and no court; a contract enforced by the mechanism itself. He asked how far protocols on public networks could take that. Bitcoin's scripts, small and deliberately limited, are a first answer.",
+     "gave": "The idea of agreements enforced by code",
+     "missing": "A ledger to enforce them on",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://doi.org/10.5210/fm.v2i9.548",
+       "label": "Szabo · Formalizing and Securing Relationships on Public Networks (1997)"
+      }
+     ]
+    },
+    {
+     "key": "titles",
+     "title": "Property titles",
+     "name": "Szabo: Secure Property Titles with Owner Authority",
+     "when": "1998",
+     "line": "A register of who owns what, replicated across a club of servers so no clerk can forge a transfer.",
+     "about": "Nick Szabo's 1998 essay proposed a title registry kept not by one office but by a group of servers, each title a chain of transfers signed by its previous owner. A server cannot forge a transfer, which needs the owner's signature; a cheat is outvoted by the honest servers, and if cheats ever won the vote the honest ones could leave and carry the true titles on. It is the registry half of bit gold, and an early sketch of an ownership ledger with no single keeper.",
+     "gave": "A replicated registry of signed transfers",
+     "missing": "A cost to joining the club",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://nakamotoinstitute.org/library/secure-property-titles/",
+       "label": "Szabo · Secure Property Titles with Owner Authority (1998)"
+      }
+     ]
+    },
+    {
+     "key": "bmoney",
+     "title": "b-money",
+     "name": "Dai: b-money",
+     "when": "Nov 1998",
+     "line": "Money created by solving computational problems, every participant keeping a copy of the accounts.",
+     "about": "Wei Dai circulated b-money in November 1998: a scheme in which money is created by publishing solutions to computational problems, every participant keeps a database of how much everyone owns, and transfers are signed and broadcast. It is the whitepaper's first reference, and in 2010 Satoshi wrote that Bitcoin is an implementation of Dai's proposal and Szabo's Bitgold. Dai's design assumed a synchronous, unjammable broadcast channel; Bitcoin's chain of work is what replaced that assumption.",
+     "gave": "Proof of work as the mint; everyone holds the ledger",
+     "missing": "How everyone agrees which copy is right",
+     "link": "cite",
+     "ref": 1,
+     "sources": [
+      {
+       "href": "https://www.weidai.com/bmoney.txt",
+       "label": "Dai · b-money (1998)"
+      },
+      {
+       "href": "https://bitcointalk.org/index.php?topic=342.msg4508#msg4508",
+       "label": "Satoshi · bitcointalk, 20 Jul 2010 (b-money and Bitgold)"
+      }
+     ]
+    },
+    {
+     "key": "keiser",
+     "title": "Virtual specialist",
+     "name": "Keiser & Burns: a computer-implemented securities trading system",
+     "when": "7 Sep 1999",
+     "line": "A patent for a market run by software, used by the Hollywood Stock Exchange. No link to Bitcoin.",
+     "about": "US patent 5,950,176, \"Computer-implemented securities trading system with a virtual specialist function\", was granted to Timothy M. (Max) Keiser and Michael R. Burns on 7 September 1999 and ran the Hollywood Stock Exchange, a play-money market in film stocks. It appears on the prehistory chart this gallery grew from. We found no primary source tying it to Bitcoin's design, so it stands here as context, as the chart's own era of software markets.",
+     "gave": "A market made by a program rather than a floor",
+     "missing": "Any connection to Bitcoin's design that a source shows",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://patents.google.com/patent/US5950176A/en",
+       "label": "US Patent 5,950,176 · Keiser & Burns (1999)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Online worlds and peer to peer",
+   "years": "1998 to 2006",
+   "color": "#EC4899",
+   "exhibits": [
+    {
+     "key": "dotcom",
+     "title": "Web points",
+     "name": "Beenz and Flooz: dot-com web currencies",
+     "when": "1998-2001",
+     "line": "Points earned and spent across websites, issued by companies that folded in August 2001.",
+     "about": "Beenz (London, 1998) and Flooz (New York, 1999) sold web-wide points and gift money that shoppers earned or bought and spent at partner stores. Both ran out of money in August 2001 and their balances went with them. They are on the chart as demand: the web wanted its own money, and a company's promise was not enough.",
+     "gave": "Demand: people wanted money native to the web",
+     "missing": "An issuer that could not disappear",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://en.wikipedia.org/wiki/Flooz.com",
+       "label": "Flooz.com (1999–2001)"
+      },
+      {
+       "href": "https://en.wikipedia.org/wiki/Beenz.com",
+       "label": "Beenz.com (1998–2001)"
+      }
+     ]
+    },
+    {
+     "key": "games",
+     "title": "Game gold",
+     "name": "Virtual-world currencies and their markets",
+     "when": "2001",
+     "line": "Players traded game gold for real dollars; in 2001 an economist measured a game world's GDP.",
+     "about": "By 2001 players of online worlds were selling game currency and items for dollars on auction sites, and Edward Castronova's December 2001 paper \"Virtual Worlds\" worked out EverQuest's economy as if it were a country. The tokens had value because players agreed they did, but they were never safe: the publisher could print or confiscate them at will.",
+     "gave": "Proof that digital tokens take real value when people agree",
+     "missing": "The tokens belonged to the game's company",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=294828",
+       "label": "Castronova · Virtual Worlds (2001)"
+      }
+     ]
+    },
+    {
+     "key": "bittorrent",
+     "title": "BitTorrent",
+     "name": "Cohen: BitTorrent",
+     "when": "2 Jul 2001",
+     "line": "A file in pieces from a swarm of peers, each trading pieces tit for tat.",
+     "about": "Bram Cohen released BitTorrent on 2 July 2001: a file is cut into pieces, every downloader uploads the pieces it has, and peers favour those who give back. It proved a peer-to-peer system could run on incentives written into the protocol itself, the same idea the whitepaper builds into its own section on incentive.",
+     "gave": "Incentives built into a protocol",
+     "missing": "Nothing to settle who owned what",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://www.bittorrent.org/beps/bep_0003.html",
+       "label": "Cohen · The BitTorrent Protocol Specification (BEP 3)"
+      }
+     ]
+    },
+    {
+     "key": "dht",
+     "title": "Hash tables",
+     "name": "Distributed hash tables: Chord and its kin",
+     "when": "Aug 2001",
+     "line": "Chord, CAN, Pastry and Tapestry: find any key among thousands of peers in a few hops, no server.",
+     "about": "In 2001 four designs, Chord (SIGCOMM, August 2001), CAN, Pastry and Tapestry, showed how thousands of peers could share one lookup table with no server, each knowing only a few others. Kademlia followed in 2002. Bitcoin's network is simpler and older in spirit, flooding every transaction and block to every node, but the peer-to-peer engineering of these years is the water it swam in.",
+     "gave": "Peer-to-peer lookup at scale",
+     "missing": "Bitcoin chose gossip over lookup",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://doi.org/10.1145/383059.383071",
+       "label": "Stoica et al. · Chord (SIGCOMM 2001)"
+      }
+     ]
+    },
+    {
+     "key": "rpow",
+     "title": "RPOW",
+     "name": "Finney: Reusable Proofs of Work",
+     "when": "15 Aug 2004",
+     "line": "Hashcash tokens you can pass on, exchanged one for one by a server anyone can audit.",
+     "about": "Hal Finney announced RPOW on 15 August 2004. A Hashcash stamp is spent once; RPOW let its owner trade it in for a fresh token at a server, and that server ran inside an IBM 4758 secure coprocessor whose code anyone could verify by remote attestation. Transferable proof of work with a trusted machine instead of a trusted person. Finney was among the first to run Bitcoin and received the first payment, in block 170, on 12 January 2009.",
+     "gave": "Proof of work as a transferable token",
+     "missing": "The one server, however honest",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://nakamotoinstitute.org/library/rpow/",
+       "label": "Finney · RPOW, Reusable Proofs of Work (2004)"
+      }
+     ]
+    },
+    {
+     "key": "bitgold",
+     "title": "Bit gold",
+     "name": "Szabo: bit gold",
+     "when": "Dec 2005",
+     "line": "Solve a puzzle, timestamp the solution, register the owner, start the next puzzle from it.",
+     "about": "Nick Szabo says he conceived bit gold in 1998; he posted it on his blog Unenumerated in December 2005 (the 27th or 29th, by source). A challenge string is hashed with work, the solution timestamped and entered in a distributed title registry as its finder's, and the next challenge grows from it: a chain of proofs of work that nobody can forge. Each bit cost a different amount of work, as computers sped up, so the bits were not interchangeable and he needed a second layer to make them into money. Bitcoin's work secures the ledger instead, its difficulty adjusting to keep pace, so every bitcoin is alike. Satoshi named Bitgold beside b-money in 2010.",
+     "gave": "Chained proof of work as a scarce, unforgeable thing",
+     "missing": "The bits were not fungible, and the registry still needed trust",
+     "link": "named",
+     "sources": [
+      {
+       "href": "https://nakamotoinstitute.org/library/bit-gold/",
+       "label": "Szabo · Bit Gold (2005)"
+      },
+      {
+       "href": "https://bitcointalk.org/index.php?topic=342.msg4508#msg4508",
+       "label": "Satoshi · bitcointalk, 20 Jul 2010 (b-money and Bitgold)"
+      }
+     ]
+    },
+    {
+     "key": "lr",
+     "title": "Liberty Reserve",
+     "name": "Liberty Reserve: the last centralised e-currency",
+     "when": "2006",
+     "line": "A Costa Rican e-currency with no questions asked. Seized by the United States in May 2013.",
+     "about": "Liberty Reserve opened in 2006 in Costa Rica, issuing LR dollars and euros moved between accounts with little or no identity checking. In May 2013 the United States shut it down and charged its founder with running a six-billion-dollar laundering operation; he was sentenced in 2016. It stands at the end of the ring as the last of the issuers, and a late proof of why Bitcoin has none: in February 2009 Satoshi wrote that it was \"only the centrally controlled nature of those systems that doomed them\".",
+     "gave": "The counter-example: a central issuer ends in a courtroom",
+     "missing": "Everything Bitcoin is",
+     "link": "context",
+     "sources": [
+      {
+       "href": "https://www.justice.gov/opa/pr/manhattan-us-attorney-announces-charges-against-liberty-reserve-one-world-s-largest-digital",
+       "label": "US DOJ · Liberty Reserve charges (2013)"
+      },
+      {
+       "href": "https://krebsonsecurity.com/2013/05/u-s-government-seizes-libertyreserve-com/",
+       "label": "Krebs on Security · U.S. government seizes LibertyReserve.com (2013)"
+      },
+      {
+       "href": "https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/threads/1/",
+       "label": "Satoshi · P2P Foundation, 11 Feb 2009"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bitcoin",
+   "years": "2008 and 2009",
+   "color": "#F7931A",
+   "exhibits": [
+    {
+     "key": "satoshi",
+     "title": "Satoshi Nakamoto",
+     "name": "Satoshi Nakamoto",
+     "when": "2008 to 2011",
+     "line": "The name on the whitepaper and on the first Bitcoin software. Who stood behind it is not known.",
+     "about": "Satoshi Nakamoto is the name signed to the whitepaper and to the first Bitcoin software. Whether it stands for one person or for several has never been established, and this room does not guess. What is known is what was published under the name. The domain bitcoin.org was registered on 18 August 2008. The paper went to the cryptography mailing list on 31 October 2008. The genesis block is dated 3 January 2009 and carries that day's headline from The Times. Bitcoin 0.1 was announced to the same list on 8 January 2009, and block 1 followed the next day. For two years Satoshi wrote the code and answered the list and the forum, then stepped back: the last forum post is dated 12 December 2010, the software passed to Gavin Andresen and the other developers, and emails their recipients have since published run on to April 2011.",
+     "gave": "The paper, the first software, the first block",
+     "missing": "A face: the name is all there is",
+     "link": "author",
+     "sources": [
+      {
+       "href": "https://bitcoin.org/bitcoin.pdf",
+       "label": "bitcoin.org · the whitepaper (PDF)"
+      },
+      {
+       "href": "https://www.mail-archive.com/cryptography@metzdowd.com/msg09959.html",
+       "label": "Nakamoto · Bitcoin P2P e-cash paper, the cryptography list's thread (31 Oct 2008)"
+      },
+      {
+       "href": "https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+       "label": "mempool.space · block 0"
+      },
+      {
+       "href": "https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html",
+       "label": "Nakamoto · Bitcoin v0.1 released, cryptography list (8 Jan 2009)"
+      },
+      {
+       "href": "https://satoshi.nakamotoinstitute.org/",
+       "label": "Satoshi Nakamoto Institute · The Complete Satoshi (emails, posts, code)"
+      }
+     ]
+    },
+    {
+     "key": "whitepaper",
+     "title": "The whitepaper",
+     "name": "Bitcoin: A Peer-to-Peer Electronic Cash System",
+     "when": "31 Oct 2008",
+     "line": "Nine pages posted to the cryptography mailing list. Eight references, most of them in this room.",
+     "about": "Satoshi Nakamoto posted the paper to the cryptography mailing list on 31 October 2008: \"A purely peer-to-peer version of electronic cash\", in nine pages. Coins are chains of signatures; a network of nodes timestamps transactions into a chain of hash-based proof of work; the longest chain, the one with the most work, is the record, and honest nodes win while they hold most of the CPU power. Its references: b-money, Massias et al., Haber and Stornetta (three papers), Hashcash, Merkle, and Feller on probability.",
+     "gave": "The pieces joined: signatures, a timestamp chain of proof of work, the chain with the most work",
+     "missing": "The network, nine weeks away",
+     "link": "named",
+     "sources": [
+      {
+       "href": "https://bitcoin.org/en/bitcoin-paper",
+       "label": "Nakamoto · Bitcoin: A Peer-to-Peer Electronic Cash System (2008)"
+      },
+      {
+       "href": "https://www.metzdowd.com/pipermail/cryptography/2008-October/014810.html",
+       "label": "Nakamoto · Bitcoin P2P e-cash paper, cryptography list (31 Oct 2008)"
+      },
+      {
+       "href": "https://satoshi.nakamotoinstitute.org/emails/cryptography/11/",
+       "label": "Nakamoto · cryptography list, 13 Nov 2008 (Byzantine Generals)"
+      }
+     ]
+    },
+    {
+     "key": "genesis",
+     "title": "Block 0",
+     "name": "The genesis block",
+     "when": "3 Jan 2009",
+     "line": "18:15:05 UTC. One transaction, fifty unspendable bitcoin, and a headline from the day's paper.",
+     "about": "The first block has height 0 and a header time of 3 January 2009, 18:15:05 UTC. Its header, hashed twice with SHA-256, falls below the target, at the easiest difficulty there is: the proof of work. Its one transaction pays fifty bitcoin to the address 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa, a reward the software never lets anyone spend, and its coinbase carries the text \"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks\", a headline from that morning's paper that proves the block was not made earlier. The next block came six days later.",
+     "gave": "The first link of the chain",
+     "missing": "Nothing. Block 1 followed on 9 January",
+     "link": "named",
+     "sources": [
+      {
+       "href": "https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+       "label": "mempool.space · block 0"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

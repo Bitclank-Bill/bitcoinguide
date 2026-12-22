@@ -5,7 +5,8 @@
   "main": "worker/src/index.js",
   "compatibility_date": "2026-10-02",
   "observability": { "enabled": false },
-  // The built site (npm run build). The Worker runs first only for the API, the R2 media and uploads.
+  // The built site (npm run build). The Worker runs first only for the API, the R2 media and uploads. The OBL film
+  // (scripts/obl-video.mjs) is a static asset; the Worker passes it through and answers Range for seeking.
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/media/*", "/files/*"] },
   "vars": {
     "ENVIRONMENT": "local",

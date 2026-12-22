@@ -6,6 +6,7 @@ import OogaMakeCharacter from "@/components/ooga/OogaMakeCharacter";
 import OogaFileAnatomy from "@/components/ooga/OogaFileAnatomy";
 import OogaContributing from "@/components/ooga/OogaContributing";
 import OogaRules from "@/components/ooga/OogaRules";
+import OblFilm from "@/components/ooga/OblFilm";
 
 export default function OogaBoogaLand() {
   return (
@@ -17,6 +18,7 @@ export default function OogaBoogaLand() {
 
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <OogaHero />
+          <OblFilm />
           <OogaMakeCharacter />
           <OogaFileAnatomy />
           <OogaContributing />

@@ -4,7 +4,7 @@ import { clientIp, fromSite, json, readBody, refusal, Problem } from "./http.js"
 import { readSession, purgeSessions } from "./session.js";
 import { purgeTries } from "./guard.js";
 import * as accounts from "./accounts.js";
-import { btcpayWebhook, entityRoute, FUNCTIONS, sendEmailRoute, serveR2, uploadRoute } from "./routes.js";
+import { btcpayWebhook, entityRoute, FUNCTIONS, sendEmailRoute, serveAssetWithRange, serveR2, uploadRoute } from "./routes.js";
 import { llmRoute } from "./llm.js";
 import { refreshBip110Status } from "./bip110.js";
 import { BODY_MAX, CRONS } from "./config.js";
@@ -63,6 +63,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname.startsWith("/api/")) return await api(request, env, ctx, url);
+      if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/media/obl-ooga-life")) return await serveAssetWithRange(env, request);
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/media/")) return await serveR2(env, request, `media/${decodeURIComponent(url.pathname.slice(7))}`);
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/files/")) return await serveR2(env, request, `uploads/${decodeURIComponent(url.pathname.slice(7))}`);
       return env.ASSETS.fetch(request);

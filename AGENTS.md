@@ -23,6 +23,8 @@ the videos and reading PDFs Base44 still hosts).
 - `worker/migrations/`: the D1 tables. Add a new numbered file; never edit one that has been applied.
 - `pdf-guides/` + `scripts/build-pdfs.mjs`: the 15 PDF guides, made by `npm run build` into `public/guides/`.
 - `public/assets/images/`: every picture the site shows (from the Base44 asset pack).
+- `obl-video/` + `scripts/obl-video.mjs`: the Ooga Booga Land film, built in when `SHOW_OBL_VIDEO` is on (default)
+  and the files are there; `SHOW_OBL_VIDEO=false` leaves it out entirely.
 - `wrangler.jsonc`: top level is this computer; `env.production` is bitcoinguide.app.
 - `checks/`, `entropylab-fix/`, `fud-patrol-release/`: side work kept from the export, not part of the site build.
 

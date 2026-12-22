@@ -8,6 +8,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { CAPS, senderOf } from "../worker/src/mail.js";
 import { readJsonc, readJsoncText } from "../worker/test/cloudflare-host.mjs";
+import { oblVideoState } from "./obl-video.mjs";
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 /** Every secret the site reads (DEPLOY.md). The first ones it can't work without; the last is optional. */
@@ -42,6 +43,8 @@ const main = async () => {
     try { const c = readJsonc(new URL(`../${encodeURIComponent(dir.name)}/wrangler.jsonc`, root)); if (c.name === own) continue; for (const e of [c, ...Object.values(c.env || {})]) for (const d of e.d1_databases || []) others.push(d.database_id); } catch { /* not an app like this one */ }
   }
   const left = problems({ config, others });
+  const obl = oblVideoState();
+  if (obl.wanted && !obl.show) left.push(`The OBL film is switched on (SHOW_OBL_VIDEO) but ${obl.missing.join(", ")} isn't in ${obl.dir}. Copy the files in, or deploy with SHOW_OBL_VIDEO=false.`);
   if (!left.length && !process.argv.includes("--files")) {
     const r = spawnSync("npx", ["wrangler", "secret", "list", "--env", "production"], { cwd: root, encoding: "utf8" }); // names only
     if (r.status !== 0) left.push("Couldn't list the secret names. Are you signed in to Cloudflare (npx wrangler login)?");

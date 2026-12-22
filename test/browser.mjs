@@ -5,7 +5,7 @@
 // Run it with `npm run test:browser` (that holds the shared browser lock). It builds first unless --no-build.
 //   PLAYWRIGHT=/path/to/node_modules/playwright  where Playwright is (it isn't a dependency of the site)
 import { spawn, spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -107,11 +107,38 @@ try {
   {
     const page = await context.newPage(); watch(page, "labs");
     await page.goto(`${ORIGIN}/labs`);
+    await page.locator('a[href="/oogabooga-land"]').first().waitFor({ timeout: 10000 }).catch(() => {});
     const el = page.locator('a[href="https://entropylab.online/"]');
     if ((await el.count()) !== 1 || (await el.getAttribute("target")) !== "_blank") failures.push("labs: no EntropyLab link opening a new window");
     if (!(await page.locator('a[href="/oogabooga-land"]').count())) failures.push("labs: no way into Ooga Booga Land");
     await page.goto(`${ORIGIN}/`);
     if ((await page.locator('h1 a[href="/labs"]').count()) !== 1 || (await page.locator('h1 a[href="/oogabooga-land"], h1 button[aria-label^="EntropyLab"]').count())) failures.push("landing: expected exactly one Labs bubble beside the title");
+    await page.close();
+  }
+
+  // The OBL film: built in or not (scripts/obl-video.mjs), the page must match the build. In: the video with its
+  // poster, nothing loaded but the poster, and seeking (Range) works. Out: no section and no request.
+  {
+    const built = existsSync(join(root, "dist/media/obl-ooga-life.mp4"));
+    const page = await context.newPage(); watch(page, "obl-film");
+    const asked = []; page.on("request", (r) => { if (r.url().includes("/media/obl-ooga-life")) asked.push(new URL(r.url()).pathname); });
+    await page.goto(`${ORIGIN}/oogabooga-land`); await page.waitForLoadState("networkidle").catch(() => {});
+    await page.locator("h1, h2").first().waitFor({ timeout: 10000 }).catch(() => {});
+    const videos = await page.locator('video source[src="/media/obl-ooga-life.mp4"]').count();
+    const csp = (await page.request.get(`${ORIGIN}/oogabooga-land`)).headers()["content-security-policy"] || "";
+    if (!/media-src 'self'/.test(csp)) failures.push(`obl-film: the page's CSP doesn't keep media to this site (${csp})`);
+    if (built) {
+      if (videos !== 1) failures.push(`obl-film: built in, but the page shows ${videos} video(s)`);
+      if (!(await page.locator('video[poster="/media/obl-ooga-life-poster.jpg"]').count())) failures.push("obl-film: no poster");
+      if ((await page.locator("video").first().getAttribute("preload")) !== "none") failures.push("obl-film: preload isn't none");
+      if (asked.some((p) => p.endsWith(".mp4"))) failures.push("obl-film: the film loaded before play");
+      const r = await fetch(`${ORIGIN}/media/obl-ooga-life.mp4`, { headers: { range: "bytes=0-3" } });
+      if (r.status !== 206 || (await r.arrayBuffer()).byteLength !== 4) failures.push(`obl-film: a Range request answered ${r.status}, so seeking won't work`);
+      notes.push("obl-film: built in and checked");
+    } else {
+      if (videos || asked.length) failures.push(`obl-film: left out of the build, but the page has ${videos} video(s) and ${asked.length} request(s)`);
+      notes.push("obl-film: left out of this build, checked that nothing of it shows or loads");
+    }
     await page.close();
   }
 

@@ -339,3 +339,26 @@ export const serveR2 = async (env, request, key) => {
   h.set("content-length", String(obj.size));
   return new Response(request.method === "HEAD" ? null : obj.body, { headers: h });
 };
+
+/**
+ * The OBL film's files (/media/obl-ooga-life*) are static assets (scripts/obl-video.mjs). The Worker passes them
+ * through and answers Range itself when the assets server sends the whole file, so seeking always works.
+ */
+export const serveAssetWithRange = async (env, request) => {
+  const range = request.headers.get("range");
+  const res = await env.ASSETS.fetch(new Request(request.url, { method: "GET" }));
+  if (!res.ok) return res;
+  const h = new Headers(res.headers);
+  h.set("accept-ranges", "bytes");
+  const m = range && res.status === 200 ? /^bytes=(\d*)-(\d*)$/.exec(range.trim()) : null;
+  if (!m || (m[1] === "" && m[2] === "")) {
+    return new Response(request.method === "HEAD" ? null : res.body, { status: res.status, headers: h });
+  }
+  const buf = await res.arrayBuffer(), size = buf.byteLength;
+  let start, end;
+  if (m[1] === "") { start = Math.max(0, size - Number(m[2])); end = size - 1; } else { start = Number(m[1]); end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (start >= size || start > end) { h.set("content-range", `bytes */${size}`); return new Response(null, { status: 416, headers: h }); }
+  h.set("content-range", `bytes ${start}-${end}/${size}`);
+  h.set("content-length", String(end - start + 1));
+  return new Response(request.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206, headers: h });
+};

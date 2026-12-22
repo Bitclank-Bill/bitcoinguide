@@ -12,13 +12,13 @@ the videos and reading PDFs Base44 still hosts).
 - `src/`: the React site (Vite, Tailwind, shadcn/ui). Pages talk only to `src/api/client.js`, which keeps the call
   shapes the pages always used (`api.auth.*`, `api.entities.<Name>.*`, `api.functions.invoke`, `api.integrations.Core.*`).
 - `worker/src/`: one Cloudflare Worker. It serves the built site (`dist/`) and the API under `/api`:
-  - `index.js` router, and `scheduled()` for the two Cron Triggers (BIP-110 refresh, This Week in Bitcoin).
+  - `index.js` router, and `scheduled()` for the Cron Trigger (BIP-110 refresh).
   - `accounts.js`, `session.js`, `guard.js`, `mail.js`: email + password accounts with a mailed 6-digit code,
     password reset by link, cookie sessions and sign-in limits (the My Go-To way, `../go-to-hands`).
   - `routes.js`: the old Base44 functions (`/api/functions/<name>`), the entities (`/api/entities/<Name>`) with who may
     read and write each, mail-to-self, uploads, and R2 serving for `/media/*` and `/files/*`.
   - `btcpay.js` (BTCPay Greenfield, signed webhook at `/api/btcpay/webhook`), `speed.js` (debate checkouts),
-    `llm.js` (Claude, model `claude-sonnet-5-5`, for InvokeLLM; prompts unchanged), `weekly.js`, `linkpreview.js`,
+    `llm.js` (Claude, model `claude-sonnet-5-5`, for InvokeLLM; prompts unchanged), `bip110.js`, `linkpreview.js`,
     `github-issues.js`.
 - `worker/migrations/`: the D1 tables. Add a new numbered file; never edit one that has been applied.
 - `pdf-guides/` + `scripts/build-pdfs.mjs`: the 15 PDF guides, made by `npm run build` into `public/guides/`.

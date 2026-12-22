@@ -5,7 +5,7 @@ import { bump, placeOf } from "./guard.js";
 import { ENTITIES, find, get, insert, newId, remove, update } from "./db.js";
 import { createGreenfieldInvoice, extractPaymentMethods, finalizeDebatePayment, finalizeInvoice, getGreenfieldInvoice, mapStatus, settledMethod, verifyWebhookSignature, btcpayConfig } from "./btcpay.js";
 import { createCheckoutSession, extractSessionPayment, getCheckoutSession, mapSessionStatus } from "./speed.js";
-import { createWeeklyPost, fetchBip110Signaling, refreshBip110Status } from "./weekly.js";
+import { fetchBip110Signaling, refreshBip110Status } from "./bip110.js";
 import { fetchLinkPreview } from "./linkpreview.js";
 import { ISSUES, REPO } from "./github-issues.js";
 import { send } from "./mail.js";
@@ -174,9 +174,8 @@ const notifyDebateResponse = async ({ env, db, body, me, now }) => {
   return json({ notified: true });
 };
 
-// ── Weekly post, BIP-110, link previews, GitHub ──
+// ── BIP-110, link previews, GitHub ──
 
-const runWeekly = async ({ env, body, me }) => { admin(me); return json(await createWeeklyPost(env, { date: body.date })); };
 const runBip110Refresh = async ({ env, me }) => { admin(me); return json(await refreshBip110Status(env)); };
 const getBip110 = async ({ env }) => json(await fetchBip110Signaling(env));
 const linkPreview = async ({ db, body, ip, now }) => {
@@ -200,13 +199,13 @@ const openIssue = (name) => async ({ env, me }) => {
 export const FUNCTIONS = {
   createBtcpayInvoice, checkBtcpayInvoiceStatus, createDonationInvoice,
   createDebateInvoice, checkDebateInvoiceStatus, checkDebateMembership, createDebate, notifyDebateResponse,
-  createWeeklyPost: runWeekly, refreshBip110Status: runBip110Refresh, fetchBip110Signaling: getBip110, fetchLinkPreview: linkPreview,
+  refreshBip110Status: runBip110Refresh, fetchBip110Signaling: getBip110, fetchLinkPreview: linkPreview,
   openEntropyLabIssue: openIssue("openEntropyLabIssue"), openEntropyLabI18nIssue: openIssue("openEntropyLabI18nIssue"), openEntropyLabKeyStationIssue: openIssue("openEntropyLabKeyStationIssue"),
 };
 
 // ── Entities ──
 
-const PUBLIC_READ = new Set(["WeeklyBitcoin", "Product", "Bip110Status", "Debate"]);
+const PUBLIC_READ = new Set(["Product", "Bip110Status", "Debate"]);
 const OWN_READ = new Set(["Access", "Receipt", "Invoice", "DebatePayment"]);
 const parseQuery = (url) => { try { const q = JSON.parse(url.searchParams.get("q") || "{}"); return q && typeof q === "object" && !Array.isArray(q) ? q : {}; } catch { return {}; } };
 const ownView = (name, row, me) => (OWN_READ.has(name) && me.role !== "admin" && row.user_id !== me.id ? null : row);

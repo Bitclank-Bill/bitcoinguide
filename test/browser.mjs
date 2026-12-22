@@ -21,7 +21,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Every route in src/App.jsx, and a made-up one for the not-found page.
 const PAGES = [
   ["/", "landing"], ["/literature", "literature"], ["/gradually-then-suddenly-summary", "gradually-then-suddenly"], ["/resources", "resources"],
-["/this-week", "this-week"], ["/social-card", "social-card"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
+["/social-card", "social-card"], ["/dice-passphrase", "dice-passphrase"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
   ["/video-essays", "video-essays"], ["/labs", "labs"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
   ["/forgot-password", "forgot-password"], ["/reset-password?token=nothing", "reset-password"], ["/no-such-page", "not-found"],
 ];
@@ -80,10 +80,26 @@ try {
     await page.close();
   }
 
-  // The AI FAQ page was removed: its old address goes home with a 301.
+  // Removed pages (the AI FAQ, This Week in Bitcoin): their old addresses go home with a 301.
+  for (const gone of ["/faq", "/this-week"]) {
+    const r = await fetch(`${ORIGIN}${gone}`, { redirect: "manual" });
+    if (r.status !== 301 || new URL(r.headers.get("location") || "", ORIGIN).pathname !== "/") failures.push(`${gone}: expected a 301 to /, got ${r.status} ${r.headers.get("location")}`);
+  }
+
+  // The five main tabs, in order, on the home page and in the menu.
   {
-    const r = await fetch(`${ORIGIN}/faq`, { redirect: "manual" });
-    if (r.status !== 301 || new URL(r.headers.get("location") || "", ORIGIN).pathname !== "/") failures.push(`/faq: expected a 301 to /, got ${r.status} ${r.headers.get("location")}`);
+    const TABS = ["/literature", "/resources", "/labs", "/dice-passphrase", "/video-essays"];
+    const page = await context.newPage(); watch(page, "tabs");
+    await page.goto(`${ORIGIN}/`);
+    const landing = await page.locator("section .grid a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    if (JSON.stringify(landing) !== JSON.stringify(TABS)) failures.push(`landing tabs: ${JSON.stringify(landing)}`);
+    await page.goto(`${ORIGIN}/literature`);
+    await page.getByRole("button", { name: /navigate/i }).click();
+    const menu = await page.locator("[role=menu] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    if (JSON.stringify(menu) !== JSON.stringify(TABS)) failures.push(`menu tabs: ${JSON.stringify(menu)}`);
+    await page.goto(`${ORIGIN}/dice-passphrase`);
+    for (const t of ["/dice-entropy", "/passphrase"]) if (!(await page.locator(`a[href="${t}"]`).count())) failures.push(`dice-passphrase: no link to ${t}`);
+    await page.close();
   }
 
   // The Labs page: EntropyLab opens its own site in a new window; Ooga Booga Land is a page here. The home page has

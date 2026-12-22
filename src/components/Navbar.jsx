@@ -8,13 +8,11 @@ import {
   BookOpen,
   Boxes,
   MessageSquare,
-  Newspaper,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
   Compass,
   Dices,
-  KeyRound,
   Clapperboard,
 } from "lucide-react";
 import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
@@ -31,7 +29,7 @@ import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import SearchBar from "@/components/SearchBar";
 import BeerTip from "@/components/BeerTip";
 import { useTheme } from "@/components/ThemeProvider";
-import { LABS_LABEL, LABS_PATH } from "@/lib/labs";
+import { LABS_LABEL, LABS_PATH, DICE_LABEL, DICE_PATH } from "@/lib/labs";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -40,7 +38,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const pageOrder = ["/", "/literature", "/resources", "/this-week", "/dice-entropy", "/passphrase", "/video-essays", "/labs", "/oogabooga-land"];
+  const pageOrder = ["/", "/literature", "/resources", "/labs", "/oogabooga-land", "/dice-passphrase", "/dice-entropy", "/passphrase", "/video-essays"];
   const goRelative = (dir) => {
     const idx = pageOrder.indexOf(location.pathname);
     const next = idx === -1 ? 0 : (idx + dir + pageOrder.length) % pageOrder.length;
@@ -125,29 +123,20 @@ export default function Navbar() {
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link
-                  to="/this-week"
+                  to={LABS_PATH}
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
-                  <Newspaper size={15} className="text-ink" />
-                  This Week
+                  <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
+                  {LABS_LABEL}
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link
-                  to="/dice-entropy"
+                  to={DICE_PATH}
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
                   <Dices size={15} className="text-[#8B5CF6]" />
-                  Dice Rolls
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link
-                  to="/passphrase"
-                  className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
-                >
-                  <KeyRound size={15} className="text-[#16A34A]" />
-                  Passphrase
+                  {DICE_LABEL}
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
@@ -157,16 +146,6 @@ export default function Navbar() {
                 >
                   <Clapperboard size={15} className="text-[#FACC15]" />
                   Video Essays
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link
-                  to={LABS_PATH}
-                  className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
-                >
-                  <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
-                  {LABS_LABEL}
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -238,28 +217,20 @@ export default function Navbar() {
               Resources
             </Link>
             <Link
-              to="/this-week"
+              to={LABS_PATH}
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
-              <Newspaper size={15} className="text-ink" />
-              This Week
+              <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
+              {LABS_LABEL}
             </Link>
             <Link
-              to="/dice-entropy"
+              to={DICE_PATH}
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
               <Dices size={15} className="text-[#8B5CF6]" />
-              Dice Rolls
-            </Link>
-            <Link
-              to="/passphrase"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
-            >
-              <KeyRound size={15} className="text-[#16A34A]" />
-              Passphrase
+              {DICE_LABEL}
             </Link>
             <Link
               to="/video-essays"
@@ -268,14 +239,6 @@ export default function Navbar() {
             >
               <Clapperboard size={15} className="text-[#FACC15]" />
               Video Essays
-            </Link>
-            <Link
-              to={LABS_PATH}
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
-            >
-              <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
-              {LABS_LABEL}
             </Link>
           </div>
         </div>

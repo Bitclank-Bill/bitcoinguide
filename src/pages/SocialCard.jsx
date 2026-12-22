@@ -2,9 +2,7 @@ import React, { useRef, useState, useEffect } from "react";
 import {
   BookOpen,
   Boxes,
-  Newspaper,
   Dices,
-  KeyRound,
   Clapperboard,
   Sun,
   Moon,
@@ -18,18 +16,28 @@ import {
   X,
 } from "lucide-react";
 import html2canvas from "html2canvas";
+import OogaCavemanIcon from "@/components/OogaCavemanIcon";
+import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
+
+// The Labs caveman, sized like the lucide icons it sits beside.
+function CavemanIcon({ size = 24, style }) {
+  return (
+    <span style={{ display: "inline-block", width: size, height: size, ...(style?.marginBottom ? { marginBottom: style.marginBottom } : {}) }}>
+      <OogaCavemanIcon className="w-full h-full" />
+    </span>
+  );
+}
 
 const SECTIONS = [
   { key: "literature", label: "Literature", sub: "The essential essays & articles", Icon: BookOpen, color: "#3B82F6" },
   { key: "resources", label: "Resources", sub: "Everything to buy, store & understand", Icon: Boxes, color: "#FF8C00" },
-  { key: "this-week", label: "This Week", sub: "Weekly news & Bitcoin events", Icon: Newspaper, color: "#10B981" },
-  { key: "dice", label: "Dice Rolls", sub: "Generate seeds with dice entropy", Icon: Dices, color: "#8B5CF6" },
-  { key: "passphrase", label: "Passphrase", sub: "Dice-based BIP39 passphrase guide", Icon: KeyRound, color: "#16A34A" },
+  { key: "labs", label: LABS_LABEL, sub: LABS_TAGLINE, Icon: CavemanIcon, color: LABS_COLOR },
+  { key: "dice-passphrase", label: DICE_LABEL, sub: DICE_TAGLINE, Icon: Dices, color: DICE_COLOR },
   { key: "video-essays", label: "Video Essays", sub: "Modular slideshows & visual essays", Icon: Clapperboard, color: "#FACC15" },
 ];
 
-const BENTO_WIDE = ["literature", "resources", "video-essays"];
-const BENTO_NARROW = ["this-week", "dice", "passphrase"];
+const BENTO_WIDE = ["literature", "resources", "labs"];
+const BENTO_NARROW = ["dice-passphrase", "video-essays"];
 
 const RESOURCES_GRID = [
   { label: "Evolution of Money", color: "#F5A623", image: "/assets/images/60f1062c4_IMG_0279.png" },

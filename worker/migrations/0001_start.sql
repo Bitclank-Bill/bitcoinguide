@@ -1,6 +1,6 @@
 -- The Bitcoin Guide's database: the nine Base44 entities as tables, plus sign-in. Times are ISO strings in the columns
 -- the pages read (created_date, updated_date, settled_date, ...) and milliseconds in the sign-in tables. Arrays and
--- objects the pages keep inside a row (a debate's arguments and votes, a weekly post's items) are JSON text.
+-- objects the pages keep inside a row (a debate's arguments and votes) are JSON text.
 
 -- Accounts. role: 'user' or 'admin' (set by hand, DEPLOY.md). verified_at: when the emailed code was typed.
 CREATE TABLE users (
@@ -159,16 +159,6 @@ CREATE TABLE debate_payments (
 CREATE INDEX debate_payments_btcpay ON debate_payments(btcpay_invoice_id);
 CREATE INDEX debate_payments_user ON debate_payments(user_id, action_type, status);
 
--- "This Week in Bitcoin". items: JSON array (base44/entities/WeeklyBitcoin.jsonc).
-CREATE TABLE weekly_bitcoin (
-  id TEXT PRIMARY KEY,
-  week_of TEXT NOT NULL UNIQUE,
-  title TEXT NOT NULL,
-  summary TEXT NOT NULL DEFAULT '',
-  items TEXT NOT NULL DEFAULT '[]',
-  created_date TEXT NOT NULL,
-  updated_date TEXT NOT NULL
-);
 -- The latest BIP-110 signalling numbers (one row, refreshed twice a day).
 CREATE TABLE bip110_status (
   id TEXT PRIMARY KEY,

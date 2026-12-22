@@ -1,14 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Newspaper, BookOpen, Boxes, Dices, KeyRound, Clapperboard, Sun, Moon, ExternalLink } from "lucide-react";
+import { BookOpen, Boxes, Dices, Clapperboard, Sun, Moon, ExternalLink } from "lucide-react";
 import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
 import LabsHeaderBubble from "@/components/LabsHeaderBubble";
+import OogaCavemanIcon from "@/components/OogaCavemanIcon";
+import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
 
 
+// The five main tabs, in Billy's order.
+const LabsIcon = ({ className }) => <OogaCavemanIcon className={`w-[26px] h-[26px] ${className || ""}`} />;
 const choices = [
   {
     to: "/literature",
@@ -27,25 +31,19 @@ const choices = [
     wide: true,
   },
   {
-    to: "/this-week",
-    label: "This Week",
-    tagline: "Weekly news & Bitcoin events",
-    icon: Newspaper,
-    color: "hsl(var(--ink))",
+    to: LABS_PATH,
+    label: LABS_LABEL,
+    tagline: LABS_TAGLINE,
+    icon: LabsIcon,
+    color: LABS_COLOR,
+    wide: true,
   },
   {
-    to: "/dice-entropy",
-    label: "Dice Rolls",
-    tagline: "Generate seeds with dice entropy",
+    to: DICE_PATH,
+    label: DICE_LABEL,
+    tagline: DICE_TAGLINE,
     icon: Dices,
-    color: "#8B5CF6",
-  },
-  {
-    to: "/passphrase",
-    label: "Passphrase",
-    tagline: "Dice-based BIP39 passphrase guide",
-    icon: KeyRound,
-    color: "#16A34A",
+    color: DICE_COLOR,
   },
   {
     to: "/video-essays",

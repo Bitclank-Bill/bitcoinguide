@@ -10,7 +10,6 @@ export const ENTITIES = {
   Receipt: { table: "receipts", cols: ["invoice_id", "receipt_number", "product_id", "product_name", "user_id", "user_email", "btc_amount", "fiat_amount", "currency", "payment_method", "transaction_id", "store_name", "btcpay_invoice_id"] },
   Debate: { table: "debates", cols: ["topic", "proposer_id", "proposer_name", "challenger_id", "challenger_name", "status", "time_limit", "parent_debate_id", "arguments", "votes", "created_by"], json: ["arguments", "votes"] },
   DebatePayment: { table: "debate_payments", cols: ["btcpay_invoice_id", "order_id", "action_type", "user_id", "user_email", "user_name", "debate_id", "topic", "comment_text", "amount_sats", "status", "payment_method", "checkout_url", "lightning_invoice", "bitcoin_address", "transaction_id", "receipt_id", "result_debate_id", "result_argument_id", "settled_date"] },
-  WeeklyBitcoin: { table: "weekly_bitcoin", cols: ["week_of", "title", "summary", "items"], json: ["items"] },
   Bip110Status: { table: "bip110_status", cols: ["signalRate", "signalingBlocks", "periodBlocks", "blocksLeft", "daysLeft", "periodProgress", "signalsNeeded", "summary", "sourceUrl"] },
 };
 

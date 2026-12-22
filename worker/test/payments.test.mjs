@@ -195,7 +195,7 @@ test("donations need no account, and USD is turned into BTC first", async () => 
   assert.equal((await s.visitor().call("/api/functions/createDonationInvoice", { amount: -1 })).status, 400);
 });
 
-test("only an admin writes products and weekly posts through the entity routes", async () => {
+test("only an admin writes products through the entity routes", async () => {
   const s = site(), a = await s.member();
   assert.equal((await a.call("/api/entities/Product", { title: "X", slug: "x", price: 1 })).status, 403);
   s.makeAdmin(a.email);

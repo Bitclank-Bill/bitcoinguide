@@ -7,7 +7,7 @@ import { useTheme } from "@/components/ThemeProvider";
 const ACCENTS = {
   "/literature": { light: "#009DFF", dark: "#00E5FF" },
   "/resources": { light: "#FF8C00", dark: "#FFA940" },
-  "/this-week": { light: "#1A1D20", dark: "#E9E4D8" },
+  "/dice-passphrase": { light: "#8B5CF6", dark: "#A78BFA" },
   "/dice-entropy": { light: "#8B5CF6", dark: "#A78BFA" },
   "/passphrase": { light: "#16A34A", dark: "#4ADE80" },
   "/video-essays": { light: "#FACC15", dark: "#FDE047" },

@@ -6,7 +6,7 @@ import { purgeTries } from "./guard.js";
 import * as accounts from "./accounts.js";
 import { btcpayWebhook, entityRoute, FUNCTIONS, sendEmailRoute, serveR2, uploadRoute } from "./routes.js";
 import { llmRoute } from "./llm.js";
-import { createWeeklyPost, refreshBip110Status } from "./weekly.js";
+import { refreshBip110Status } from "./bip110.js";
 import { BODY_MAX, CRONS } from "./config.js";
 
 
@@ -76,7 +76,6 @@ export default {
   async scheduled(event, env, ctx) {
     const jobs = [purgeSessions(env.DB), purgeTries(env.DB)];
     if (event.cron === CRONS.BIP110) jobs.push(refreshBip110Status(env));
-    if (event.cron === CRONS.WEEKLY) jobs.push(createWeeklyPost(env, {}, new Date(event.scheduledTime || Date.now())));
     ctx.waitUntil(Promise.allSettled(jobs).then((r) => r.forEach((x) => x.status === "rejected" && console.error(JSON.stringify({ app: "bg", error: "cron", cron: event.cron, message: String(x.reason?.message || x.reason).slice(0, 200) })))));
   },
 };

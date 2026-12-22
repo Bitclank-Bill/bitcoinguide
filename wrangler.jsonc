@@ -19,8 +19,8 @@
   "workers_dev": false,
   "d1_databases": [{ "binding": "DB", "database_name": "bitcoinguide-local", "database_id": "local-only-bitcoinguide", "migrations_dir": "worker/migrations" }],
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "bitcoinguide-files-local" }],
-  // The two Base44 workflows (worker/src/index.js CRONS): BIP-110 refresh twice a day; This Week in Bitcoin Sunday and Wednesday.
-  "triggers": { "crons": ["0 11,23 * * *", "0 17 * * 0,3"] },
+  // The BIP-110 refresh twice a day (worker/src/config.js CRONS). This Week in Bitcoin was removed with its page.
+  "triggers": { "crons": ["0 11,23 * * *"] },
   "env": {
     "production": {
       "name": "bitcoinguide",
@@ -35,7 +35,7 @@
         // Mails a day at most, for the whole site and from one place (codes, new-password links, reply notices, receipts).
         "MAILS_DAY": "200",
         "MAILS_PLACE": "20",
-        // Answers from the AI a day, for the whole site (FAQ, debate tools, the two scheduled jobs).
+        // Answers from the AI a day, for the whole site (debate tools and the BIP-110 refresh).
         "LLM_DAILY_CAP": "1000"
       },
       // Cloudflare Email Sending, from this one address only.
@@ -43,7 +43,7 @@
       // Made by the owner (DEPLOY.md step 2). Its id is not a secret.
       "d1_databases": [{ "binding": "DB", "database_name": "bitcoinguide", "database_id": "REPLACE_WITH_DATABASE_ID", "migrations_dir": "worker/migrations" }],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "bitcoinguide-files" }],
-      "triggers": { "crons": ["0 11,23 * * *", "0 17 * * 0,3"] }
+      "triggers": { "crons": ["0 11,23 * * *"] }
     }
   }
 }

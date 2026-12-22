@@ -1,9 +1,9 @@
 import React from "react";
-import { BookOpen, Boxes, Newspaper, Twitter, Mail, Dices, KeyRound, Clapperboard, Instagram } from "lucide-react";
+import { BookOpen, Boxes, Twitter, Mail, Dices, Clapperboard, Instagram } from "lucide-react";
 import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
 import { Link } from "react-router-dom";
 import BeerTip from "@/components/BeerTip";
-import { LABS_LABEL, LABS_PATH, LABS_TAGLINE } from "@/lib/labs";
+import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, DICE_LABEL, DICE_PATH } from "@/lib/labs";
 
 
 export default function FooterSection() {
@@ -21,24 +21,17 @@ export default function FooterSection() {
             <Link to="/resources" aria-label="Resources" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
               <Boxes className="text-[#FF8C00]" size={18} strokeWidth={1.4} />
             </Link>
-            <Link to="/this-week" aria-label="This Week in Bitcoin" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <Newspaper className="text-ink" size={18} />
-            </Link>
-            <Link to="/dice-entropy" aria-label="Dice Rolls & Entropy" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <Dices className="text-[#8B5CF6]" size={18} strokeWidth={1.4} />
-            </Link>
-            <Link to="/passphrase" aria-label="BIP39 Passphrase" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <KeyRound className="text-[#16A34A]" size={18} strokeWidth={1.4} />
-            </Link>
-            <Link to="/video-essays" aria-label="Video Essays" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <Clapperboard className="text-[#FACC15]" size={18} strokeWidth={1.4} />
-            </Link>
-            <span className="font-mono text-xs text-lead/40 select-none" aria-hidden="true">/</span>
             <Link to={LABS_PATH} aria-label={`${LABS_LABEL}: ${LABS_TAGLINE}`} className="group relative flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
               <OogaPalmTreeIcon className="w-[18px] h-[18px] shrink-0" />
               <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 font-mono text-[9px] tracking-[0.15em] uppercase text-parchment opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 {LABS_LABEL}
               </span>
+            </Link>
+            <Link to={DICE_PATH} aria-label={DICE_LABEL} className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
+              <Dices className="text-[#8B5CF6]" size={18} strokeWidth={1.4} />
+            </Link>
+            <Link to="/video-essays" aria-label="Video Essays" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
+              <Clapperboard className="text-[#FACC15]" size={18} strokeWidth={1.4} />
             </Link>
           </div>
 

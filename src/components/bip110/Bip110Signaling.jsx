@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { api } from "@/api/client";
 import { Activity, ExternalLink, Loader2 } from "lucide-react";
-import SignalRateTicker from "@/components/weekly/SignalRateTicker";
+import SignalRateTicker from "@/components/bip110/SignalRateTicker";
 
 function Stat({ label, value, sub }) {
   return (

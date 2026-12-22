@@ -2,7 +2,7 @@
 
 ## Project
 
-The Bitcoin Guide (bitcoinguide.app). Owned by Billy: keep changes to what was asked, and keep the site's look and
+The Bitcoin Guide (bitcoinguide.app). Owned by Billy: keep changes to what was asked, and keep the site's look (Look C, Cypherpunk Terminal, chosen 22 Dec) and
 wording exactly as they are. It was built on Base44 and moved to Cloudflare in December 2026; nothing here uses Base44
 any more, and nothing should call a Base44 address (the one exception is `scripts/media-to-r2.mjs`, a one-time copy of
 the videos and reading PDFs Base44 still hosts).

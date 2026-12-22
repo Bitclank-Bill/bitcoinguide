@@ -42,7 +42,7 @@
       // Cloudflare Email Sending, from this one address only.
       "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hello@bitcoinguide.app"] }],
       // Made by the owner (DEPLOY.md step 2). Its id is not a secret.
-      "d1_databases": [{ "binding": "DB", "database_name": "bitcoinguide", "database_id": "REPLACE_WITH_DATABASE_ID", "migrations_dir": "worker/migrations" }],
+      "d1_databases": [{ "binding": "DB", "database_name": "bitcoinguide", "database_id": "b6ce1cb5-07ca-40a5-a5b9-d43c417ea4c6", "migrations_dir": "worker/migrations" }],
       "r2_buckets": [{ "binding": "FILES", "bucket_name": "bitcoinguide-files" }],
       "triggers": { "crons": ["0 11,23 * * *"] }
     }

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { outside, reply, site, worker } from "./site.mjs";
 import { cleanWeekly, createWeeklyPost, parseBip110, refreshBip110Status, sundayOf, weeklyPrompt, BIP110_PROMPT } from "../src/weekly.js";
-import { CRONS } from "../src/index.js";
+import { CRONS } from "../src/config.js";
 import { readJsonc } from "./cloudflare-host.mjs";
 
 const story = (n) => ({ category: "news", title: `Story ${n}`, url: `https://news.example/${n}`, source: "Desk", description: "Why it matters", popup: false });

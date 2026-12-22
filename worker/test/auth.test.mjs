@@ -98,3 +98,12 @@ test("the session cookie is HttpOnly and SameSite=Lax", async () => {
   assert.match(cookie, /HttpOnly/);
   assert.match(cookie, /SameSite=Lax/);
 });
+
+test("the site's own client asks softly: signed out is null, not a 401", async () => {
+  const s = site(), v = s.visitor();
+  const r = await v.call("/api/auth/me?soft=1");
+  assert.equal(r.status, 200);
+  assert.equal(r.data, null);
+  const a = await s.member();
+  assert.equal((await a.call("/api/auth/me?soft=1")).data.email, a.email);
+});

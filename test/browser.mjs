@@ -1,0 +1,129 @@
+// The browser smoke test: the built site under `wrangler dev` with a fresh local D1 and R2 (in a temporary folder, so
+// nothing of yours is touched), the mail catcher, and Playwright. Every page must load without a console error; then
+// a new account is made through the Register page with the mailed code, signed out and in again through Login; and a
+// PDF guide is downloaded. Screenshots of the main pages go to SHOTS (default untracked/shots/).
+// Run it with `npm run test:browser` (that holds the shared browser lock). It builds first unless --no-build.
+//   PLAYWRIGHT=/path/to/node_modules/playwright  where Playwright is (it isn't a dependency of the site)
+import { spawn, spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { catchMail } from "../scripts/mail-local.mjs";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const PORT = 8797, ORIGIN = `http://localhost:${PORT}`;
+const SHOTS = process.env.SHOTS || join(root, "untracked/shots");
+const { chromium } = await import(join(process.env.PLAYWRIGHT || "/home/bitclankbill/.clank/jobs/261114-1953-6197/workspace/node_modules/playwright", "index.mjs"));
+const wrangler = join(root, "node_modules/wrangler/bin/wrangler.js");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Every route in src/App.jsx, and a made-up one for the not-found page.
+const PAGES = [
+  ["/", "landing"], ["/literature", "literature"], ["/gradually-then-suddenly-summary", "gradually-then-suddenly"], ["/resources", "resources"],
+  ["/faq", "faq"], ["/this-week", "this-week"], ["/social-card", "social-card"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
+  ["/video-essays", "video-essays"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
+  ["/forgot-password", "forgot-password"], ["/reset-password?token=nothing", "reset-password"], ["/no-such-page", "not-found"],
+];
+
+/**
+ * What doesn't count as the site's own error: the videos and reading PDFs are in R2 only after
+ * scripts/media-to-r2.mjs, so here /media/ answers 404; and outside sites (YouTube, X, fonts) may be slow or refuse
+ * a headless browser. Everything else fails the run.
+ */
+const forgiven = (text, url = "") => /\/media\/(videos|files)\//.test(url) || (url && !url.startsWith(ORIGIN));
+
+const persist = mkdtempSync(join(tmpdir(), "bg-browser-"));
+const mailDir = join(persist, "mail");
+const failures = [], notes = [], forgivenCount = new Map(), forgivenWhat = new Set();
+let app, mail, browser;
+const stop = async () => {
+  await browser?.close().catch(() => {});
+  if (app && app.exitCode === null) { app.kill("SIGTERM"); await Promise.race([new Promise((r) => app.once("exit", r)), sleep(5000)]); if (app.exitCode === null) app.kill("SIGKILL"); }
+  mail?.close();
+  rmSync(persist, { recursive: true, force: true });
+};
+
+try {
+  if (!process.argv.includes("--no-build")) { const b = spawnSync("npm", ["run", "build"], { cwd: root, stdio: "inherit" }); if (b.status) throw new Error("the build failed"); }
+  const m = spawnSync(process.execPath, [wrangler, "d1", "migrations", "apply", "DB", "--local", "--persist-to", persist], { cwd: root, encoding: "utf8" });
+  if (m.status) throw new Error(`migrations: ${m.stderr || m.stdout}`);
+  mail = await catchMail(mailDir);
+  let log = "";
+  app = spawn(process.execPath, [wrangler, "dev", "--port", String(PORT), "--ip", "127.0.0.1", "--persist-to", persist, "--show-interactive-dev-session=false"], { cwd: root, stdio: ["ignore", "pipe", "pipe"] });
+  app.stdout.on("data", (d) => { log += d; }); app.stderr.on("data", (d) => { log += d; });
+  for (let i = 0; ; i++) {
+    try { if ((await fetch(`${ORIGIN}/api/health`)).ok) break; } catch { /* not yet */ }
+    if (i > 120 || app.exitCode !== null) throw new Error(`wrangler dev didn't start:\n${log.slice(-2000)}`);
+    await sleep(500);
+  }
+
+  browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  mkdirSync(SHOTS, { recursive: true });
+  const watch = (page, where) => {
+    page.on("console", (msg) => { if (msg.type() !== "error") return; if (forgiven(msg.text(), msg.location()?.url)) { forgivenCount.set(where, (forgivenCount.get(where) || 0) + 1); forgivenWhat.add(`${msg.text().slice(0, 80)} ${msg.location()?.url || ""}`); } else failures.push(`${where}: console: ${msg.text().slice(0, 300)}`); });
+    page.on("pageerror", (e) => failures.push(`${where}: page error: ${String(e.message || e).slice(0, 300)}`));
+    page.on("response", (r) => { if (r.status() >= 400 && r.url().startsWith(ORIGIN) && !forgiven("", r.url())) failures.push(`${where}: ${r.status()} ${r.url()}`); });
+  };
+
+  // 1. Every page.
+  for (const [path, name] of PAGES) {
+    const page = await context.newPage(); watch(page, path);
+    const res = await page.goto(ORIGIN + path, { waitUntil: "load", timeout: 30000 });
+    if (!res || res.status() >= 400) failures.push(`${path}: HTTP ${res?.status()}`);
+    await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => notes.push(`${path}: still loading something after 8 s (outside media)`));
+    const text = (await page.locator("body").innerText()).trim();
+    if (text.length < 20) failures.push(`${path}: the page is empty`);
+    await page.waitForTimeout(1500); // the pages fade in
+    await page.screenshot({ path: join(SHOTS, `${name}.png`), fullPage: false });
+    await page.close();
+  }
+
+  // 2. Register with the mailed code, sign out, sign in.
+  const email = `smoke-${Date.now()}@mail.test`, password = "a long smoke test passphrase";
+  const page = await context.newPage(); watch(page, "account");
+  await page.goto(`${ORIGIN}/register`);
+  await page.fill("#email", email); await page.fill("#password", password); await page.fill("#confirm", password);
+  await page.click("button[type=submit]");
+  let code = null;
+  for (let i = 0; i < 40 && !code; i++) { await sleep(250); for (const f of readdirSync(mailDir)) { const t = readFileSync(join(mailDir, f), "utf8"); if (t.includes(`To: ${email}`)) code = /code is (\d{6})/.exec(t)?.[1] || null; } }
+  if (!code) throw new Error("no code was mailed on sign-up");
+  await page.locator("input[autocomplete=one-time-code], [data-input-otp] , input").first().waitFor();
+  await page.keyboard.type(code);
+  await page.getByRole("button", { name: /verify/i }).click();
+  await page.waitForURL(`${ORIGIN}/`, { timeout: 15000 });
+  const me = await page.evaluate(async () => (await fetch("/api/auth/me")).json());
+  if (me.email !== email) failures.push(`account: not signed in after the code (${JSON.stringify(me).slice(0, 120)})`);
+  await page.evaluate(async () => fetch("/api/auth/logout", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" }));
+  await page.goto(`${ORIGIN}/login`);
+  await page.fill("#email", email); await page.fill("#password", password);
+  await page.click("button[type=submit]");
+  await page.waitForURL(`${ORIGIN}/`, { timeout: 15000 });
+  const again = await page.evaluate(async () => (await fetch("/api/auth/me")).json());
+  if (again.email !== email) failures.push("account: Login didn't sign in");
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: join(SHOTS, "signed-in.png") });
+
+  // 3. A PDF guide, from its link on the Literature page.
+  await page.goto(`${ORIGIN}/literature`);
+  const link = page.locator('a[href="/guides/Understanding_Money.pdf"]').first();
+  let bytes;
+  if (await link.count()) {
+    const [download] = await Promise.all([page.waitForEvent("download", { timeout: 8000 }).catch(() => null), link.click({ modifiers: [] }).catch(() => {})]);
+    if (download) bytes = readFileSync(await download.path());
+  }
+  if (!bytes) bytes = Buffer.from(await (await page.request.get(`${ORIGIN}/guides/Understanding_Money.pdf`)).body());
+  if (bytes.subarray(0, 5).toString() !== "%PDF-" || bytes.length < 5000) failures.push(`pdf: /guides/Understanding_Money.pdf isn't a PDF (${bytes.length} bytes)`);
+  else notes.push(`pdf: Understanding_Money.pdf downloaded, ${bytes.length} bytes`);
+  await page.close();
+} catch (e) {
+  failures.push(`stopped: ${e.message}`);
+} finally {
+  await stop();
+}
+for (const [where, n] of forgivenCount) notes.push(`${where}: ${n} console error(s) from R2 media not copied yet or outside sites, not counted`);
+for (const n of notes) console.log(`note  ${n}`);
+for (const w of forgivenWhat) console.log(`      not counted: ${w}`);
+if (failures.length) { console.error(`\n${failures.length} problem(s):\n${failures.map((f) => `  - ${f}`).join("\n")}`); process.exit(1); }
+console.log(`\nBrowser smoke test passed: ${PAGES.length} pages, sign-up, sign-in, PDF. Screenshots in ${SHOTS}`);

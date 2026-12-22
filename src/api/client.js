@@ -58,8 +58,12 @@ const samePath = (url) => {
 
 export const api = {
   auth: {
-    me: () => call("GET", "/auth/me"),
-    isAuthenticated: async () => { try { await call("GET", "/auth/me"); return true; } catch { return false; } },
+    me: async () => {
+      const user = await call("GET", "/auth/me?soft=1");
+      if (!user) throw new ApiError("Not signed in", 401, null);
+      return user;
+    },
+    isAuthenticated: async () => !!(await call("GET", "/auth/me?soft=1").catch(() => null)),
     loginViaEmailPassword: (email, password) => call("POST", "/auth/login", { email, password }),
     register: ({ email, password }) => call("POST", "/auth/register", { email, password }),
     verifyOtp: ({ email, otpCode }) => call("POST", "/auth/verify", { email, code: otpCode }),

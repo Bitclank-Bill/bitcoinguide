@@ -7,13 +7,8 @@ import * as accounts from "./accounts.js";
 import { btcpayWebhook, entityRoute, FUNCTIONS, sendEmailRoute, serveR2, uploadRoute } from "./routes.js";
 import { llmRoute } from "./llm.js";
 import { createWeeklyPost, refreshBip110Status } from "./weekly.js";
+import { BODY_MAX, CRONS } from "./config.js";
 
-export const BODY_MAX = 64 * 1024;
-// The two Base44 workflows, as Cron Triggers (UTC). wrangler.jsonc lists the same two.
-export const CRONS = {
-  BIP110: "0 11,23 * * *", // "BIP-110 Status Refresh": 06:00 and 18:00 America/Cancun (UTC-5 all year)
-  WEEKLY: "0 17 * * 0,3", // "This Week in Bitcoin": Sunday and Wednesday 09:00 America/Vancouver in winter (10:00 in summer)
-};
 
 const AUTH = {
   "POST /api/auth/register": accounts.register,

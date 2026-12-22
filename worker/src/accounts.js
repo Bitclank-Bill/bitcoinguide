@@ -99,7 +99,8 @@ export const login = async (c) => {
 
 export const logout = async (c) => { if (c.me) await endSession(c.db, c.me.tokenHash); return signedOut(c); };
 
-export const me = (c) => (c.me ? json(publicUser(c.me)) : refusal("auth_required", 401, "Not signed in"));
+// ?soft=1 (the site's own client): signed out is a plain null, so a visitor's browser console stays free of 401s.
+export const me = (c) => (c.me ? json(publicUser(c.me)) : c.url?.searchParams.get("soft") ? json(null) : refusal("auth_required", 401, "Not signed in"));
 
 /** PATCH /api/auth/me: the debate profile only (name, picture, hide email, mails about replies). */
 export const updateMe = async (c) => {

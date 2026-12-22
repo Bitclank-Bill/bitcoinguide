@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { DicePassphraseIcon, DiceIcon, PassphraseIcon } from "@/components/icons/sections";
+import { DiceAndKey, DiceIcon, PassphraseIcon } from "@/components/icons/sections";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import { DICE_LABEL, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
@@ -23,8 +23,8 @@ export default function DicePassphrase() {
       <section className="x-head relative pt-36 pb-2 md:pt-36 md:pb-4">
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
-          <div className="flex items-center gap-3 mb-2">
-            <DicePassphraseIcon className="h-12 w-12 md:h-14 md:w-14" />
+          <div className="flex flex-col items-start md:flex-row md:items-center gap-3 mb-2">
+            <DiceAndKey iconClassName="h-10 w-10 md:h-14 md:w-14" />
             <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">{DICE_LABEL}</h1>
           </div>
           <p className="x-tagline font-heading text-lg text-lead italic mb-3">{DICE_TAGLINE}.</p>

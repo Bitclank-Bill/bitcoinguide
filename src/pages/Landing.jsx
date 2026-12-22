@@ -5,7 +5,7 @@ import { Sun, Moon, ExternalLink } from "lucide-react";
 import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
-import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR, MuseumIcon, MUSEUM_COLOR } from "@/components/icons/sections";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR, MuseumIcon, MUSEUM_COLOR, DiceAndKey } from "@/components/icons/sections";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR, MUSEUM_PATH } from "@/lib/labs";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
 
@@ -41,6 +41,7 @@ const choices = [
     label: DICE_LABEL,
     tagline: DICE_TAGLINE,
     icon: DicePassphraseIcon,
+    pair: true,
     color: DICE_COLOR,
   },
   {
@@ -119,6 +120,8 @@ export default function Landing() {
                       alt={c.label}
                       className="w-9 h-9 rounded-lg mb-4 object-cover transition-transform duration-500 group-hover:scale-110"
                     />
+                  ) : c.pair ? (
+                    <DiceAndKey className="x-tile-pair" iconClassName="x-tile-icon" />
                   ) : (
                     React.createElement(c.icon, {
                       size: 32,

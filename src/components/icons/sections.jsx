@@ -143,6 +143,17 @@ export function PassphraseIcon(props) {
   );
 }
 
+// Dice / Passphrase where there is room for both tools: the die, a slash, the key in its own green.
+export function DiceAndKey({ className = "", iconClassName = "" }) {
+  return (
+    <span className={`inline-flex items-center gap-2 ${className}`.trim()} aria-hidden="true">
+      <DicePassphraseIcon size={32} className={iconClassName} />
+      <span className="font-mono text-2xl leading-none text-lead">/</span>
+      <PassphraseIcon size={32} color={PASSPHRASE_COLOR} className={iconClassName} />
+    </span>
+  );
+}
+
 // Section accents. Labs and Dice keep theirs in src/lib/labs.js; the rest are the colours the site already used.
 export const LITERATURE_COLOR = "#009DFF";
 export const RESOURCES_COLOR = "#FF8C00";

@@ -475,3 +475,8 @@ html {
 
 /* The Genesis Museum's tile on the home page: a row of its own under the six. */
 :root .x-tiles > .x-tile-full { grid-column: 1 / -1 !important; }
+
+/* The die / key pair on the home page: the space under the icons belongs to the pair, not to each icon. */
+:root .x-tile-pair { margin-bottom: 1.5rem; }
+:root .x-tile-pair .x-tile-icon { margin-bottom: 0; }
+@media (max-width: 767px) { :root .x-tile-pair { margin-bottom: 0.9rem; } }

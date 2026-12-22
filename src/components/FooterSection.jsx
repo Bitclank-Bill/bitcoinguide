@@ -48,7 +48,7 @@ export default function FooterSection() {
               <XLogo size={16} />
             </a>
             <a
-              href="https://www.instagram.com/bitcoin_guideapp"
+              href="https://www.instagram.com/bitclankbill"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"

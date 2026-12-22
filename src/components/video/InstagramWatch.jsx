@@ -2,7 +2,7 @@ import React from "react";
 import { Instagram, ExternalLink } from "lucide-react";
 
 const INSTAGRAM_URL =
-  "https://www.instagram.com/bitcoin_guideapp";
+  "https://www.instagram.com/bitclankbill";
 
 export default function InstagramWatch() {
   return (
@@ -14,7 +14,7 @@ export default function InstagramWatch() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="font-mono text-xs tracking-wide text-ink truncate">
-              bitcoin_guideapp
+              bitclankbill
             </p>
             <p className="font-mono text-[10px] tracking-wide text-lead/70">
               Instagram
@@ -44,7 +44,7 @@ export default function InstagramWatch() {
                 Watch the reels on Instagram
               </p>
               <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead/70">
-                @bitcoin_guideapp
+                @bitclankbill
               </p>
             </div>
             <ExternalLink

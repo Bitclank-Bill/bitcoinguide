@@ -71,7 +71,9 @@ export default function Labs() {
             <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: `linear-gradient(90deg, ${LABS_COLOR}, transparent)` }} />
             <OogaCavemanIcon className="w-12 h-12 mb-4 transition-transform duration-500 group-hover:scale-110" />
             <h2 className="x-card-title font-body font-semibold text-ink text-lg mb-1">Ooga Booga Land</h2>
-            <p className="font-body text-sm text-lead leading-relaxed mb-4">Make your own caveman with AI and join the island.</p>
+            <p className="font-body text-sm text-lead leading-relaxed mb-3">Ooga Booga Land is a free 3D floating island you fly around in your browser. Its cliff caves hold real projects, its arcade holds games, and the weather is the live Bitcoin mempool. It is built in plain JavaScript by the OogaBoogaX community, with no frameworks and no dependencies.</p>
+            <p className="font-body text-sm text-lead leading-relaxed mb-3">Every voxel caveman on the island is a real contributor, and yours can be up there too. You don&apos;t need to be a programmer: describe your character, let AI write the one small file, and add it on GitHub with a few clicks.</p>
+            <p className="font-body text-sm text-lead leading-relaxed mb-4">Inside: the Ooga Booga Land film and the step-by-step guide to making your caveman, AI prompt included.</p>
             <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.15em] uppercase text-lead group-hover:text-ink">
               Enter <ArrowRight size={12} />
             </span>

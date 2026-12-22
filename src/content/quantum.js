@@ -39,6 +39,49 @@ export const SOURCES = {
   ruffing: { group: "debate", label: "Tim Ruffing's case for moving quickly", by: "Delving Bitcoin, 12 Dec 2026", url: "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588" },
   theblock: { group: "debate", label: "The Block, 20 Dec", by: "Developers clash over Hashstone and Waystone", url: "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236" },
 
+  // Hashstone in depth
+  hsPr: { group: "hashstone", label: "Hashstone draft rules, pull request", by: "bitcoin-hashstone/bips #4. Opened 22 Dec 2026, not merged", url: "https://github.com/bitcoin-hashstone/bips/pull/4" },
+  hsDraft: { group: "hashstone", label: "Hashstone draft rules, full text", by: "Brandon Black, Eric Voskuil, James O'Beirne. Draft, no BIP number", url: "https://github.com/bitcoin-hashstone/bips/blob/804619bd56cf69c2a962183eef0a231d49bf8557/bip-hashstone-c2-tapscript.md" },
+  p521Draft: { group: "hashstone", label: "P-521 signatures, full text", by: "Brandon Black. Draft, no BIP number", url: "https://github.com/bitcoin-hashstone/bips/blob/804619bd56cf69c2a962183eef0a231d49bf8557/bip-p521-schnorr.md" },
+  hsCode: { group: "hashstone", label: "Hashstone test code", by: "A branch of a Bitcoin Core copy", url: "https://github.com/bitcoin-hashstone/bitcoin/tree/hashstone-c2-p521" },
+  hsSlow: { group: "hashstone", label: "The slow-block report", by: "Comment on the older test code, 22 Dec 2026", url: "https://github.com/bitcoin-hashstone/bitcoin/pull/2" },
+  hsInterop: { group: "hashstone", label: "Two programs compared", by: "KDDavis91, 21 Dec 2026. Earlier version of the design", url: "https://github.com/bitcoin-hashstone/bitcoin/pull/3" },
+  libbitcoin: { group: "hashstone", label: "libbitcoin: Hashcover support", by: "Eric Voskuil. Merged 12 Dec 2026", url: "https://github.com/libbitcoin/libbitcoin-system/pull/2242" },
+  libsecp521: { group: "hashstone", label: "libsecp521r1", by: "The P-521 code Hashstone uses", url: "https://github.com/rbitcoin-org/libsecp521r1" },
+  hsms: { group: "hashstone", label: "Survey of 13 signing devices", by: "arbedout, Delving Bitcoin, 19 Dec 2026", url: "https://delvingbitcoin.org/t/sok-waystone-hashcover-and-hsm-support/3833" },
+  optech: { group: "hashstone", label: "Bitcoin Optech, 18 Dec", by: "A weekly technical newsletter, the day before Hashstone", url: "https://bitcoinops.org/en/newsletters/2026/12/18/" },
+  bip3: { group: "hashstone", label: "BIP 3: how a BIP is handled", by: "Bitcoin's process for proposals", url: "https://github.com/bitcoin/bips/blob/master/bip-0003.md" },
+  bip341: { group: "hashstone", label: "BIP 341: Taproot", by: "Shows how the last upgrade was switched on", url: "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki" },
+  maxwell521: { group: "hashstoneVoices", label: "Maxwell on why P-521 is needed", by: "Delving Bitcoin, 12 Dec 2026", url: "https://delvingbitcoin.org/t/hashcover-safeguard-ecc-break-with-mimimal-change/3559/12" },
+  maxwellBacks: { group: "hashstoneVoices", label: "Greg Maxwell", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/134" },
+  maxwellRole: { group: "hashstoneVoices", label: "Maxwell on his role", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/175" },
+  maxwellBubble: { group: "hashstoneVoices", label: "Maxwell on online debate", by: "Delving Bitcoin, 21 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/90" },
+  maxwellFreeze: { group: "hashstoneVoices", label: "Maxwell on freezing coins", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/145" },
+  maxwellHatch: { group: "hashstoneVoices", label: "Maxwell on a middle backup", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/182" },
+  maxwellTwo: { group: "hashstoneVoices", label: "Maxwell on two address types", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/155" },
+  benthecarman: { group: "hashstoneVoices", label: "benthecarman", by: "Delving Bitcoin, 21 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/47" },
+  toth: { group: "hashstoneVoices", label: "Andrew Toth", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/110" },
+  linus: { group: "hashstoneVoices", label: "Robin Linus", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/181" },
+  gibson: { group: "hashstoneVoices", label: "Adam Gibson", by: "Delving Bitcoin, 19 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/12" },
+  kummerle: { group: "hashstoneVoices", label: "Christian Kümmerle", by: "Delving Bitcoin, 20 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/31" },
+  shesek: { group: "hashstoneVoices", label: "shesek", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/114" },
+  pouliot: { group: "hashstoneVoices", label: "Francis Pouliot", by: "Delving Bitcoin, 19 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/3" },
+  dario: { group: "hashstoneVoices", label: "Dario on who is posting", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/196" },
+  schnelli: { group: "hashstoneVoices", label: "Jonas Schnelli", by: "Delving Bitcoin, 20 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/17" },
+  backSignal: { group: "hashstoneVoices", label: "Adam Back on visible migration", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/201" },
+  vukolic: { group: "hashstoneVoices", label: "Marko Vukolic", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/200" },
+  plutoshine: { group: "hashstoneVoices", label: "plutoshine", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/208" },
+  zhangK: { group: "hashstoneVoices", label: "Kaixuan Zhang", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/226" },
+  coralloMultisig: { group: "hashstoneVoices", label: "Corallo on shared wallets", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/216" },
+  nunchukMultisig: { group: "hashstoneVoices", label: "Nunchuk on shared wallets", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/218" },
+  cestari: { group: "hashstoneVoices", label: "An optional off switch", by: "erickcestari, Delving Bitcoin, 21 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/52" },
+  chilton: { group: "hashstoneVoices", label: "Technical questions", by: "Chili Chilton, Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/221" },
+  chiltonWait: { group: "hashstoneVoices", label: "Chilton on payments in waiting", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/222" },
+  obeirneFreeze: { group: "hashstoneVoices", label: "O'Beirne on freezing coins", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/152" },
+  townsCheck: { group: "hashstoneVoices", label: "Towns on the signature check", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/191" },
+  poinsot: { group: "hashstoneVoices", label: "Antoine Poinsot", by: "Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/144" },
+  jla: { group: "hashstoneVoices", label: "jla", by: "Delving Bitcoin, 18 Dec 2026", url: "https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789/29" },
+
   // This month's news
   whitehouse: { group: "news", label: "US joint statement (PDF)", by: "ONCD, NSA and CISA, 2 Dec 2026", url: "https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf" },
   mozilla: { group: "news", label: "Mozilla on the post-quantum transition", by: "Mozilla", url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/" },
@@ -73,6 +116,8 @@ export const SOURCES = {
 export const SOURCE_GROUPS = [
   { key: "proposals", label: "The proposals" },
   { key: "debate", label: "The debate" },
+  { key: "hashstone", label: "Hashstone: drafts and code" },
+  { key: "hashstoneVoices", label: "Hashstone: what people said" },
   { key: "news", label: "This month's news" },
   { key: "threat", label: "The threat and the forecasts" },
   { key: "standards", label: "Signature standards" },
@@ -94,6 +139,7 @@ export const SECTIONS = [
   { id: "december-2026", group: "What's happening", title: "What happened this month", answer: "AI labs reported a maths weakness. It was mostly not about quantum computers." },
   { id: "building-blocks", group: "What's happening", title: "The building blocks", answer: "A new address type, a bigger curve, and a quantum-resistant signature." },
   { id: "waystone-vs-hashstone", group: "What's happening", title: "Waystone and Hashstone", answer: "Same parts. One disagreement: may today's keys be used alone in the new address?" },
+  { id: "hashstone", group: "What's happening", title: "Hashstone in depth", answer: "How it works, what it costs, who backs it, and what is still open." },
   { id: "how-far-off", group: "Look ahead", title: "How far off is it?", answer: "Experts say anything from the early 2030s to never." },
   { id: "what-you-can-do", group: "Look ahead", title: "What you can do now", answer: "Good habits, no rush, and never your seed phrase." },
   { id: "sources", group: "Look ahead", title: "Sources", answer: "Everything this page relies on, grouped." },
@@ -164,7 +210,7 @@ export const NEWS = [
   { date: "15 Dec", title: "A public paper, and a number for SHRINCS", text: "Kaiyi Zhang posts a mostly AI-written method against elliptic curves. Its own notes said no human had yet checked and understood any part of it. At Bitcoin's key size he estimates it is slower than methods already known. The same day SHRINCS gets its number, BIP 363. A number is not approval.", src: ["zhang", "aaronson", "shrincs"] },
   { date: "17 Dec", title: "Waystone", big: true, text: "The first design comes back, revised and named. A feature that could have switched off the bigger curve after a proven break is dropped, after pushback.", src: ["waystone"] },
   { date: "19 Dec", title: "Hashstone", big: true, text: "Hashcover returns with the bigger curve added, as a rival to Waystone.", src: ["hashstone"] },
-  { date: "22 Dec", title: "Where it stands", text: "Both threads are still busy. Hashstone's authors say they may change how SHRINCS signatures are checked. Neither design is final.", src: ["obeirneOpcode"] },
+  { date: "22 Dec", title: "Hashstone's draft rules", text: "Hashstone's authors post draft rules. SHRINCS now goes through Bitcoin's existing signature check instead of a new one. Both threads are still busy, and neither design is final.", src: ["hsPr", "hsDraft"] },
 ];
 
 // 5. The building blocks.
@@ -212,7 +258,7 @@ export const SIZES = {
   note: "Bytes per signature. A paler bar shows a range. The last two are there for comparison.",
   rows: [
     { name: "Schnorr", use: "Bitcoin today", bytes: 64, safe: false, src: ["bip340"] },
-    { name: "P-521", use: "both proposals", bytes: 131, label: "about 131", safe: false, src: ["waystone"] },
+    { name: "P-521", use: "both proposals", bytes: 132, label: "131 or 132", safe: false, src: ["waystone", "hsDraft"] },
     { name: "SHRINCS, small", use: "both proposals", from: 548, bytes: 4615, label: "548 to 4,615", safe: true, src: ["shrincs"] },
     { name: "SHRINCS, large", use: "both proposals", bytes: 5777, label: "5,777", safe: true, src: ["shrincs"] },
     { name: "ML-DSA-44", use: "US standard, in neither", bytes: 2420, label: "2,420", safe: true, src: ["fips204"] },
@@ -238,7 +284,7 @@ export const COMPARE = {
     { label: "Posted", waystone: "17 Dec, by Pieter Wuille for a group of developers", hashstone: "19 Dec, by James O'Beirne", src: ["waystone", "hashstone"] },
     { label: "Aim", waystone: "Move Bitcoin's coins off today's curve", hashstone: "The smallest change that adds a way out", src: ["wuilleNotPq", "hashstone"] },
     { label: "Using several keys", waystone: "Built-in combined key types", hashstone: "Wallets combine separate checks", src: ["waystone", "hashstone"] },
-    { label: "Checking SHRINCS", waystone: "Reuses the existing signature check", hashstone: "Announced a new opcode. On 22 Dec it was moving toward reusing the existing check", src: ["waystone", "obeirneOpcode"] },
+    { label: "Checking SHRINCS", waystone: "Reuses the existing signature check", hashstone: "The same, since its 22 Dec draft. It first planned a separate check", src: ["waystone", "hsDraft", "hashstone"] },
     { label: "Activation date", waystone: "None", hashstone: "None", src: ["theblock"] },
   ],
   question: "Should the new address let you spend with today's key alone?",
@@ -265,6 +311,186 @@ export const COMPARE = {
   between: { text: "Some sit in between. Matt Morehouse backs Hashstone, but says it oversells keeping keys private and wants today's-key-only spending kept as an advanced, non-default option.", src: ["morehouse"] },
   granted: { text: "Each side grants a limit. Corallo says neither proposal makes Bitcoin quantum-proof. O'Beirne accepts that a payment made with today's key could be attacked while it waits, and calls the risk very small.", src: ["coralloScope", "obeirneRisk"] },
   old: { text: "What about old coins that never move? Neither design settles that. A separate draft, BIP 361, would phase out old signatures over about five years after activation. It is not adopted.", src: ["design", "bip361"] },
+};
+
+// 6b. Hashstone in depth. Everything here is about a draft, so date it: change `asOf` whenever a fact changes.
+// `parts` are the sub-headings, in order; each id also works as /quantum#id.
+export const HASHSTONE = {
+  asOf: "As of 22 December 2026, 20:59 UTC. Hashstone is a draft and changes daily.",
+  parts: [
+    { id: "hashstone-changes", title: "What it would change" },
+    { id: "hashstone-spend", title: "How a payment works, with a hidden backup" },
+    { id: "hashstone-cost", title: "The choices and what they cost" },
+    { id: "hashstone-you", title: "What you and your wallet would do" },
+    { id: "hashstone-old", title: "What happens to old coins" },
+    { id: "hashstone-drafts", title: "The drafts and the code" },
+    { id: "hashstone-people", title: "Who is for it, and who isn't" },
+    { id: "hashstone-open", title: "What is still open" },
+    { id: "hashstone-path", title: "From draft to activation" },
+  ],
+  intro: { text: "Hashstone is a plan to give Bitcoin a way out if today's keys ever become unsafe, with as few changes as possible. Its authors say they know of no solid evidence that today's keys are broken.", src: ["hashstoneSite"] },
+  history: { text: "It began on 11 December as Hashcover, with SHRINCS and no bigger curve. Greg Maxwell, among others, argued that SHRINCS signatures alone would take too much room to move everyone in time. P-521 was added and the plan was renamed on 19 December.", src: ["hashcover", "maxwell521", "hashstone"] },
+
+  changes: {
+    list: [
+      { lead: "A new address type.", text: "P2MR, starting bc1z. It hides every way to spend until one is used. This part is BIP 360, by other authors.", src: ["bip360"] },
+      { lead: "Two new kinds of key.", text: "P-521 and SHRINCS join today's key. Bitcoin would tell them apart by their length: 32, 66 or 48 bytes.", src: ["hsDraft"] },
+      { lead: "Room for bigger signatures.", text: "One piece of data in the new kind of script could be 6,000 bytes. Today's limit is 520.", src: ["hsDraft"] },
+      { lead: "A price for the extra work.", text: "The new signatures take longer to check, so each counts for more against a limit that keeps blocks quick to verify.", src: ["hsDraft"] },
+    ],
+    same: { text: "Today's addresses and scripts keep their rules. It would be a soft fork: older software would still accept the new blocks, but wouldn't check the new rules.", src: ["hsDraft"] },
+    moved: { text: "One part changed within days. The first post planned a separate command for checking SHRINCS. Anthony Towns questioned it, James O'Beirne agreed, and the draft of 22 December uses the existing check instead.", src: ["hashstone", "townsCheck", "obeirneOpcode", "hsDraft"] },
+  },
+
+  spend: {
+    title: "One address, two ways out",
+    summary: "On a normal day you pay with today's key and the backup stays hidden. If today's keys look weak, you pay with the backup and today's key stays hidden.",
+    states: [
+      { name: "A normal day", note: "Pay the cheap way.", used: 0 },
+      { name: "If today's keys look weak", note: "Use the backup instead.", used: 1 },
+    ],
+    ways: ["Today's key", "Backup: P-521, SHRINCS or both"],
+    src: ["hashstone", "bip360"],
+    steps: [
+      { lead: "Your wallet makes the address.", text: "It lists the ways you may spend and turns the list into one fingerprint. The backup goes in now. It can't be added to that address later.", src: ["bip360"] },
+      { lead: "Someone pays you.", text: "They see only the bc1z address, not the list behind it.", src: ["bip360"] },
+      { lead: "You spend.", text: "Your wallet shows the one way it uses, plus a short hash that stands in for the rest. The network checks both against the fingerprint.", src: ["bip360"] },
+      { lead: "Your change goes to a new address.", text: "Reusing the old one would leave your key in view.", src: ["hashstone", "chaincode"] },
+    ],
+    failsTitle: "When the backup doesn't help",
+    fails: [
+      { lead: "You reused the address.", text: "Your key is already public, so a thief who can break it doesn't need your backup.", src: ["hashstone", "bip360"] },
+      { lead: "Your key was shared some other way.", text: "Hardware wallets, shared wallets and Lightning pass public keys around.", src: ["coralloKeys"] },
+      { lead: "Your payment is still waiting.", text: "Paying with today's key shows it until the payment confirms. O'Beirne accepts this risk can't be removed and thinks it is very small.", src: ["chiltonWait", "obeirneRisk"] },
+    ],
+  },
+
+  cost: {
+    title: "How much room a simple payment takes",
+    note: "In vbytes, which fees are charged by. One coin in, two out, with one other way hidden behind it. Our arithmetic from the drafts.",
+    rows: [
+      { name: "Taproot", use: "today", vb: 154, safe: false },
+      { name: "Today's key", use: "in the new address", vb: 171, safe: false },
+      { name: "P-521", use: "", vb: 197, safe: false },
+      { name: "Today's key + P-521", use: "", vb: 222, safe: false },
+      { name: "SHRINCS, small", use: "", from: 297, vb: 1314, label: "297 to 1,314", safe: true },
+      { name: "SHRINCS, large", use: "", vb: 1604, label: "1,604", safe: true },
+    ],
+    src: ["hsDraft", "bip360", "bip341"],
+    facts: [
+      { text: "So an everyday payment with a hidden backup would need about 11% more room than Taproot today. The backup only costs more if you use it.", src: ["hsDraft", "bip360"] },
+      { text: "The large SHRINCS signature would need about ten times the room. A full block could hold roughly 5,800 simple payments made with today's key, but only about 620 of those (our arithmetic). That is the main argument for including P-521.", src: ["hsDraft", "maxwell521"] },
+      { text: "Small SHRINCS signatures need a counter that never repeats. The draft says a wallet that can't guarantee that should use the large kind.", src: ["hsDraft"] },
+    ],
+  },
+
+  you: {
+    columns: [
+      { name: "You", points: [
+        { text: "Nothing now. The new addresses aren't active. The draft warns that coins sent to one before activation could be taken by anyone.", src: ["hsDraft"] },
+        { text: "Later, if it is adopted: update your wallet, then move coins to a new address if you choose to.", src: ["theblock"] },
+        { text: "Use each address once. The hidden backup depends on it.", src: ["hashstone"] },
+      ] },
+      { name: "Your wallet", points: [
+        { text: "Learn two new kinds of signature and build the backup into each new address.", src: ["hsDraft", "hashstone"] },
+        { text: "Pick a sensible default. Nunchuk's early mock-up recommends today's key and P-521 together, and keeps today's key alone as a lower-fee choice.", src: ["nunchuk"] },
+        { text: "Keep public keys private and warn about reuse.", src: ["nunchukMultisig"] },
+      ] },
+    ],
+    hardware: { text: "Hardware may take longer. A survey of 13 security devices used by large holders found none that support either new signature out of the box. That applies to Waystone too.", src: ["hsms"] },
+  },
+
+  old: [
+    { text: "Nothing would happen to them by themselves. Hashstone doesn't freeze, move or expire old coins. They also gain no protection until their owner moves them to a new address.", src: ["theblock", "hsDraft"] },
+    { text: "The first post said that keeping today's key would stop others from freezing older coins later. Maxwell, who backs Hashstone, called that a mistake: a later change could still freeze them. O'Beirne says it isn't a goal of the plan.", src: ["hashstone", "maxwellFreeze", "obeirneFreeze"] },
+  ],
+
+  drafts: {
+    // state: the word shown at the right
+    rows: [
+      { name: "New address, P2MR", what: "BIP 360. In Bitcoin's own list of proposals.", state: "Draft", src: ["bip360"] },
+      { name: "SHRINCS signature", what: "BIP 363. Submitted to that list and still open.", state: "Not merged", src: ["bip363"] },
+      { name: "Hashstone's rules", what: "Ties the parts together. Posted 22 December in Hashstone's own project, not yet submitted to Bitcoin's list.", state: "No number", src: ["hsPr"] },
+      { name: "P-521 signature", what: "Based on Olaoluwa Osuntokun's work. In the same place.", state: "No number", src: ["p521Draft"] },
+    ],
+    code: [
+      { text: "Test code exists for a copy of Bitcoin Core. The draft comes with 143 example payments that other programs can check themselves against.", src: ["hsCode", "hsDraft"] },
+      { text: "Two other node programs are involved: rbitcoin and libbitcoin, which took in the earlier Hashcover version on 12 December. An outside test ran 153 cases of an earlier version through Core and rbitcoin, and they agreed on all of them.", src: ["hashstoneSite", "libbitcoin", "hsInterop"] },
+      { text: "It isn't finished work. The P-521 code says it has had no formal outside audit, and the SHRINCS security proof is still being written. Hashstone's own site still described the older design when we checked.", src: ["libsecp521", "shrincs", "hashstoneSite"] },
+    ],
+  },
+
+  people: {
+    authors: { text: "James O'Beirne leads the discussion. Brandon Black, Eric Voskuil and O'Beirne signed the newest draft. The site also names Jon Atack, benthecarman, Evan Kaloudis, Portland.HODL, Dario, Francis Pouliot for Bull Bitcoin, and Hugo for Nunchuk as contacts.", src: ["hsDraft", "hashstoneSite"] },
+    verdict: {
+      title: "Support has grown, but it is contested",
+      text: "Named support for Hashstone grew between 19 and 22 December, and at least one Waystone backer switched. The authors of Waystone who have replied still object to its central choice.",
+      src: ["benthecarman", "toth", "linus", "wuilleRemove", "poinsot"],
+      points: [
+        { text: "A forum is not a vote. Its thread had 231 posts from 47 accounts, and five of those wrote nearly half (our count).", src: ["hashstone"] },
+        { text: "People on Hashstone's own side say the same. Maxwell calls these debates small bubbles. Dario says a handful of accounts did most of the talking.", src: ["maxwellBubble", "dario"] },
+        { text: "We found no official position from the Bitcoin Core project, from miners or from exchanges.", src: [] },
+      ],
+    },
+    sides: [
+      { name: "Support Hashstone", people: [
+        { who: "Greg Maxwell", when: "22 Dec", text: "Says it is what he would propose himself. He isn't involved in building it.", src: ["maxwellBacks", "maxwellRole"] },
+        { who: "Andrew Toth", when: "22 Dec", text: "Wants the most options. Adding today's key back later would be hard.", src: ["toth"] },
+        { who: "Robin Linus", when: "22 Dec", text: "Doubts large holders would risk their coins to save on fees.", src: ["linus"] },
+        { who: "Hugo, founder of Nunchuk", when: "22 Dec", text: "Argues for it, and is sketching wallet choices around it.", src: ["nunchuk"] },
+        { who: "shesek", when: "22 Dec", text: "Currently prefers it.", src: ["shesek"] },
+        { who: "benthecarman", when: "21 Dec", text: "Backed Waystone first, then signed on here. Would accept either.", src: ["benthecarman"] },
+        { who: "Christian Kümmerle", when: "20 Dec", text: "Likes that cheap payments stay possible. Wants wallets to hide keys by default.", src: ["kummerle"] },
+        { who: "Lyn Alden and Cory Klippsten", when: "20 Dec", text: "Backed it on X, The Block reports.", src: ["theblock"] },
+        { who: "Adam Gibson", when: "19 Dec", text: "Backs the idea, and expects some confusion and danger on the way.", src: ["gibson"] },
+        { who: "Francis Pouliot", when: "19 Dec", text: "Supports it as written. A day later he said it should not be switched on soon, and perhaps never, The Block reports.", src: ["pouliot", "theblock"] },
+      ] },
+      { name: "In between", people: [
+        { who: "Matt Morehouse", when: "22 Dec", text: "Backs the design. Wants today's key alone kept as an advanced choice.", src: ["morehouse"] },
+        { who: "Anthony Towns", when: "22 Dec", text: "Prefers wallet standards over strict rules. Has criticised parts of both.", src: ["towns", "townsCheck"] },
+        { who: "Adam Back", when: "22 Dec", text: "Sees value in people being able to see how many coins have moved. Picks no side there.", src: ["backSignal"] },
+        { who: "Marko Vukolic", when: "22 Dec", text: "Suggests activating both, as two address types.", src: ["vukolic"] },
+        { who: "plutoshine", when: "22 Dec", text: "Prefers Waystone, but would accept Hashstone.", src: ["plutoshine"] },
+        { who: "Jonas Schnelli", when: "20 Dec", text: "Puts agreement first. Leans toward leaving today's key out for now.", src: ["schnelli"] },
+        { who: "Rob Hamilton", when: "20 Dec", text: "Hasn't signed on, but is closer to Hashstone, The Block reports.", src: ["theblock"] },
+      ] },
+      { name: "Object, or back Waystone", people: [
+        { who: "Pieter Wuille", when: "22 Dec", text: "Waystone author. An option in use can't be removed later without taking coins.", src: ["wuilleRemove"] },
+        { who: "Matt Corallo", when: "19 and 22 Dec", text: "Says counting on hidden public keys is unrealistic, above all in shared wallets.", src: ["coralloKeys", "coralloMultisig"] },
+        { who: "Antoine Poinsot", when: "22 Dec", text: "Fears a move that still leans on today's keys would waste the one good chance.", src: ["poinsot"] },
+        { who: "Kaixuan Zhang", when: "22 Dec", text: "Says it puts the problem off, and that people who want today's keys can keep today's addresses.", src: ["zhangK"] },
+        { who: "jla", when: "18 Dec", text: "Backed Waystone in full, the day before Hashstone appeared.", src: ["jla"] },
+      ] },
+    ],
+  },
+
+  open: [
+    { lead: "Today's key alone: allowed or not?", text: "This is the main dispute. The comparison above gives both sides.", src: ["hashstone", "waystone"] },
+    { lead: "One address type or two?", text: "Two would let each side have its rules and let people see which is used. Maxwell says Waystone's authors turned that down.", src: ["vukolic", "maxwellTwo"] },
+    { lead: "Can a hostile block slow the network?", text: "A tester found scripts that took nine to ten times longer to check. The new draft answers with a shortcut node software should use. Without it, one block could take over ten seconds instead of about two. The shortcut is advice, not a rule.", src: ["hsSlow", "chilton", "hsDraft"] },
+    { lead: "How do shared wallets hide their keys?", text: "Co-signers normally swap public keys. Corallo sees a serious gap. Nunchuk says sharing them privately in a small group is a much smaller risk than showing them on the blockchain.", src: ["coralloMultisig", "nunchukMultisig"] },
+    { lead: "What should the backup be?", text: "Maxwell suggested adding P-521 with today's key as a cheaper first backup, before SHRINCS.", src: ["maxwellHatch"] },
+    { lead: "Should there be an off switch?", text: "One poster suggests an optional one, for people who want their coins to refuse a broken key.", src: ["cestari"] },
+    { lead: "Are separate checks as tight as a combined key?", text: "Hashstone checks each signature on its own. A poster asks whether someone could then alter the weaker one. We found no answer yet.", src: ["chilton"] },
+  ],
+
+  path: {
+    title: "Where Hashstone is now",
+    summary: "Eight steps. The first is done, the second is under way, and the other six have not started.",
+    // state: done, now or next
+    steps: [
+      { state: "done", name: "Idea posted", text: "11 December as Hashcover, 19 December as Hashstone.", src: ["hashcover", "hashstone"] },
+      { state: "now", name: "Draft rules and test code", text: "First full draft on 22 December. More testing and outside review to come.", src: ["hsPr", "hashstoneSite"] },
+      { state: "next", name: "Sent to Bitcoin's own projects", text: "The authors say they'll do this once things settle. A BIP number means it is on file, not approved.", src: ["obeirneOpcode", "bip3"] },
+      { state: "next", name: "Reviewed and added to node software", text: "The people who maintain Bitcoin Core and other programs would have to accept the code. Nothing has been sent to them yet.", src: ["obeirneOpcode"] },
+      { state: "next", name: "Terms for switching on agreed", text: "A start date, and how many miners must signal. Taproot needed 90% of blocks in a two-week window.", src: ["bip341"] },
+      { state: "next", name: "Active on the network", text: "The rules begin at a set block. Taproot's was 709,632.", src: ["bip341"] },
+      { state: "next", name: "Wallets add support", text: "Each wallet decides when, and which choices to offer.", src: ["hsDraft"] },
+      { state: "next", name: "You decide", text: "Move your coins, or leave them where they are.", src: ["theblock"] },
+    ],
+    note: { text: "This is the usual order, not a promise. Hashstone has no activation date and no agreed method, and Waystone would face the same steps.", src: ["hsDraft", "theblock"] },
+    next: { text: "What to watch: Hashstone's plan is to build, test, then wait for more information and agreement. Waystone's authors aim to finish their drafts in January. Bitcoin Optech's 18 December issue came out before Hashstone, so it says nothing about it.", src: ["hashstoneSite", "theblock", "optech"] },
+  },
 };
 
 // 7. How far off.
@@ -298,9 +524,10 @@ export const TODO = [
 ];
 export const TODO_NOTE = "General education, not financial advice.";
 
-// For the site search: one entry a section, plus the three building blocks.
+// For the site search: one entry a section, plus the three building blocks and the parts of Hashstone.
 export const QUANTUM_SEARCH = [
   { title: "Quantum and Bitcoin", id: "", description: "The short version: what quantum computers could do to Bitcoin, and the upgrades being drafted." },
   ...SECTIONS.map((s) => ({ title: s.title, id: s.id, description: s.answer })),
+  ...HASHSTONE.parts.map((p) => ({ title: `Hashstone: ${p.title}`, id: p.id, description: "From Hashstone in depth, on the Quantum page." })),
   ...BLOCKS.map((b) => ({ title: `${b.name}: ${b.tag}`, id: b.id, description: `${b.line} ${b.text}` })),
 ];

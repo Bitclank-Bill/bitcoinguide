@@ -1,6 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Eye, EyeOff, Lock, X } from "lucide-react";
-import { ATTACK, BLOCKS, COMPARE, EXPOSED, FAR, NEWS, NEWS_LEAD, SIZES, SOURCES, SOURCE_GROUPS, TODO, TODO_NOTE, TWO_WAYS } from "@/content/quantum";
+import { ATTACK, BLOCKS, COMPARE, EXPOSED, FAR, HASHSTONE, NEWS, NEWS_LEAD, SIZES, SOURCES, SOURCE_GROUPS, TODO, TODO_NOTE, TWO_WAYS } from "@/content/quantum";
 import { Cite, Fact, Figure, Key, OutLink } from "@/components/quantum/parts";
 
 // What is inside each fold on the Quantum page. The words and numbers are in src/content/quantum.js.
@@ -272,6 +273,193 @@ export function Compare() {
       <Fact {...COMPARE.between} />
       <Fact {...COMPARE.granted} />
       <Fact {...COMPARE.old} />
+    </>
+  );
+}
+
+// A plain list where each item opens with a bold line.
+function Leads({ items }) {
+  return (
+    <ul className="space-y-4">
+      {items.map((t) => (
+        <li key={t.lead}>
+          <p className="font-body font-semibold text-[15px] text-ink leading-snug mb-0.5">{t.lead}</p>
+          <Fact text={t.text} src={t.src} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The same address on two days: which way out is shown, and which stays hidden.
+function TwoDays({ s }) {
+  return (
+    <Figure title={s.title} summary={s.summary} src={s.src}>
+      <Key open="Shown when you pay" safe="Stays hidden" />
+      <div className="grid md:grid-cols-2 gap-x-8 gap-y-6" aria-hidden="true">
+        {s.states.map((d) => (
+          <div key={d.name}>
+            <p className="font-body text-[15px] text-ink mb-2.5"><b className="font-semibold">{d.name}.</b> {d.note}</p>
+            <div className="q-paths">
+              <span className="q-box font-mono font-semibold text-[15px] text-ink text-center">bc1z…</span>
+              <ul>
+                {s.ways.map((w, i) => (
+                  <li key={w} className={`q-path ${i === d.used ? "q-path-used" : "q-path-kept"}`}>{i === d.used ? <Eye size={16} /> : <EyeOff size={16} />}{w}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </Figure>
+  );
+}
+
+function RoomChart({ c }) {
+  const max = Math.max(...c.rows.map((r) => r.vb));
+  const pct = (n) => `${(n / max) * 100}%`;
+  return (
+    <Figure title={c.title} note={c.note} src={c.src}>
+      <Key open="Quantum could break it" safe="Designed to resist quantum" />
+      <ul className="space-y-3.5">
+        {c.rows.map((r) => (
+          <li key={r.name}>
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="font-body text-[15px] text-ink leading-snug"><b className="font-semibold">{r.name}</b> <span className="text-sm text-lead">{r.use}</span></span>
+              <span className="font-mono text-sm font-semibold text-ink whitespace-nowrap">{r.label || r.vb}</span>
+            </div>
+            <div aria-hidden="true" className="q-bar mt-1">
+              <span className={r.safe ? "q-safe" : "q-open"} style={{ width: pct(r.from || r.vb) }} />
+              {r.from && <span className="q-safe q-range" style={{ width: pct(r.vb - r.from) }} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Figure>
+  );
+}
+
+const STATE = { done: "Done", now: "Now", next: "Not started" };
+function Path({ p }) {
+  return (
+    <Figure title={p.title} summary={p.summary}>
+      <ol className="q-steps">
+        {p.steps.map((s) => (
+          <li key={s.name} className={`q-step-${s.state}`} aria-current={s.state === "now" ? "step" : undefined}>
+            <span aria-hidden="true" className="q-step-dot">{s.state === "done" && <Check size={13} strokeWidth={3.5} />}</span>
+            <div className="min-w-0">
+              <p className="flex flex-wrap items-baseline gap-x-2.5 leading-snug mb-0.5">
+                <span className="font-body font-semibold text-[15px] text-ink">{s.name}</span>
+                <span className={s.state === "now" ? "q-here" : "font-body text-sm text-lead"}>{s.state === "now" ? "We are here" : STATE[s.state]}</span>
+              </p>
+              <Fact text={s.text} src={s.src} />
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Figure>
+  );
+}
+
+export function Hashstone() {
+  const h = HASHSTONE;
+  const body = {
+    "hashstone-changes": <><Leads items={h.changes.list} /><Fact {...h.changes.same} /><Fact {...h.changes.moved} /></>,
+    "hashstone-spend": (
+      <>
+        <TwoDays s={h.spend} />
+        <ol className="space-y-4">
+          {h.spend.steps.map((t, i) => (
+            <li key={t.lead} className="flex gap-3.5">
+              <span aria-hidden="true" className="font-mono font-semibold text-base text-[var(--page-accent)] leading-snug">{i + 1}</span>
+              <div>
+                <p className="font-body font-semibold text-[15px] text-ink leading-snug mb-0.5">{t.lead}</p>
+                <Fact text={t.text} src={t.src} />
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div className="q-note">
+          <p className="font-body font-semibold text-base text-ink leading-snug mb-3">{h.spend.failsTitle}</p>
+          <Leads items={h.spend.fails} />
+        </div>
+      </>
+    ),
+    "hashstone-cost": <><RoomChart c={h.cost} />{h.cost.facts.map((f) => <Fact key={f.text} {...f} />)}</>,
+    "hashstone-you": (
+      <>
+        <div className="grid md:grid-cols-2 gap-4">
+          {h.you.columns.map((c) => (
+            <div key={c.name} className="q-box">
+              <p className="font-mono font-bold text-base text-ink mb-3">{c.name}</p>
+              <ul className="space-y-3">{c.points.map((p) => <li key={p.text}><Fact {...p} /></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <Fact {...h.you.hardware} />
+      </>
+    ),
+    "hashstone-old": h.old.map((f) => <Fact key={f.text} {...f} />),
+    "hashstone-drafts": (
+      <>
+        <ul>
+          {h.drafts.rows.map((r) => (
+            <li key={r.name} className="q-draft">
+              <span className="font-body font-semibold text-[15px] text-ink leading-snug">{r.name}</span>
+              <span className="q-tag whitespace-nowrap">{r.state}</span>
+              <Fact text={r.what} src={r.src} />
+            </li>
+          ))}
+        </ul>
+        {h.drafts.code.map((f) => <Fact key={f.text} {...f} />)}
+      </>
+    ),
+    "hashstone-people": (
+      <>
+        <Fact {...h.people.authors} />
+        <div className="q-note">
+          <p className="font-body font-semibold text-base text-ink leading-snug mb-1.5">{h.people.verdict.title}</p>
+          <Fact text={h.people.verdict.text} src={h.people.verdict.src} />
+          <ul className="mt-3 space-y-3">
+            {h.people.verdict.points.map((p) => (
+              <li key={p.text} className="flex gap-2.5"><span aria-hidden="true" className="text-[var(--page-accent)] font-mono">–</span><Fact {...p} /></li>
+            ))}
+          </ul>
+        </div>
+        {h.people.sides.map((s) => (
+          <div key={s.name}>
+            <h5 className="q-h font-body font-semibold text-[15px] text-ink mb-1">{s.name}</h5>
+            <ul>
+              {s.people.map((p) => (
+                <li key={p.who} className="q-voice">
+                  <span className="font-body text-[15px] text-ink leading-snug"><b className="font-semibold">{p.who}</b> <span className="text-sm text-lead whitespace-nowrap">{p.when}</span></span>
+                  <Fact text={p.text} src={p.src} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </>
+    ),
+    "hashstone-open": <Leads items={h.open} />,
+    "hashstone-path": <><Path p={h.path} /><Fact {...h.path.note} /><Fact {...h.path.next} /></>,
+  };
+  return (
+    <>
+      <p className="font-mono text-sm text-lead">{h.asOf}</p>
+      <Fact {...h.intro} />
+      <Fact {...h.history} />
+      <nav aria-label="Parts of Hashstone in depth">
+        <ul className="grid sm:grid-cols-2 gap-x-8">
+          {h.parts.map((p) => <li key={p.id}><Link to={`#${p.id}`} className="block py-1.5 font-body text-[15px] text-ink underline decoration-border underline-offset-4 hover:text-[var(--page-accent)]">{p.title}</Link></li>)}
+        </ul>
+      </nav>
+      {h.parts.map((p) => (
+        <section key={p.id} id={p.id} className="q-part scroll-mt-48 md:scroll-mt-36 space-y-5">
+          <h4 className="q-h font-body font-semibold text-lg text-ink leading-snug">{p.title}</h4>
+          {body[p.id]}
+        </section>
+      ))}
     </>
   );
 }

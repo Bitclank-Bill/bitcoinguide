@@ -4,7 +4,7 @@ import * as content from "../../src/content/quantum.js";
 
 // The Quantum page's facts live in one plain file. A fact must never point at a source that isn't there, and a source
 // nobody uses is a leftover.
-const { SOURCES, SOURCE_GROUPS, SECTIONS, BLOCKS, QUANTUM_SEARCH, EXPOSED, NEWS } = content;
+const { SOURCES, SOURCE_GROUPS, SECTIONS, BLOCKS, HASHSTONE, QUANTUM_SEARCH, EXPOSED, NEWS } = content;
 const cited = [];
 const walk = (v, key) => {
   if (Array.isArray(v)) { if (/src$/i.test(key)) cited.push(...v); else v.forEach((x) => walk(x, "")); }
@@ -29,9 +29,12 @@ test("quantum: sources are https, listed once, and in a group that shows", () =>
 });
 
 test("quantum: ids are unique, search leads only to real ones, and dated items carry a source", () => {
-  const ids = [...SECTIONS, ...BLOCKS].map((s) => s.id);
+  const ids = [...SECTIONS, ...BLOCKS, ...HASHSTONE.parts].map((s) => s.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const s of QUANTUM_SEARCH) assert.ok(s.id === "" || ids.includes(s.id), s.title);
   for (const n of NEWS) assert.ok(n.src.length, n.title);
+  // every named view has a date and a source, and the path to activation has exactly one "now"
+  for (const p of HASHSTONE.people.sides.flatMap((s) => s.people)) assert.ok(p.when && p.src.length, p.who);
+  assert.equal(HASHSTONE.path.steps.filter((s) => s.state === "now").length, 1);
   assert.ok(EXPOSED.low < EXPOSED.high);
 });

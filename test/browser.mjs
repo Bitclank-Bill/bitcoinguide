@@ -110,6 +110,8 @@ try {
     const page = await phone.newPage(); watch(page, "quantum");
     await page.goto(`${ORIGIN}/quantum#shrincs`);
     await page.locator("#shrincs").waitFor({ timeout: 10000 }).catch(() => failures.push("quantum: #shrincs didn't open its section"));
+    await page.goto(`${ORIGIN}/quantum#hashstone-path`);
+    await page.locator("#hashstone-path").waitFor({ timeout: 10000 }).catch(() => failures.push("quantum: #hashstone-path didn't open Hashstone in depth"));
     const fold = page.locator("#exposed-coins button");
     if ((await fold.getAttribute("aria-expanded")) !== "false") failures.push("quantum: a section was open that nobody opened");
     await fold.focus(); await page.keyboard.press("Enter");

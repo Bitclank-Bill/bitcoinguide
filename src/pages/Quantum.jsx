@@ -5,8 +5,8 @@ import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import { QuantumIcon } from "@/components/icons/sections";
 import { Fact } from "@/components/quantum/parts";
-import { BuildingBlocks, Compare, ExposedCoins, HowAttack, HowFar, SourceList, ThisMonth, WhatToDo } from "@/components/quantum/sections";
-import { BLOCKS, SECTIONS, SHORT, UPDATED } from "@/content/quantum";
+import { BuildingBlocks, Compare, ExposedCoins, Hashstone, HowAttack, HowFar, SourceList, ThisMonth, WhatToDo } from "@/components/quantum/sections";
+import { BLOCKS, HASHSTONE, SECTIONS, SHORT, UPDATED } from "@/content/quantum";
 
 // The words, numbers and sources are in src/content/quantum.js; this is only the page around them.
 const BODY = {
@@ -15,13 +15,15 @@ const BODY = {
   "december-2026": ThisMonth,
   "building-blocks": BuildingBlocks,
   "waystone-vs-hashstone": Compare,
+  hashstone: Hashstone,
   "how-far-off": HowFar,
   "what-you-can-do": WhatToDo,
   sources: SourceList,
 };
 const GROUPS = [...new Set(SECTIONS.map((s) => s.group))];
-// Which fold a #hash lives in: a section itself, or a building block inside one.
-const foldFor = (id) => (BLOCKS.some((b) => b.id === id) ? "building-blocks" : SECTIONS.find((s) => s.id === id)?.id);
+// Which fold a #hash lives in: a section itself, or a building block or a part of Hashstone inside one.
+const INSIDE = Object.fromEntries([...BLOCKS.map((b) => [b.id, "building-blocks"]), ...HASHSTONE.parts.map((p) => [p.id, "hashstone"])]);
+const foldFor = (id) => INSIDE[id] || SECTIONS.find((s) => s.id === id)?.id;
 
 export default function Quantum() {
   const { hash, key } = useLocation();

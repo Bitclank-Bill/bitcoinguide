@@ -39,7 +39,7 @@ export default function FooterSection() {
           <div className="flex items-center gap-3 md:flex-1 md:justify-end shrink-0">
             <BeerTip />
             <a
-              href="https://x.com/bitcoinguideapp"
+              href="https://x.com/bitclankbill"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X"

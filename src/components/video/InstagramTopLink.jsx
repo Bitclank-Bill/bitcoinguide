@@ -2,7 +2,7 @@ import React from "react";
 import { Instagram } from "lucide-react";
 
 const INSTAGRAM_URL =
-  "https://www.instagram.com/bitcoin_guideapp?igsi=MWRnNGdvdXZrYzcybw%3D%3D&utm_source=qr";
+  "https://www.instagram.com/bitcoin_guideapp";
 
 export default function InstagramTopLink() {
   return (

@@ -7,12 +7,12 @@ import {
   Type,
   LayoutDashboard,
   PanelLeft,
-  Twitter,
   BadgeCheck,
   X,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
+import XLogo from "@/components/icons/XLogo";
 import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 
 const SECTIONS = [
@@ -52,7 +52,7 @@ const LAYOUTS = [
   { key: "bento", label: "Bento", Icon: LayoutGrid },
   { key: "columns", label: "Columns", Icon: Columns3 },
   { key: "icons", label: "Icons", Icon: LayoutDashboard },
-  { key: "tweet", label: "Tweet", Icon: Twitter },
+  { key: "tweet", label: "Tweet", Icon: XLogo },
   { key: "split", label: "Split", Icon: PanelLeft },
   { key: "resources", label: "Resources", Icon: ResourcesIcon },
   { key: "minimal", label: "Minimal", Icon: Type },

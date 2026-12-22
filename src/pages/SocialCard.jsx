@@ -5,7 +5,6 @@ import {
   Newspaper,
   Dices,
   KeyRound,
-  Sparkles,
   Clapperboard,
   Sun,
   Moon,
@@ -27,11 +26,10 @@ const SECTIONS = [
   { key: "dice", label: "Dice Rolls", sub: "Generate seeds with dice entropy", Icon: Dices, color: "#8B5CF6" },
   { key: "passphrase", label: "Passphrase", sub: "Dice-based BIP39 passphrase guide", Icon: KeyRound, color: "#16A34A" },
   { key: "video-essays", label: "Video Essays", sub: "Modular slideshows & visual essays", Icon: Clapperboard, color: "#FACC15" },
-  { key: "faq", label: "AI FAQ", sub: "Ask anything about Bitcoin", Icon: Sparkles, color: "#EC4899" },
 ];
 
 const BENTO_WIDE = ["literature", "resources", "video-essays"];
-const BENTO_NARROW = ["this-week", "dice", "passphrase", "faq"];
+const BENTO_NARROW = ["this-week", "dice", "passphrase"];
 
 const RESOURCES_GRID = [
   { label: "Evolution of Money", color: "#F5A623", image: "/assets/images/60f1062c4_IMG_0279.png" },

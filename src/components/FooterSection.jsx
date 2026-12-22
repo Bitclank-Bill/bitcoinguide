@@ -1,5 +1,5 @@
 import React from "react";
-import { BookOpen, Boxes, Sparkles, Newspaper, Twitter, Mail, Dices, KeyRound, Clapperboard, Instagram } from "lucide-react";
+import { BookOpen, Boxes, Newspaper, Twitter, Mail, Dices, KeyRound, Clapperboard, Instagram } from "lucide-react";
 import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
 import { Link } from "react-router-dom";
 import BeerTip from "@/components/BeerTip";
@@ -34,9 +34,6 @@ export default function FooterSection() {
             </Link>
             <Link to="/video-essays" aria-label="Video Essays" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
               <Clapperboard className="text-[#FACC15]" size={18} strokeWidth={1.4} />
-            </Link>
-            <Link to="/faq" aria-label="AI FAQ" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <Sparkles className="text-[#EC4899]" size={18} strokeWidth={1.4} />
             </Link>
             <span className="font-mono text-xs text-lead/40 select-none" aria-hidden="true">/</span>
             <Link to="/oogabooga-land" aria-label="Ooga Booga Land — make your own caveman" className="group relative flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">

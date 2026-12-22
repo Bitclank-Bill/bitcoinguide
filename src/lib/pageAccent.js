@@ -10,7 +10,6 @@ const ACCENTS = {
   "/this-week": { light: "#1A1D20", dark: "#E9E4D8" },
   "/dice-entropy": { light: "#8B5CF6", dark: "#A78BFA" },
   "/passphrase": { light: "#16A34A", dark: "#4ADE80" },
-  "/faq": { light: "#EC4899", dark: "#F472B6" },
   "/video-essays": { light: "#FACC15", dark: "#FDE047" },
   "/gradually-then-suddenly-summary": { light: "#009DFF", dark: "#00E5FF" },
   "/entropylab": { light: "#8B5CF6", dark: "#A78BFA" },

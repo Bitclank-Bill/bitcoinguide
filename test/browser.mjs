@@ -21,7 +21,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Every route in src/App.jsx, and a made-up one for the not-found page.
 const PAGES = [
   ["/", "landing"], ["/literature", "literature"], ["/gradually-then-suddenly-summary", "gradually-then-suddenly"], ["/resources", "resources"],
-  ["/faq", "faq"], ["/this-week", "this-week"], ["/social-card", "social-card"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
+["/this-week", "this-week"], ["/social-card", "social-card"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
   ["/video-essays", "video-essays"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
   ["/forgot-password", "forgot-password"], ["/reset-password?token=nothing", "reset-password"], ["/no-such-page", "not-found"],
 ];
@@ -78,6 +78,12 @@ try {
     await page.waitForTimeout(1500); // the pages fade in
     await page.screenshot({ path: join(SHOTS, `${name}.png`), fullPage: false });
     await page.close();
+  }
+
+  // The AI FAQ page was removed: its old address goes home with a 301.
+  {
+    const r = await fetch(`${ORIGIN}/faq`, { redirect: "manual" });
+    if (r.status !== 301 || new URL(r.headers.get("location") || "", ORIGIN).pathname !== "/") failures.push(`/faq: expected a 301 to /, got ${r.status} ${r.headers.get("location")}`);
   }
 
   // 2. Register with the mailed code, sign out, sign in.

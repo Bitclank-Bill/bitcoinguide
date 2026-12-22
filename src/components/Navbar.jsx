@@ -8,7 +8,6 @@ import {
   BookOpen,
   Boxes,
   MessageSquare,
-  Sparkles,
   Newspaper,
   ArrowLeft,
   ArrowRight,
@@ -42,7 +41,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const pageOrder = ["/", "/literature", "/resources", "/this-week", "/dice-entropy", "/passphrase", "/video-essays", "/faq", "/oogabooga-land"];
+  const pageOrder = ["/", "/literature", "/resources", "/this-week", "/dice-entropy", "/passphrase", "/video-essays", "/oogabooga-land"];
   const goRelative = (dir) => {
     const idx = pageOrder.indexOf(location.pathname);
     const next = idx === -1 ? 0 : (idx + dir + pageOrder.length) % pageOrder.length;
@@ -159,15 +158,6 @@ export default function Navbar() {
                 >
                   <Clapperboard size={15} className="text-[#FACC15]" />
                   Video Essays
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link
-                  to="/faq"
-                  className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
-                >
-                  <Sparkles size={15} className="text-[#EC4899]" />
-                  AI FAQ
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
@@ -296,14 +286,6 @@ export default function Navbar() {
             >
               <Clapperboard size={15} className="text-[#FACC15]" />
               Video Essays
-            </Link>
-            <Link
-              to="/faq"
-              onClick={() => setMenuOpen(false)}
-              className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
-            >
-              <Sparkles size={15} className="text-[#EC4899]" />
-              AI FAQ
             </Link>
             <Link
               to="/oogabooga-land"

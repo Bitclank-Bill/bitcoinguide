@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Newspaper, BookOpen, Boxes, Sparkles, Dices, KeyRound, Clapperboard, Sun, Moon, ExternalLink } from "lucide-react";
+import { Newspaper, BookOpen, Boxes, Dices, KeyRound, Clapperboard, Sun, Moon, ExternalLink } from "lucide-react";
 import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
@@ -54,13 +54,6 @@ const choices = [
     tagline: "Short reels that bring the essays to life",
     icon: Clapperboard,
     color: "#FACC15",
-  },
-  {
-    to: "/faq",
-    label: "AI FAQ",
-    tagline: "Ask anything about this site & Bitcoin",
-    icon: Sparkles,
-    color: "#EC4899",
   },
 ];
 

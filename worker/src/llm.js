@@ -5,12 +5,12 @@
 //   add_context_from_internet  let the model search the web (the web search server tool)
 // POST /api/integrations/llm is counted per person (or per place, when nobody is signed in) and for the whole site.
 import { json, refusal } from "./http.js";
-import { bump, placeOf } from "./guard.js";
+import { bump } from "./guard.js";
 
 export const MODEL = "claude-sonnet-5-5";
 const API = "https://api.anthropic.com/v1/messages";
 export const PROMPT_MAX = 24000;
-export const LIMITS = { PER_USER_HOUR: 30, PER_PLACE_HOUR: 10, SITE_DAY: 1000 };
+export const LIMITS = { PER_USER_HOUR: 30, SITE_DAY: 1000 };
 
 /** A JSON schema the API accepts for structured output: every object closed (additionalProperties false). */
 export const strictSchema = (s) => {
@@ -64,12 +64,13 @@ export const invokeLLM = async (env, { prompt, response_json_schema: schema, add
 };
 
 /** POST /api/integrations/llm { prompt, response_json_schema?, add_context_from_internet? } → { result }. */
-export const llmRoute = async ({ env, db, body, me, ip, now }, fetchImpl = fetch) => {
+export const llmRoute = async ({ env, db, body, me, now }, fetchImpl = fetch) => {
+  // Only the debate tools ask from the page now (the public AI FAQ page was removed), and those are for signed-in members.
+  if (!me) return refusal("auth_required", 401, "Sign in to use the AI tools");
   const prompt = typeof body.prompt === "string" ? body.prompt : "";
   if (!prompt.trim()) return refusal("prompt_required", 400, "prompt required");
   if (prompt.length > PROMPT_MAX) return refusal("prompt_too_long", 413, "That question is too long");
-  const who = me ? ["llm-user", me.id, LIMITS.PER_USER_HOUR] : ["llm-place", await placeOf(ip), LIMITS.PER_PLACE_HOUR];
-  if (!(await bump(db, who[0], who[1], who[2], 3600000, now))) return refusal("rate_limited", 429, "You've asked a lot this hour. Try again later.", { retryAfter: 3600 });
+  if (!(await bump(db, "llm-user", me.id, LIMITS.PER_USER_HOUR, 3600000, now))) return refusal("rate_limited", 429, "You've asked a lot this hour. Try again later.", { retryAfter: 3600 });
   if (!(await bump(db, "llm-site", "*", Number(env.LLM_DAILY_CAP) || LIMITS.SITE_DAY, 86400000, now))) return refusal("rate_limited", 429, "The AI has answered all it can today. Try again tomorrow.", { retryAfter: 3600 });
   const schema = body.response_json_schema && typeof body.response_json_schema === "object" ? body.response_json_schema : undefined;
   try {

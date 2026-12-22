@@ -11,7 +11,6 @@ import Landing from '@/pages/Landing';
 import Home from '@/pages/Home';
 import GraduallyThenSuddenlySummary from '@/pages/GraduallyThenSuddenlySummary';
 import Resources from '@/pages/Resources';
-import Faq from '@/pages/Faq';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
@@ -47,7 +46,6 @@ const AuthenticatedApp = () => {
       <Route path="/literature" element={<Home />} />
       <Route path="/gradually-then-suddenly-summary" element={<GraduallyThenSuddenlySummary />} />
       <Route path="/resources" element={<Resources />} />
-      <Route path="/faq" element={<Faq />} />
       <Route path="/this-week" element={<ThisWeekInBitcoin />} />
       <Route path="/social-card" element={<SocialCard />} />
       <Route path="/dice-entropy" element={<DiceEntropy />} />

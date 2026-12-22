@@ -17,7 +17,7 @@ const text = (t, stop = "end_turn") => reply({ stop_reason: stop, content: [{ ty
 
 test("a plain prompt goes to Claude Sonnet 5.5 as it is, with the key from the secret, and the text comes back", async () => {
   const s = site(), sent = fakeAnthropic(text("Bitcoin is money."));
-  const r = await s.visitor().call("/api/integrations/llm", { prompt: "SITE KNOWLEDGE\n\nQuestion: what is bitcoin?" });
+  const r = await (await s.member()).call("/api/integrations/llm", { prompt: "SITE KNOWLEDGE\n\nQuestion: what is bitcoin?" });
   assert.equal(r.status, 200);
   assert.equal(r.data.result, "Bitcoin is money.");
   assert.equal(sent[0].body.model, MODEL);
@@ -31,7 +31,7 @@ test("a plain prompt goes to Claude Sonnet 5.5 as it is, with the key from the s
 test("a schema asks for structured output and the object comes back parsed", async () => {
   const s = site(), sent = fakeAnthropic(text(JSON.stringify({ fallacies: ["strawman"], unsupported_premises: [], validity_score: 40, suggestion: "Cite it." })));
   const schema = { type: "object", properties: { fallacies: { type: "array", items: { type: "string" } }, unsupported_premises: { type: "array", items: { type: "string" } }, validity_score: { type: "number" }, suggestion: { type: "string" } } };
-  const r = await s.visitor().call("/api/integrations/llm", { prompt: "Analyze this argument. Return only the JSON.", response_json_schema: schema });
+  const r = await (await s.member()).call("/api/integrations/llm", { prompt: "Analyze this argument. Return only the JSON.", response_json_schema: schema });
   assert.deepEqual(r.data.result.fallacies, ["strawman"]);
   const format = sent[0].body.output_config.format;
   assert.equal(format.type, "json_schema");
@@ -41,7 +41,7 @@ test("a schema asks for structured output and the object comes back parsed", asy
 
 test("add_context_from_internet turns on web search, and JSON is read from the text (also after a paused turn)", async () => {
   const s = site(), sent = fakeAnthropic((n) => (n === 1 ? reply({ stop_reason: "pause_turn", content: [{ type: "server_tool_use", id: "s1", name: "web_search", input: {} }] }) : text('Here you go:\n```json\n{"summary":"ok","items":[]}\n```')));
-  const r = await s.visitor().call("/api/integrations/llm", { prompt: "Find the news", add_context_from_internet: true, response_json_schema: { type: "object", properties: { summary: { type: "string" } } } });
+  const r = await (await s.member()).call("/api/integrations/llm", { prompt: "Find the news", add_context_from_internet: true, response_json_schema: { type: "object", properties: { summary: { type: "string" } } } });
   assert.deepEqual(r.data.result, { summary: "ok", items: [] });
   assert.equal(sent[0].body.tools[0].type, "web_search_20260318");
   assert.equal(sent[0].body.output_config, undefined, "no structured output beside web search");
@@ -52,34 +52,35 @@ test("add_context_from_internet turns on web search, and JSON is read from the t
 test("no key: a clear 503; an error or a refusal from the API: a short message, never the key", async () => {
   const none = site({ ANTHROPIC_API_KEY: "" });
   fakeAnthropic(text("unused"));
-  assert.equal((await none.visitor().call("/api/integrations/llm", { prompt: "hi" })).status, 503);
+  assert.equal((await (await none.member()).call("/api/integrations/llm", { prompt: "hi" })).status, 503);
   const s = site();
   fakeAnthropic(reply({ type: "error", error: { type: "overloaded_error" } }, 529));
-  const r = await s.visitor().call("/api/integrations/llm", { prompt: "hi" });
+  const r = await (await s.member()).call("/api/integrations/llm", { prompt: "hi" });
   assert.equal(r.status, 502);
   assert.doesNotMatch(r.text, /test-anthropic/);
   fakeAnthropic(reply({ stop_reason: "refusal", content: [] }));
-  assert.equal((await s.visitor().call("/api/integrations/llm", { prompt: "hi" })).status, 422);
+  assert.equal((await (await s.member()).call("/api/integrations/llm", { prompt: "hi" })).status, 422);
 });
 
-test("rate limits: per place for visitors, per person for members, and empty or huge prompts refused", async () => {
+test("signed-in only, a limit per person per hour, and empty or huge prompts refused", async () => {
   const s = site();
   fakeAnthropic(text("ok"));
-  const v = s.visitor();
-  for (let i = 0; i < LIMITS.PER_PLACE_HOUR; i++) assert.equal((await v.call("/api/integrations/llm", { prompt: `q${i}` })).status, 200);
-  assert.equal((await v.call("/api/integrations/llm", { prompt: "one more" })).code, "rate_limited");
+  assert.equal((await s.visitor().call("/api/integrations/llm", { prompt: "hello" })).code, "auth_required");
   const m = await s.member();
-  assert.equal((await m.call("/api/integrations/llm", { prompt: "members count apart" })).status, 200);
-  assert.equal((await m.call("/api/integrations/llm", { prompt: "   " })).status, 400);
-  assert.equal((await m.call("/api/integrations/llm", { prompt: "x".repeat(30000) })).status, 413);
+  for (let i = 0; i < LIMITS.PER_USER_HOUR; i++) assert.equal((await m.call("/api/integrations/llm", { prompt: `q${i}` })).status, 200);
+  assert.equal((await m.call("/api/integrations/llm", { prompt: "one more" })).code, "rate_limited");
+  const other = await s.member();
+  assert.equal((await other.call("/api/integrations/llm", { prompt: "members count apart" })).status, 200);
+  assert.equal((await other.call("/api/integrations/llm", { prompt: "   " })).status, 400);
+  assert.equal((await other.call("/api/integrations/llm", { prompt: "x".repeat(30000) })).status, 413);
 });
 
 test("the site-wide daily cap stops everyone", async () => {
   const s = site({ LLM_DAILY_CAP: "2" });
   fakeAnthropic(text("ok"));
-  assert.equal((await s.visitor().call("/api/integrations/llm", { prompt: "a" })).status, 200);
-  assert.equal((await s.visitor().call("/api/integrations/llm", { prompt: "b" })).status, 200);
-  assert.equal((await s.visitor().call("/api/integrations/llm", { prompt: "c" })).code, "rate_limited");
+  assert.equal((await (await s.member()).call("/api/integrations/llm", { prompt: "a" })).status, 200);
+  assert.equal((await (await s.member()).call("/api/integrations/llm", { prompt: "b" })).status, 200);
+  assert.equal((await (await s.member()).call("/api/integrations/llm", { prompt: "c" })).code, "rate_limited");
 });
 
 test("helpers: closed schemas and lenient JSON reading", () => {

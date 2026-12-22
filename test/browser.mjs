@@ -91,6 +91,7 @@ try {
     const TABS = ["/literature", "/resources", "/labs", "/dice-passphrase", "/video-essays"];
     const page = await context.newPage(); watch(page, "tabs");
     await page.goto(`${ORIGIN}/`);
+    await page.locator("section .grid a").nth(4).waitFor({ timeout: 10000 }).catch(() => {});
     const landing = await page.locator("section .grid a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     if (JSON.stringify(landing) !== JSON.stringify(TABS)) failures.push(`landing tabs: ${JSON.stringify(landing)}`);
     await page.goto(`${ORIGIN}/literature`);

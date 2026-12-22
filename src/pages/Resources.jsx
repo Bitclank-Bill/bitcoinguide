@@ -4,6 +4,7 @@ import FooterSection from "@/components/FooterSection";
 import { Boxes } from "lucide-react";
 import ResourceSectionBubble from "@/components/resources/ResourceSectionBubble";
 import ResourceSectionNav from "@/components/resources/ResourceSectionNav";
+import FeaturedResource from "@/components/resources/FeaturedResource";
 
 const SECTION_COLORS = [
   "#FF8C00", // orange — Introduction
@@ -738,6 +739,13 @@ export const sections = [
     subtitle: "Bitcoin rewards, payments, and the circular economy.",
     links: [
       {
+        title: "Soap Miner — Handmade Tallow Soap for Sats",
+        url: "https://soapminer.com/",
+        thumbnail: "/assets/images/ext/soapminer-logo.png",
+        fit: "contain",
+        description: "Handmade tallow soap, deodorants and balms, cut by hand and scented with essential oils. Priced in sats and paid in Bitcoin only, over Lightning or on-chain.",
+      },
+      {
         title: "Radar — Private Messaging & Self-Custodial Bitcoin",
         url: "https://radar.chat/",
         thumbnail: "/assets/images/20e595381_IMG_0250.webp",
@@ -921,6 +929,8 @@ export default function Resources() {
           <div className="sticky top-[100px] md:top-16 z-40 mb-8 md:mb-10 -mx-6 lg:-mx-12 px-6 lg:px-12 py-3 bg-parchment/95 backdrop-blur-sm border-b border-border/60">
             <ResourceSectionNav sections={sections} onJump={handleJump} />
           </div>
+
+          <FeaturedResource />
 
           <div className="flex flex-col gap-4">
             {sections.map((section, si) => (

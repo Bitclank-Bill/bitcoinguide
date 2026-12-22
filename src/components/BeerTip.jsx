@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
-import { X, Copy, Check, Zap, Bitcoin, Droplet } from "lucide-react";
+import { X, Copy, Check, Zap, Bitcoin } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { usePageAccent } from "@/lib/pageAccent";
 
@@ -12,10 +12,6 @@ const LN_QR =
 const ONCHAIN_ADDRESS = "bc1qy4aafeqzjmqz70vud7955jjskpffqpkm209kar";
 const ONCHAIN_QR =
   "/assets/images/fd02a5bbe_IMG_0532.jpeg";
-const LIQUID_ADDRESS =
-  "lq1qq2r2z3dqttgmtfrgmzsy9e8yjc06wlvynfva7nd86f0mntus9kckv8zqxvw3mrtqlcyd232l5w4ulnvr52q8y03h0j2d0pt6j";
-const LIQUID_QR =
-  "/assets/images/534990976_IMG_0539.jpeg";
 const CHARACTER_IMG =
   "/assets/images/bitclank-bill-ooga.jpg";
 
@@ -65,8 +61,8 @@ export default function BeerTip({ className = "" }) {
   }, [open]);
 
   const address =
-    tab === "ln" ? LN_ADDRESS : tab === "onchain" ? ONCHAIN_ADDRESS : LIQUID_ADDRESS;
-  const qr = tab === "ln" ? LN_QR : tab === "onchain" ? ONCHAIN_QR : LIQUID_QR;
+    tab === "ln" ? LN_ADDRESS : ONCHAIN_ADDRESS;
+  const qr = tab === "ln" ? LN_QR : ONCHAIN_QR;
 
   const copy = async () => {
     try {
@@ -167,13 +163,6 @@ export default function BeerTip({ className = "" }) {
                   >
                     <Bitcoin size={13} /> On-chain
                   </button>
-                  <button
-                    onClick={() => setTab("liquid")}
-                    style={tabStyle(tab === "liquid")}
-                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider transition-opacity hover:opacity-80"
-                  >
-                    <Droplet size={13} /> Liquid
-                  </button>
                 </div>
 
                 <div className="bg-white rounded-lg p-3 shadow-lg w-52 h-52 flex items-center justify-center">
@@ -183,8 +172,6 @@ export default function BeerTip({ className = "" }) {
                         src={qr}
                         alt={`${tab} QR`}
                         fittingType="fill"
-                        focalPointX={tab === "liquid" ? 0.5 : undefined}
-                        focalPointY={tab === "liquid" ? 0.3 : undefined}
                         className="w-full h-full qr-zoom"
                       />
                     </div>

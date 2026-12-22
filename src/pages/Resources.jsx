@@ -873,8 +873,8 @@ export const sections = [
       {
         title: "Home Tree — Learning World for Kids",
         url: "https://hometree.app/",
-        thumbnail: "/assets/images/ext/hometree-icon.png",
-        description: "A great big tree by the creek, full of things to make, read and find out. Free, works offline, and nothing about your child leaves the device. Runs on the open-source engine made by the Ooga Booga Land contributors.",
+        thumbnail: "/assets/images/ext/hometree-icon-2.png",
+        description: "A great big tree by the creek, full of things to make, read and find out. Free, and nothing about your child leaves the device. Runs on the open-source engine made by the Ooga Booga Land contributors.",
       },
       {
         title: "Nohoch — Club App",

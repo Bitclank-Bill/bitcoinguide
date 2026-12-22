@@ -5,11 +5,11 @@ import OogaArcadeWindow from "@/components/ooga/arcade/OogaArcadeWindow";
 export default function OogaArcadeEntry() {
   return (
     <div className="pb-14">
-      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#B45309] mb-2">
+      <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-[var(--labs-accent)] mb-2">
         Built for the island · playable here
       </p>
       <h2 className="font-heading text-2xl text-ink leading-tight mb-2">FUD Patrol</h2>
-      <div className="x-rule w-12 h-px bg-[#B45309] mb-4" />
+      <div className="x-rule w-12 h-px bg-[var(--labs-accent)] mb-4" />
 
       <div className="space-y-3 font-body text-base text-lead leading-relaxed mb-6">
         <p>

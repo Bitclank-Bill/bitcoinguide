@@ -20,7 +20,7 @@ export default function OogaHero() {
       <p className="x-tagline font-heading text-lg text-lead italic mb-3">
         A floating island of caves, cavemen and arcade games. Sign in with GitHub and you have an Ooga of your own.
       </p>
-      <div className="x-rule w-12 h-px bg-[#B45309]" />
+      <div className="x-rule w-12 h-px bg-[var(--labs-accent)]" />
 
       <div className="mt-6 space-y-4 font-body text-base text-lead leading-relaxed">
         <p>
@@ -41,7 +41,7 @@ export default function OogaHero() {
           href={OOGA_SITE}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-sm border border-[#B45309] text-[#B45309] hover:bg-[#B45309] hover:text-white transition-colors duration-300"
+          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-sm border border-[var(--labs-accent)] text-[var(--labs-accent)] hover:bg-[#4D7C0F] hover:text-white transition-colors duration-300"
         >
           Visit the island <ExternalLink size={13} />
         </a>
@@ -49,7 +49,7 @@ export default function OogaHero() {
           href={OOGA_CHAT}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-sm border border-[#B45309] text-[#B45309] hover:bg-[#B45309] hover:text-white transition-colors duration-300"
+          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-sm border border-[var(--labs-accent)] text-[var(--labs-accent)] hover:bg-[#4D7C0F] hover:text-white transition-colors duration-300"
         >
           <MessageCircle size={14} /> Ooga Chat
         </a>
@@ -57,7 +57,7 @@ export default function OogaHero() {
           href={OOGA_REPO}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-sm border border-border text-lead hover:text-ink hover:border-[#B45309] transition-colors duration-300"
+          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-sm border border-border text-lead hover:text-ink hover:border-[var(--labs-accent)] transition-colors duration-300"
         >
           <GitPullRequest size={14} /> GitHub repository
         </a>

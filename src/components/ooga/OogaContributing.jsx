@@ -81,7 +81,7 @@ export default function OogaContributing() {
       <ol className="space-y-5 mb-10">
         {STEPS.map((step, i) => (
           <li key={step.title} className="flex items-start gap-4">
-            <span className="flex items-center justify-center h-6 w-6 rounded-full shrink-0 font-mono text-[10px] text-white bg-[#B45309] mt-1">
+            <span className="flex items-center justify-center h-6 w-6 rounded-full shrink-0 font-mono text-[10px] text-white bg-[#4D7C0F] mt-1">
               {i + 1}
             </span>
             <div className="flex-1 min-w-0">
@@ -93,20 +93,20 @@ export default function OogaContributing() {
       </ol>
 
       <h3 className="font-mono text-[10px] tracking-[0.2em] uppercase text-lead mb-4 flex items-center gap-2">
-        <GitFork size={13} className="text-[#B45309]" /> The words people will use at you
+        <GitFork size={13} className="text-[var(--labs-accent)]" /> The words people will use at you
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
         {JARGON.map((j) => (
           <div key={j.term} className="rounded-sm border border-border bg-white dark:bg-card px-4 py-3">
-            <p className="font-mono text-[11px] text-[#B45309] mb-1">{j.term}</p>
+            <p className="font-mono text-[11px] text-[var(--labs-accent)] mb-1">{j.term}</p>
             <p className="font-body text-sm text-lead leading-relaxed">{j.body}</p>
           </div>
         ))}
       </div>
 
       <div className="flex items-start gap-3 rounded-sm border border-border bg-white dark:bg-card px-5 py-4">
-        <Lightbulb size={16} className="text-[#B45309] shrink-0 mt-0.5" />
+        <Lightbulb size={16} className="text-[var(--labs-accent)] shrink-0 mt-0.5" />
         <p className="font-body text-sm text-lead leading-relaxed">
           Not ready to change anything? A good bug report is one of the quickest ways in. Say what you did,
           what happened and what you expected, and open it as an issue on GitHub.

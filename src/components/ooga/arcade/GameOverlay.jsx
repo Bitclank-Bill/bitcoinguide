@@ -1,7 +1,7 @@
 import React from "react";
 
 const PRIMARY =
-  "mt-1 rounded-sm bg-[#B45309] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-white transition hover:bg-[#92400E]";
+  "mt-1 rounded-sm bg-[#4D7C0F] px-5 py-2.5 font-mono text-xs uppercase tracking-[0.15em] text-white transition hover:bg-[#3F6212]";
 
 const LABEL = "font-mono text-[10px] tracking-[0.25em] uppercase text-[#F7931A]";
 

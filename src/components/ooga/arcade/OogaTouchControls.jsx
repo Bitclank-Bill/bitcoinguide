@@ -36,7 +36,7 @@ export default function OogaTouchControls({ onPress }) {
       {button("◀", "left")}
       {button("▶", "right")}
       {button("Jump", "jump")}
-      {button("Fire", "shoot", "border-[#B45309]/60 text-[#B45309]")}
+      {button("Fire", "shoot", "border-[#65A30D]/60 text-[var(--labs-accent)]")}
     </div>
   );
 }

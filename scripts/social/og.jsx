@@ -3,7 +3,6 @@
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { SECTION_ICONS } from "@/components/icons/sections";
-import OogaCavemanIcon from "@/components/OogaCavemanIcon";
 
 const ORDER = ["literature", "resources", "labs", "dice", "video", "quantum"];
 
@@ -32,11 +31,11 @@ body{width:1200px;height:630px;overflow:hidden;font-family:JB,monospace;color:#d
       <div className="w">
         <div className="bar"><i /><i /><i /><b>bitcoinguide.app</b></div>
         <div className="h">
-          <div className="t"><img src={logo} alt="" />Bitcoin Guide<OogaCavemanIcon className="ooga" /></div>
+          <div className="t"><img src={logo} alt="" />Bitcoin Guide</div>
           <p className="s"><em>$</em> Learn Bitcoin. Hold your own keys.<u /></p>
         </div>
         <div className="g">
-          {ORDER.map((k) => { const { Icon, label } = SECTION_ICONS[k], color = k === "labs" ? "#F59E0B" : SECTION_ICONS[k].color; // Labs is lighter on dark, as on the landing page
+          {ORDER.map((k) => { const { Icon, label } = SECTION_ICONS[k], color = k === "labs" ? "#84CC16" : SECTION_ICONS[k].color; // Labs is lighter on dark, as on the landing page
              return <div key={k} className="c" style={{ borderLeftColor: color, color }}><Icon size={58} /><span>{label}</span></div>; })}
         </div>
       </div>

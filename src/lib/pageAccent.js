@@ -14,7 +14,8 @@ const ACCENTS = {
   "/quantum": { light: "#BE185D", dark: "#F472B6" },
   "/gradually-then-suddenly-summary": { light: "#009DFF", dark: "#00E5FF" },
   "/entropylab": { light: "#8B5CF6", dark: "#A78BFA" },
-  "/labs": { light: "#B45309", dark: "#F59E0B" },
+  "/labs": { light: "#4D7C0F", dark: "#84CC16" },
+  "/oogabooga-land": { light: "#4D7C0F", dark: "#84CC16" },
   "/ooga-chat": { light: "#7C3AED", dark: "#B18AFF" },
 };
 

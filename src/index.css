@@ -226,8 +226,8 @@ html {
 
 /* Section icons (src/components/icons/sections.jsx). They only move on a hovered landing tile,
    and not at all when the visitor asks for reduced motion. */
-:root { --labs-accent: #B45309; }
-.dark { --labs-accent: #F59E0B; }
+:root { --labs-accent: #4D7C0F; }
+.dark { --labs-accent: #84CC16; }
 .si { overflow: visible; }
 :root .x-tile-icon.si { width: 2.5rem; height: 2.5rem; }
 /* the Labs brown is too dim on the dark page: there the icon takes the Labs page's own dark accent */

@@ -75,7 +75,7 @@ export default function OogaRules() {
         {RULES.map((r) => (
           <div key={r.title} className="rounded-sm border border-border bg-white dark:bg-card px-4 py-4">
             <p className="font-body font-semibold text-ink text-sm mb-1 flex items-start gap-2">
-              <ShieldAlert size={14} className="text-[#B45309] shrink-0 mt-0.5" />
+              <ShieldAlert size={14} className="text-[var(--labs-accent)] shrink-0 mt-0.5" />
               {r.title}
             </p>
             <p className="font-body text-sm text-lead leading-relaxed">{r.body}</p>
@@ -84,7 +84,7 @@ export default function OogaRules() {
       </div>
 
       <h3 className="font-mono text-[10px] tracking-[0.2em] uppercase text-lead mt-10 mb-4 flex items-center gap-2">
-        <FileText size={13} className="text-[#B45309]" /> Read next
+        <FileText size={13} className="text-[var(--labs-accent)]" /> Read next
       </h3>
 
       <div className="border-t border-border">
@@ -94,17 +94,17 @@ export default function OogaRules() {
             href={l.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start justify-between gap-4 py-3.5 border-b border-border hover:border-[#B45309] transition-colors duration-300"
+            className="group flex items-start justify-between gap-4 py-3.5 border-b border-border hover:border-[var(--labs-accent)] transition-colors duration-300"
           >
             <span className="min-w-0">
-              <span className="block font-body text-sm text-ink group-hover:text-[#B45309] transition-colors duration-300">
+              <span className="block font-body text-sm text-ink group-hover:text-[var(--labs-accent)] transition-colors duration-300">
                 {l.title}
               </span>
               <span className="block font-body text-xs text-lead/70 mt-0.5">{l.body}</span>
             </span>
             <ExternalLink
               size={13}
-              className="text-lead/40 group-hover:text-[#B45309] shrink-0 mt-1 transition-colors duration-300"
+              className="text-lead/40 group-hover:text-[var(--labs-accent)] shrink-0 mt-1 transition-colors duration-300"
             />
           </a>
         ))}

@@ -2,7 +2,7 @@
 export const LABS_LABEL = "OogaBooga Labs";
 export const LABS_PATH = "/labs";
 export const LABS_TAGLINE = "EntropyLab, Ooga Booga Land and Ooga Chat";
-export const LABS_COLOR = "#B45309";
+export const LABS_COLOR = "#65A30D";
 
 export const OOGA_CHAT = "https://ooga.chat";
 // The projects' own icons, from their sites.

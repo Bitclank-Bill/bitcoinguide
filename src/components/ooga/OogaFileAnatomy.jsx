@@ -41,14 +41,14 @@ export default function OogaFileAnatomy() {
       <div className="rounded-sm border border-border bg-white dark:bg-card divide-y divide-border">
         {FIELDS.map((f) => (
           <div key={f.key} className="flex flex-col sm:flex-row gap-1 sm:gap-5 px-5 py-4">
-            <code className="font-mono text-xs text-[#B45309] sm:w-40 shrink-0">{f.key}</code>
+            <code className="font-mono text-xs text-[var(--labs-accent)] sm:w-40 shrink-0">{f.key}</code>
             <p className="font-body text-sm text-lead leading-relaxed flex-1">{f.body}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-5 flex items-start gap-3 rounded-sm border border-[#B45309]/25 bg-[#B45309]/[0.06] px-5 py-4">
-        <AlertTriangle size={16} className="text-[#B45309] shrink-0 mt-0.5" />
+      <div className="mt-5 flex items-start gap-3 rounded-sm border border-[#65A30D]/25 bg-[#65A30D]/[0.06] px-5 py-4">
+        <AlertTriangle size={16} className="text-[var(--labs-accent)] shrink-0 mt-0.5" />
         <p className="font-body text-sm text-lead leading-relaxed">
           The island never runs code from your repository. It checks the finished file and draws it, and if
           something is wrong it keeps your last good version. New animations, sounds and behaviours cannot

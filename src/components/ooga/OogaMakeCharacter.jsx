@@ -48,13 +48,13 @@ export default function OogaMakeCharacter() {
           <li key={step.title} className="flex items-start gap-4">
             <span
               className="flex items-center justify-center h-9 w-9 rounded-full shrink-0 font-mono text-xs"
-              style={{ background: "rgba(180,83,9,0.10)", color: "#B45309" }}
+              style={{ background: "rgba(101,163,13,0.10)", color: "var(--labs-accent)" }}
             >
               {String(i + 1).padStart(2, "0")}
             </span>
             <div className="flex-1 min-w-0">
               <h3 className="font-body font-semibold text-ink text-base mb-1 flex items-center gap-2">
-                <step.icon size={15} className="text-[#B45309]" strokeWidth={1.8} />
+                <step.icon size={15} className="text-[var(--labs-accent)]" strokeWidth={1.8} />
                 {step.title}
               </h3>
               <p className="font-body text-sm text-lead leading-relaxed">{step.body}</p>
@@ -63,7 +63,7 @@ export default function OogaMakeCharacter() {
                   href={step.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block mt-2 font-mono text-[10px] tracking-[0.15em] uppercase text-[#B45309] hover:underline"
+                  className="inline-block mt-2 font-mono text-[10px] tracking-[0.15em] uppercase text-[var(--labs-accent)] hover:underline"
                 >
                   {step.link.label} →
                 </a>
@@ -75,8 +75,8 @@ export default function OogaMakeCharacter() {
 
       <OogaPromptCard />
 
-      <div className="mt-5 flex items-start gap-3 rounded-sm border border-[#B45309]/25 bg-[#B45309]/[0.06] px-5 py-4">
-        <Info size={16} className="text-[#B45309] shrink-0 mt-0.5" />
+      <div className="mt-5 flex items-start gap-3 rounded-sm border border-[#65A30D]/25 bg-[#65A30D]/[0.06] px-5 py-4">
+        <Info size={16} className="text-[var(--labs-accent)] shrink-0 mt-0.5" />
         <p className="font-body text-sm text-lead leading-relaxed">
           Followed an older version of this guide? You no longer send a character file to the island in a
           pull request. New Oogas live in their owner's own repository. Characters that were already in the

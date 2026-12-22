@@ -25,7 +25,7 @@ export default function OogaPromptCard() {
         </span>
         <button
           onClick={copy}
-          className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.15em] uppercase px-2.5 py-1.5 rounded-sm border border-border text-lead hover:text-ink hover:border-[#B45309] transition-colors duration-300"
+          className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.15em] uppercase px-2.5 py-1.5 rounded-sm border border-border text-lead hover:text-ink hover:border-[var(--labs-accent)] transition-colors duration-300"
         >
           {copied ? <Check size={11} /> : <Copy size={11} />}
           {copied ? "Copied" : "Copy"}

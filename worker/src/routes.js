@@ -114,7 +114,7 @@ const createDebateInvoice = async ({ env, db, body, me }) => {
     topic: String(topic || "").trim(), comment_text: String(commentText || "").trim(), amount_sats: amount, status: "new",
   });
   const session = await createCheckoutSession(env, {
-    currency: "SATS", amount, description: `Bitcoin Bill debate — ${action}`, successUrl: ownUrl(env, redirectUrl),
+    currency: "SATS", amount, description: `Bitclank Bill debate — ${action}`, successUrl: ownUrl(env, redirectUrl),
     metadata: { orderId, action, debateId: debateId || "", debatePaymentId: record.id, userId: me.id, userEmail: me.email },
   });
   const checkoutUrl = session.url || session.default_url || "";

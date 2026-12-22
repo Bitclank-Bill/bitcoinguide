@@ -168,7 +168,7 @@ export default function ArchiveSection() {
           ))}
         </div>
 
-        {/* Bitcoin Bill Reading List */}
+        {/* Bitclank Bill Reading List */}
         <div className="mt-12 md:mt-16 mb-12 md:mb-16">
           <ReadingListLink />
         </div>

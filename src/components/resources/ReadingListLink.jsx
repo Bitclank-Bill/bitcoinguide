@@ -42,13 +42,13 @@ export default function ReadingListLink() {
           className="group flex items-start gap-4 border border-border bg-parchment hover:border-[var(--page-accent)] hover:shadow-sm transition-all duration-300 p-5 w-full text-left"
         >
           <img
-            src="/assets/images/8f242b043_820A3C90-DCA2-4290-A63A-3CE51B68512C_Original.png"
-            alt="Bitcoin Bill Reading List"
+            src="/assets/images/bitclank-bill-ooga.jpg"
+            alt="Bitclank Bill Reading List"
             className="w-14 h-14 object-cover rounded-sm shrink-0 border border-border group-hover:border-[var(--page-accent)] transition-colors duration-300"
           />
           <div className="flex-1 min-w-0">
             <h3 className="font-heading text-lg text-ink group-hover:text-[var(--page-accent)] transition-colors duration-300 flex items-center gap-2 flex-wrap">
-              Bitcoin Bill Reading List
+              Bitclank Bill Reading List
               <span className="font-mono text-[9px] tracking-widest uppercase text-lead/50 border border-border px-1.5 py-0.5 rounded">
                 Reading List
               </span>
@@ -93,8 +93,8 @@ export default function ReadingListLink() {
               <div className="p-8 md:p-10">
                 <div className="flex items-center gap-4 mb-6">
                   <img
-                    src="/assets/images/8f242b043_820A3C90-DCA2-4290-A63A-3CE51B68512C_Original.png"
-                    alt="Bitcoin Bill"
+                    src="/assets/images/bitclank-bill-ooga.jpg"
+                    alt="Bitclank Bill"
                     className="w-16 h-16 object-cover rounded-sm border border-border shrink-0"
                   />
                   <div>

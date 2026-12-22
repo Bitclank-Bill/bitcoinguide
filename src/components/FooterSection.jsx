@@ -67,7 +67,7 @@ export default function FooterSection() {
 
         <div className="mt-4 pt-3 border-t border-border flex flex-col md:flex-row items-center justify-between gap-2">
           <p className="font-mono text-[10px] tracking-widest uppercase text-lead/40">
-            © {new Date().getFullYear()} Bitcoin Bill. All rights reserved.
+            © {new Date().getFullYear()} Bitclank Bill. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <p className="font-mono text-[10px] tracking-widest uppercase text-lead/40">

@@ -6,9 +6,9 @@ import { X, Copy, Check, Zap, Bitcoin, Droplet } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { usePageAccent } from "@/lib/pageAccent";
 
-const LN_ADDRESS = "l3tcl3ill@strike.me";
+const LN_ADDRESS = "bitclankbill@strike.me";
 const LN_QR =
-  "/assets/images/c0f1036c3_IMG_0531.jpeg";
+  "/assets/images/ln-bitclankbill-strike.png";
 const ONCHAIN_ADDRESS = "bc1qy4aafeqzjmqz70vud7955jjskpffqpkm209kar";
 const ONCHAIN_QR =
   "/assets/images/fd02a5bbe_IMG_0532.jpeg";
@@ -17,7 +17,7 @@ const LIQUID_ADDRESS =
 const LIQUID_QR =
   "/assets/images/534990976_IMG_0539.jpeg";
 const CHARACTER_IMG =
-  "/assets/images/ccb90b7fc_820A3C90-DCA2-4290-A63A-3CE51B68512C_Original.png";
+  "/assets/images/bitclank-bill-ooga.jpg";
 
 // Landing page has no page-specific accent — use a neutral dark charcoal card.
 const LANDING_ACCENT = "#222326";
@@ -143,7 +143,7 @@ export default function BeerTip({ className = "" }) {
                 >
                   <Image
                     src={CHARACTER_IMG}
-                    alt="Bitcoin Bill"
+                    alt="Bitclank Bill"
                     fittingType="fill"
                     className="w-full h-full"
                   />

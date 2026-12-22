@@ -115,6 +115,21 @@ export function QuantumIcon(props) {
   );
 }
 
+// Genesis Museum: the Satoshi statue from the side: a hooded figure bowed over a laptop, on a low plinth.
+export function MuseumIcon(props) {
+  return (
+    <Svg name="museum" {...props}>
+      <g className="si-soft">
+        <rect x="8" y="80" width="80" height="9" rx="4" />
+        <path d="M71.5 24.5H86a3.5 3.5 0 0 1 3.4 4.5L83 53a4.5 4.5 0 0 1-4.3 3.2H66.5a3.5 3.5 0 0 1-3.4-4.5L68.1 27a3.5 3.5 0 0 1 3.4-2.5z" />
+        <rect x="54" y="49" width="20" height="7.2" rx="3.6" />
+      </g>
+      <circle cx="48" cy="22.5" r="14" />
+      <path d="M36 28C22 34 12 50 12 66C12 72 16 76 22 76H70C75 76 77 71 73 67L64 60C61 58 57 58 54 60L45 64L51 33Z" />
+    </Svg>
+  );
+}
+
 // Passphrase, inside Dice / Passphrase: a key.
 export function PassphraseIcon(props) {
   return (
@@ -131,6 +146,7 @@ export const RESOURCES_COLOR = "#FF8C00";
 export const VIDEO_ESSAYS_COLOR = "#FACC15";
 export const QUANTUM_COLOR = "#EC4899";
 export const PASSPHRASE_COLOR = "#16A34A";
+export const MUSEUM_COLOR = "#A855F7";
 
 // The registry: every section by name, with its icon, accent, label and path.
 //   import { SECTION_ICONS, SectionIcon, QuantumIcon, QUANTUM_COLOR } from "@/components/icons/sections";
@@ -142,6 +158,7 @@ export const SECTION_ICONS = {
   dice: { Icon: DicePassphraseIcon, color: DICE_COLOR, label: DICE_LABEL, path: DICE_PATH },
   video: { Icon: VideoEssaysIcon, color: VIDEO_ESSAYS_COLOR, label: "Video Essays", path: "/video-essays" },
   quantum: { Icon: QuantumIcon, color: QUANTUM_COLOR, label: "Quantum", path: "/quantum" },
+  museum: { Icon: MuseumIcon, color: MUSEUM_COLOR, label: "Genesis Museum", path: "/genesis-museum" },
   // the two tools inside Dice / Passphrase
   diceRolls: { Icon: DiceIcon, color: DICE_COLOR, label: "Dice Rolls", path: "/dice-entropy" },
   passphrase: { Icon: PassphraseIcon, color: PASSPHRASE_COLOR, label: "Passphrase", path: "/passphrase" },

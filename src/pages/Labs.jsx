@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import { Image } from "@/components/ui/image";
 import { useTheme } from "@/components/ThemeProvider";
-import { LabsIcon } from "@/components/icons/sections";
+import { LabsIcon, MuseumIcon, MUSEUM_COLOR } from "@/components/icons/sections";
 import {
   ENTROPYLAB_URL,
   ENTROPYLAB_THUMB_LIGHT,
@@ -80,10 +80,11 @@ export default function Labs() {
           </Link>
 
           <Link to={MUSEUM_PATH} className={`${cardClass} md:col-span-2`}>
-            <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: "linear-gradient(90deg, #22D3EE, transparent)" }} />
+            <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: "linear-gradient(90deg, #9333EA, transparent)" }} />
             <div className="grid md:grid-cols-[1fr_1.1fr] gap-5 md:gap-7 items-center">
               <img src={MUSEUM_IMAGE} alt="" loading="lazy" className="w-full aspect-video object-cover rounded-lg md:order-2" />
               <div>
+                <MuseumIcon size={48} color={MUSEUM_COLOR} className="mb-3" />
                 <h2 className="x-card-title font-body font-semibold text-ink text-lg mb-1">Genesis Museum</h2>
                 <p className="font-body text-sm text-lead leading-relaxed mb-4">Walk through the technologies that led to Bitcoin, from 1974 to the first block, in a 3D room in your browser. No account needed.</p>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.15em] uppercase text-lead group-hover:text-ink">

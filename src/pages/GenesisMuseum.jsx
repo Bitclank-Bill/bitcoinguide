@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
+import { MuseumIcon } from "@/components/icons/sections";
 import ExhibitTree from "@/components/museum/ExhibitTree";
 import { MUSEUM_IMAGE, MUSEUM_WALK } from "@/lib/labs";
 import museum from "@/content/museum.json";
@@ -25,7 +26,10 @@ export default function GenesisMuseum() {
       <section className="relative pt-36 pb-20 md:pt-36">
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
-          <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight mb-2">Genesis Museum</h1>
+          <div className="flex items-center gap-3 mb-2">
+            <MuseumIcon className="h-12 w-12 md:h-14 md:w-14 text-[var(--page-accent)]" />
+            <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">Genesis Museum</h1>
+          </div>
           <p className="x-tagline font-heading text-lg text-lead italic mb-3">The road to Bitcoin, 1974 to 2009.</p>
           <div className="x-rule w-12 h-px bg-[var(--page-accent)]" />
 

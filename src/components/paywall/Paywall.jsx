@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import UnlockPrompt from "./UnlockPrompt";
 import PaymentScreen from "./PaymentScreen";
 import ReceiptView from "./ReceiptView";
@@ -17,14 +17,14 @@ export default function Paywall({ productSlug, children }) {
   useEffect(() => {
     (async () => {
       try {
-        const products = await base44.entities.Product.filter({ slug: productSlug });
+        const products = await api.entities.Product.filter({ slug: productSlug });
         const p = products && products[0];
         setProduct(p);
         try {
-          const me = await base44.auth.me();
+          const me = await api.auth.me();
           setUser(me);
           if (p && me) {
-            const acc = await base44.entities.Access.filter({
+            const acc = await api.entities.Access.filter({
               user_id: me.id,
               product_id: p.id,
             });
@@ -44,13 +44,13 @@ export default function Paywall({ productSlug, children }) {
   const unlock = async () => {
     setError(null);
     if (!user) {
-      base44.auth.redirectToLogin(window.location.pathname);
+      api.auth.redirectToLogin(window.location.pathname);
       return;
     }
     if (!product) return;
     setStage("creating");
     try {
-      const res = await base44.functions.invoke("createBtcpayInvoice", {
+      const res = await api.functions.invoke("createBtcpayInvoice", {
         productId: product.id,
         redirectUrl: window.location.href,
       });
@@ -65,7 +65,7 @@ export default function Paywall({ productSlug, children }) {
   const onSettled = async () => {
     setHasAccess(true);
     try {
-      const recs = await base44.entities.Receipt.filter({
+      const recs = await api.entities.Receipt.filter({
         invoice_id: invoice.invoiceRecordId,
       });
       setReceipt(recs && recs[0]);

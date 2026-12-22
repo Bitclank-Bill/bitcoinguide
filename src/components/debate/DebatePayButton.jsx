@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import {
   addPendingDebatePayment,
   removePendingDebatePayment,
@@ -31,7 +31,7 @@ export default function DebatePayButton({
     setErr(null);
     setBusy(true);
     try {
-      const res = await base44.functions.invoke("createDebateInvoice", {
+      const res = await api.functions.invoke("createDebateInvoice", {
         action,
         debateId,
         topic,
@@ -56,7 +56,7 @@ export default function DebatePayButton({
     const poll = async () => {
       if (settledRef.current) return;
       try {
-        const res = await base44.functions.invoke("checkDebateInvoiceStatus", {
+        const res = await api.functions.invoke("checkDebateInvoiceStatus", {
           debateRecordId: pending.debateRecordId,
         });
         const d = res?.data;

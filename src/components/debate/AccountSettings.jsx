@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { useAuth } from "@/lib/AuthContext";
 import {
   X,
@@ -38,7 +38,7 @@ export default function AccountSettings({ onClose, onSaved }) {
     setErr(null);
     setUploading(true);
     try {
-      const res = await base44.integrations.Core.UploadFile({ file });
+      const res = await api.integrations.Core.UploadFile({ file });
       setAvatar(res.file_url);
     } catch (e) {
       setErr(e?.message || "Upload failed");
@@ -51,7 +51,7 @@ export default function AccountSettings({ onClose, onSaved }) {
     setErr(null);
     setBusy(true);
     try {
-      await base44.auth.updateMe({
+      await api.auth.updateMe({
         debate_name: name.trim() || undefined,
         debate_avatar: avatar || undefined,
         debate_hide_email: hideEmail,

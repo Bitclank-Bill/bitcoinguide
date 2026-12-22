@@ -378,7 +378,7 @@ export default function DiceEntropy() {
               Coin Flip with 256 Coins
             </h2>
             <Image
-              src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/61d4446ff_IMG_0093.jpeg"
+              src="/assets/images/61d4446ff_IMG_0093.jpeg"
               alt="How to make a 24-word seed phrase with 256 coins"
               className="w-full max-w-md rounded-sm mb-5"
             />

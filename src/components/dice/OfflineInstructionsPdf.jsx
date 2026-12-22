@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, FileText, ExternalLink } from "lucide-react";
 
 const PDF_URL =
-  "https://base44.app/api/apps/6a4d10bcc776843a6d26b955/files/mp/public/6a4d10bcc776843a6d26b955/e17a58d59_Bitcoin-Seed-Dice-and-Restore-Guide.pdf";
+  "/guides/Bitcoin-Seed-Dice-and-Restore-Guide.pdf";
 
 export default function OfflineInstructionsPdf() {
   const [expanded, setExpanded] = useState(false);

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Newspaper } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import WeeklyPost from "@/components/weekly/WeeklyPost";
@@ -21,7 +21,7 @@ export default function ThisWeekInBitcoin() {
   useEffect(() => {
     (async () => {
       try {
-        const list = await base44.entities.WeeklyBitcoin.list("-week_of", 50);
+        const list = await api.entities.WeeklyBitcoin.list("-week_of", 50);
         setPosts(list || []);
       } catch (e) {
         console.error("load weekly posts failed", e);

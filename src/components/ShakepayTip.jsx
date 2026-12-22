@@ -61,7 +61,7 @@ export default function ShakepayTip() {
           title="Tip on Shakepay"
         >
           <img
-            src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/1011423e1_IMG_8773.jpeg"
+            src="/assets/images/1011423e1_IMG_8773.jpeg"
             alt="Shakepay"
             className="h-5 w-5 object-contain rounded"
           />
@@ -83,7 +83,7 @@ export default function ShakepayTip() {
                 Scan to tip on Shakepay
               </p>
               <img
-                src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/db341732d_IMG_8775.jpeg"
+                src="/assets/images/db341732d_IMG_8775.jpeg"
                 alt="Shakepay QR Code"
                 className="w-full h-auto rounded"
               />
@@ -120,7 +120,7 @@ export default function ShakepayTip() {
                 Scan to tip on Shakepay
               </p>
               <img
-                src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/db341732d_IMG_8775.jpeg"
+                src="/assets/images/db341732d_IMG_8775.jpeg"
                 alt="Shakepay QR Code"
                 className="w-full h-auto rounded"
               />

@@ -34,18 +34,18 @@ const BENTO_WIDE = ["literature", "resources", "video-essays"];
 const BENTO_NARROW = ["this-week", "dice", "passphrase", "faq"];
 
 const RESOURCES_GRID = [
-  { label: "Evolution of Money", color: "#F5A623", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/60f1062c4_IMG_0279.png" },
-  { label: "Game Theory", color: "#EC4899", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/033d83c2d_IMG_0287.png" },
-  { label: "Gresham's Law", color: "#C0C0C0", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/67a4dce1e_IMG_0290.png" },
-  { label: "Low-Time Preference", color: "#A3E635", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/40dc1d2c0_IMG_0284.png" },
-  { label: "Innovations", color: "#22D3EE", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/11289adef_IMG_0289.png" },
-  { label: "Value", color: "#F9A8B0", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/f322604a6_IMG_0285.png" },
-  { label: "Liminal State", color: "#2D5A3D", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/2b4223e46_IMG_0286.png" },
-  { label: "Cognitive Dissonance", color: "#7C3AED", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/ed50f6843_IMG_0283.png" },
-  { label: "Monetary Abuse", color: "#F97316", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/7950e2137_IMG_0280.png" },
-  { label: "Human Nature", color: "#A7F3D0", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/9a0cd7386_IMG_0282.png" },
-  { label: "Intuition", color: "#1E40AF", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/fcbef2e7b_IMG_0281.png" },
-  { label: "Conclusion", color: "#6366F1", image: "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/74fdbfe4d_IMG_0288.png" },
+  { label: "Evolution of Money", color: "#F5A623", image: "/assets/images/60f1062c4_IMG_0279.png" },
+  { label: "Game Theory", color: "#EC4899", image: "/assets/images/033d83c2d_IMG_0287.png" },
+  { label: "Gresham's Law", color: "#C0C0C0", image: "/assets/images/67a4dce1e_IMG_0290.png" },
+  { label: "Low-Time Preference", color: "#A3E635", image: "/assets/images/40dc1d2c0_IMG_0284.png" },
+  { label: "Innovations", color: "#22D3EE", image: "/assets/images/11289adef_IMG_0289.png" },
+  { label: "Value", color: "#F9A8B0", image: "/assets/images/f322604a6_IMG_0285.png" },
+  { label: "Liminal State", color: "#2D5A3D", image: "/assets/images/2b4223e46_IMG_0286.png" },
+  { label: "Cognitive Dissonance", color: "#7C3AED", image: "/assets/images/ed50f6843_IMG_0283.png" },
+  { label: "Monetary Abuse", color: "#F97316", image: "/assets/images/7950e2137_IMG_0280.png" },
+  { label: "Human Nature", color: "#A7F3D0", image: "/assets/images/9a0cd7386_IMG_0282.png" },
+  { label: "Intuition", color: "#1E40AF", image: "/assets/images/fcbef2e7b_IMG_0281.png" },
+  { label: "Conclusion", color: "#6366F1", image: "/assets/images/74fdbfe4d_IMG_0288.png" },
 ];
 
 const TAGLINES = [
@@ -65,7 +65,7 @@ const LAYOUTS = [
   { key: "minimal", label: "Minimal", Icon: Type },
 ];
 
-const SITE_URL = "bitcoin-guide.base44.app";
+const SITE_URL = "bitcoinguide.app";
 
 export default function SocialCard() {
   const [layout, setLayout] = useState("bento");
@@ -311,7 +311,7 @@ export default function SocialCard() {
                   onChange={(e) => setTweetUrl(e.target.value)}
                   maxLength={48}
                   className="w-full bg-background border border-border rounded-md px-3 py-2 text-sm text-foreground focus:outline-none focus:border-verdigris"
-                  placeholder="e.g. bitcoin-guide.base44.app"
+                  placeholder="e.g. bitcoinguide.app"
                 />
               </div>
             </>
@@ -548,7 +548,7 @@ export default function SocialCard() {
                         }}
                       >
                         <img
-                          src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/09f1d867a_Untitleddesign3.png"
+                          src="/assets/images/09f1d867a_Untitleddesign3.png"
                           alt="Bitcoin Guide"
                           crossOrigin="anonymous"
                           style={{
@@ -720,7 +720,7 @@ export default function SocialCard() {
                         <div style={{ display: "flex", gap: 14, alignItems: "center" }}>
                           <div style={{ width: 64, height: 64, borderRadius: "50%", overflow: "hidden", flexShrink: 0, background: "#FFFFFF" }}>
                             <img
-                              src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/09f1d867a_Untitleddesign3.png"
+                              src="/assets/images/09f1d867a_Untitleddesign3.png"
                               alt="Bitcoin Guide"
                               crossOrigin="anonymous"
                               style={{ width: "100%", height: "100%", objectFit: "cover" }}
@@ -794,7 +794,7 @@ export default function SocialCard() {
                         {showLogo && (
                           <div style={{ width: 88, height: 88, borderRadius: "50%", overflow: "hidden", marginBottom: 28, position: "relative", background: "#FFFFFF" }}>
                             <img
-                              src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/09f1d867a_Untitleddesign3.png"
+                              src="/assets/images/09f1d867a_Untitleddesign3.png"
                               alt="Bitcoin Guide"
                               crossOrigin="anonymous"
                               style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}

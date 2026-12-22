@@ -30,3 +30,10 @@ dist-ssr
 .env
 .vite
 base44/.app.jsonc
+
+# Built at deploy time
+public/guides/
+.wrangler/
+.dev.vars
+untracked/
+test-results/

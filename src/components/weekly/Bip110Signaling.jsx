@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { Activity, ExternalLink, Loader2 } from "lucide-react";
 import SignalRateTicker from "@/components/weekly/SignalRateTicker";
 
@@ -28,7 +28,7 @@ export default function Bip110Signaling() {
   useEffect(() => {
     (async () => {
       try {
-        const res = await base44.functions.invoke("fetchBip110Signaling", {});
+        const res = await api.functions.invoke("fetchBip110Signaling", {});
         setData(res.data);
       } catch (e) {
         setErr(e?.message || "Failed to load BIP-110 data");

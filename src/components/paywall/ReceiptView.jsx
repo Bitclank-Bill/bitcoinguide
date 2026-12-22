@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Printer, Download, Mail, Check } from "lucide-react";
 import { jsPDF } from "jspdf";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
 export default function ReceiptView({ receipt, onClose }) {
   const [emailing, setEmailing] = useState(false);
@@ -53,7 +53,7 @@ export default function ReceiptView({ receipt, onClose }) {
         `Date: ${fmtDate(receipt.created_date)}`,
         `Invoice: ${receipt.btcpay_invoice_id || receipt.invoice_id}`,
       ].join("\n");
-      await base44.integrations.Core.SendEmail({
+      await api.integrations.Core.SendEmail({
         to: receipt.user_email,
         subject: `Receipt ${receipt.receipt_number} — ${receipt.product_name}`,
         body,

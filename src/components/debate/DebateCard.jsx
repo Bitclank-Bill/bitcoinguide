@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Gavel, GitFork, ChevronRight, Trash2, ThumbsUp, ThumbsDown } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import ArgumentCard from "./ArgumentCard";
 import ArgumentForm from "./ArgumentForm";
 import DebateAvatar from "./DebateAvatar";
@@ -78,7 +78,7 @@ export default function DebateCard({ debate, member, onPaid, debateMap }) {
     if (!window.confirm("Delete this debate and all its arguments? This can't be undone.")) return;
     setPosting(true);
     try {
-      await base44.entities.Debate.delete(debate.id);
+      await api.entities.Debate.delete(debate.id);
       onPaid?.();
     } catch (e) {
       console.error("delete failed", e);
@@ -91,7 +91,7 @@ export default function DebateCard({ debate, member, onPaid, debateMap }) {
     if (!isMember || posting) return;
     setPosting(true);
     try {
-      const fresh = await base44.entities.Debate.get(debate.id);
+      const fresh = await api.entities.Debate.get(debate.id);
       let nextVotes = [...(fresh.votes || [])];
       const idx = nextVotes.findIndex((v) => v.user_id === member.id);
       if (idx >= 0) {
@@ -103,7 +103,7 @@ export default function DebateCard({ debate, member, onPaid, debateMap }) {
       } else {
         nextVotes.push({ user_id: member.id, value, created_date: now() });
       }
-      await base44.entities.Debate.update(debate.id, { votes: nextVotes });
+      await api.entities.Debate.update(debate.id, { votes: nextVotes });
       onPaid?.();
     } catch (e) {
       console.error("vote failed", e);
@@ -117,9 +117,9 @@ export default function DebateCard({ debate, member, onPaid, debateMap }) {
     if (!window.confirm("Delete this comment? This can't be undone.")) return;
     setPosting(true);
     try {
-      const fresh = await base44.entities.Debate.get(debate.id);
+      const fresh = await api.entities.Debate.get(debate.id);
       const next = (fresh.arguments || []).filter((a) => a.id !== argId);
-      await base44.entities.Debate.update(debate.id, { arguments: next });
+      await api.entities.Debate.update(debate.id, { arguments: next });
       onPaid?.();
     } catch (e) {
       console.error("delete argument failed", e);
@@ -137,7 +137,7 @@ Argument (${arg.side === "pro" ? "Proposer" : arg.side === "comment" ? "Comment"
 
 Return only the JSON.`;
     try {
-      const res = await base44.integrations.Core.InvokeLLM({
+      const res = await api.integrations.Core.InvokeLLM({
         prompt,
         response_json_schema: {
           type: "object",
@@ -185,7 +185,7 @@ Return only the JSON.`;
   };
 
   const addArgument = async (side, text, extra = {}) => {
-    const fresh = await base44.entities.Debate.get(debate.id);
+    const fresh = await api.entities.Debate.get(debate.id);
     const newArg = {
       id: `${side[0]}-${Date.now()}`,
       author_id: member.id,
@@ -197,7 +197,7 @@ Return only the JSON.`;
       note: null,
       created_date: now(),
     };
-    await base44.entities.Debate.update(debate.id, {
+    await api.entities.Debate.update(debate.id, {
       arguments: [...(fresh.arguments || []), newArg],
       ...extra,
     });
@@ -223,7 +223,7 @@ Return only the JSON.`;
       await addArgument(challengerSide, respondText.trim());
       // Notify the proposer (server-side checks their preference + own-debate).
       if (debate.proposer_id && debate.proposer_id !== member.id) {
-        base44.functions
+        api.functions
           .invoke("notifyDebateResponse", { debateId: debate.id, origin: window.location.origin })
           .catch(() => {});
       }
@@ -240,7 +240,7 @@ Return only the JSON.`;
     if (!engageText.trim() || posting) return;
     setPosting(true);
     try {
-      const fresh = await base44.entities.Debate.get(debate.id);
+      const fresh = await api.entities.Debate.get(debate.id);
       const side = slot === "proposer" ? openerSide : challengerSide;
       const authorName = member.name || "Anonymous";
       const newArg = {
@@ -267,10 +267,10 @@ Return only the JSON.`;
       const pFilled = slot === "proposer" ? true : !!fresh.proposer_id;
       const cFilled = slot === "challenger" ? true : !!fresh.challenger_id;
       updates.status = pFilled && cFilled ? "engaged" : "open";
-      await base44.entities.Debate.update(debate.id, updates);
+      await api.entities.Debate.update(debate.id, updates);
       // Notify the proposer when a challenger takes the open challenger slot.
       if (slot === "challenger" && fresh.proposer_id && fresh.proposer_id !== member.id) {
-        base44.functions
+        api.functions
           .invoke("notifyDebateResponse", { debateId: debate.id, origin: window.location.origin })
           .catch(() => {});
       }
@@ -293,7 +293,7 @@ Return only the JSON.`;
     if (!window.confirm(msg)) return;
     setPosting(true);
     try {
-      const fresh = await base44.entities.Debate.get(debate.id);
+      const fresh = await api.entities.Debate.get(debate.id);
       const updates =
         slot === "proposer"
           ? { proposer_id: null, proposer_name: null }
@@ -301,7 +301,7 @@ Return only the JSON.`;
       const pFilled = slot === "proposer" ? false : !!fresh.proposer_id;
       const cFilled = slot === "challenger" ? false : !!fresh.challenger_id;
       updates.status = pFilled && cFilled ? "engaged" : "open";
-      await base44.entities.Debate.update(debate.id, updates);
+      await api.entities.Debate.update(debate.id, updates);
       onPaid?.();
     } catch (e) {
       console.error("disengage failed", e);
@@ -314,7 +314,7 @@ Return only the JSON.`;
     if (!forkArg.trim() || posting) return;
     setPosting(true);
     try {
-      await base44.functions.invoke("createDebate", {
+      await api.functions.invoke("createDebate", {
         topic: forkArg.trim(),
         side: forkSide,
         parentDebateId: debate.id,

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import { Zap, Bitcoin, Clock, CheckCircle2, ExternalLink, AlertCircle } from "lucide-react";
 
 const qr = (data) =>
@@ -28,7 +28,7 @@ export default function PaymentScreen({ invoice, onSettled, checkFunction = "che
     const poll = async () => {
       if (settledRef.current) return;
       try {
-        const res = await base44.functions.invoke(checkFunction, checkPayload || { invoiceRecordId: invoice.invoiceRecordId });
+        const res = await api.functions.invoke(checkFunction, checkPayload || { invoiceRecordId: invoice.invoiceRecordId });
         const d = res?.data;
         if (d?.settled) {
           settledRef.current = true;

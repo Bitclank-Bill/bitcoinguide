@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const CLOCKWORK_IMAGE = "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/938a7a0a2_generated_135e2688.png";
+const CLOCKWORK_IMAGE = "/assets/images/938a7a0a2_generated_135e2688.png";
 
 const paths = [
   {

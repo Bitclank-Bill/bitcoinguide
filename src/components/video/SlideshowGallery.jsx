@@ -15,7 +15,7 @@ import { SLIDES as humanNatureSlides } from "@/components/video/HumanNatureSlide
 import { SLIDES as intuitionSlides } from "@/components/video/IntuitionSlides";
 import { SLIDES as conclusionSlides } from "@/components/video/ConclusionSlides";
 
-const ICON_BASE = "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955";
+const ICON_BASE = "/assets/images";
 
 const SECTIONS = [
   { name: "Evolution of Money", accent: "#F97316", icon: `${ICON_BASE}/efe742dd7_Moneys.png`, description: "A simple guide — from stones to Satoshi.", slides: moneySlides },

@@ -6,9 +6,9 @@ import { useTheme } from "@/components/ThemeProvider";
 
 export const ENTROPYLAB_URL = "https://entropylab.online/";
 export const ENTROPYLAB_THUMB_LIGHT =
-  "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/e5c68f8da_IMG_0225.png";
+  "/assets/images/e5c68f8da_IMG_0225.png";
 export const ENTROPYLAB_THUMB_DARK =
-  "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/3b4162998_IMG_0226.png";
+  "/assets/images/3b4162998_IMG_0226.png";
 
 export const ENTROPYLAB_DESCRIPTION =
   "EntropyLab is a free, open-source, air-gapped Bitcoin calculator built as a collaboration from multiple contributors (github.com/w-s-bitcoin/entropylab). Save it to a removable drive and run it entirely offline. Turn dice rolls or an existing seed into receive addresses, export an xpub for a watch-only wallet, build multisig, and inspect PSBTs — all without exposing your private keys to the internet. Supports multiple dice-roll methods (COLDCARD, SeedSigner, Keystone, BitBox diceware, D++) and an optional BIP39 passphrase.";

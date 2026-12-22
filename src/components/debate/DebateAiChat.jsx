@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Sparkles, Send, X, Copy, Check } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
 const SYSTEM_PROMPT =
   "You are a concise, sharp Bitcoin and economics debate assistant embedded on a forum. " +
@@ -38,7 +38,7 @@ export default function DebateAiChat() {
       const convo = next
         .map((m) => (m.role === "user" ? `User: ${m.text}` : `Assistant: ${m.text}`))
         .join("\n\n");
-      const res = await base44.integrations.Core.InvokeLLM({
+      const res = await api.integrations.Core.InvokeLLM({
         prompt: `${SYSTEM_PROMPT}\n\nConversation so far:\n${convo}`,
         add_context_from_internet: true,
         model: "gemini_3_flash",

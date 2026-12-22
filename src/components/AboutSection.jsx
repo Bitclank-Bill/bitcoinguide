@@ -1,8 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-const PRISM_IMAGE = "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/0b5899880_generated_bd8be20e.png";
-const BOOKS_IMAGE = "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/415f28fe5_generated_8b61b054.png";
+const PRISM_IMAGE = "/assets/images/0b5899880_generated_bd8be20e.png";
+const BOOKS_IMAGE = "/assets/images/415f28fe5_generated_8b61b054.png";
 
 export default function AboutSection() {
   return (

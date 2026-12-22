@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Sparkles, Send } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import ReactMarkdown from "react-markdown";
@@ -29,7 +29,7 @@ export default function Faq() {
     setAnswer("");
     if (q) setQuestion(q);
     try {
-      const res = await base44.integrations.Core.InvokeLLM({
+      const res = await api.integrations.Core.InvokeLLM({
         prompt:
           SITE_KNOWLEDGE +
           "\n\n" +

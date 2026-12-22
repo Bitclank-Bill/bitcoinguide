@@ -8,16 +8,16 @@ import { usePageAccent } from "@/lib/pageAccent";
 
 const LN_ADDRESS = "l3tcl3ill@strike.me";
 const LN_QR =
-  "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/c0f1036c3_IMG_0531.jpeg";
+  "/assets/images/c0f1036c3_IMG_0531.jpeg";
 const ONCHAIN_ADDRESS = "bc1qy4aafeqzjmqz70vud7955jjskpffqpkm209kar";
 const ONCHAIN_QR =
-  "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/fd02a5bbe_IMG_0532.jpeg";
+  "/assets/images/fd02a5bbe_IMG_0532.jpeg";
 const LIQUID_ADDRESS =
   "lq1qq2r2z3dqttgmtfrgmzsy9e8yjc06wlvynfva7nd86f0mntus9kckv8zqxvw3mrtqlcyd232l5w4ulnvr52q8y03h0j2d0pt6j";
 const LIQUID_QR =
-  "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/534990976_IMG_0539.jpeg";
+  "/assets/images/534990976_IMG_0539.jpeg";
 const CHARACTER_IMG =
-  "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/ccb90b7fc_820A3C90-DCA2-4290-A63A-3CE51B68512C_Original.png";
+  "/assets/images/ccb90b7fc_820A3C90-DCA2-4290-A63A-3CE51B68512C_Original.png";
 
 // Landing page has no page-specific accent — use a neutral dark charcoal card.
 const LANDING_ACCENT = "#222326";

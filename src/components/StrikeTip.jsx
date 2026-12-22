@@ -11,7 +11,7 @@ export default function StrikeTip() {
       title="Tip on Strike"
     >
       <img
-        src="https://media.base44.com/images/public/6a4d10bcc776843a6d26b955/9fb9bd1aa_Screenshot2026-07-09at14901PM.png"
+        src="/assets/images/9fb9bd1aa_Screenshot2026-07-09at14901PM.png"
         alt="Strike"
         className="h-5 w-5 object-contain"
       />

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FlaskConical, Loader2, RotateCcw } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
 export default function TestYourArgument({ member }) {
   const [text, setText] = useState("");
@@ -19,7 +19,7 @@ export default function TestYourArgument({ member }) {
 Argument: "${text.trim()}"
 
 Return only the JSON.`;
-      const res = await base44.integrations.Core.InvokeLLM({
+      const res = await api.integrations.Core.InvokeLLM({
         prompt,
         response_json_schema: {
           type: "object",

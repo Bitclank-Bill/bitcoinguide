@@ -1,7 +1,7 @@
 import React from "react";
 import Slideshow from "@/components/video/Slideshow";
 
-const BASE = "https://media.base44.com/images/public/6a4d10bcc776843a6d26b955";
+const BASE = "/assets/images";
 
 // Slides 1–9 in their original numbered order.
 export const SLIDES = [

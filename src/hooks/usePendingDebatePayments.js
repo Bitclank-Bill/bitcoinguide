@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
 const KEY = "pending_debate_payments";
 
@@ -40,7 +40,7 @@ export function usePendingDebatePayments(onSettled) {
       let settledAny = false;
       for (const id of ids) {
         try {
-          const res = await base44.functions.invoke("checkDebateInvoiceStatus", {
+          const res = await api.functions.invoke("checkDebateInvoiceStatus", {
             debateRecordId: id,
           });
           const d = res?.data;

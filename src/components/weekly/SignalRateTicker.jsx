@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from "@/api/client";
 
 export default function SignalRateTicker() {
   const [rate, setRate] = useState(null);
@@ -9,7 +9,7 @@ export default function SignalRateTicker() {
 
   const fetchOnce = async () => {
     try {
-      const res = await base44.functions.invoke("fetchBip110Signaling", {});
+      const res = await api.functions.invoke("fetchBip110Signaling", {});
       const d = res?.data;
       if (d && d.ok) {
         setRate(d.signalRate);

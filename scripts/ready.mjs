@@ -11,9 +11,10 @@ import { readJsonc, readJsoncText } from "../worker/test/cloudflare-host.mjs";
 import { oblVideoState } from "./obl-video.mjs";
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-/** Every secret the site reads (DEPLOY.md). The first ones it can't work without; the last is optional. */
-export const SECRETS = ["ANTHROPIC_API_KEY", "BTCPAY_API_KEY", "BTCPAY_STORE_ID", "BTCPAY_WEBHOOK_SECRET", "BTCPAY_HOST", "SPEED_SECRET_KEY"];
-export const OPTIONAL_SECRETS = ["GITHUB_TOKEN"];
+/** Every secret the site reads (DEPLOY.md). None is needed for the pages people visit: without them the AI, BTCPay and Speed
+ * features answer "not set up yet" and the BIP-110 job skips (22 Dec: Billy deployed without them). */
+export const SECRETS = [];
+export const OPTIONAL_SECRETS = ["ANTHROPIC_API_KEY", "BTCPAY_API_KEY", "BTCPAY_STORE_ID", "BTCPAY_WEBHOOK_SECRET", "BTCPAY_HOST", "SPEED_SECRET_KEY", "GITHUB_TOKEN"];
 
 export const problems = ({ config, others = [], secrets = null }) => {
   const real = readJsoncText(config).env?.production || {}, vars = real.vars || {}, id = real.d1_databases?.[0]?.database_id || "", out = [];
@@ -45,7 +46,7 @@ const main = async () => {
   const left = problems({ config, others });
   const obl = oblVideoState();
   if (obl.wanted && !obl.show) left.push(`The OBL film is switched on (SHOW_OBL_VIDEO) but ${obl.missing.join(", ")} isn't in ${obl.dir}. Copy the files in, or deploy with SHOW_OBL_VIDEO=false.`);
-  if (!left.length && !process.argv.includes("--files")) {
+  if (!left.length && SECRETS.length && !process.argv.includes("--files")) { // nothing to check while no secret is required
     const r = spawnSync("npx", ["wrangler", "secret", "list", "--env", "production"], { cwd: root, encoding: "utf8" }); // names only
     if (r.status !== 0) left.push("Couldn't list the secret names. Are you signed in to Cloudflare (npx wrangler login)?");
     else left.push(...problems({ config, secrets: [...SECRETS, ...OPTIONAL_SECRETS].filter((k) => r.stdout.includes(`"${k}"`)) }));

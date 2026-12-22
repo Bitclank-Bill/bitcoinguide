@@ -232,23 +232,11 @@ html {
 :root .x-tile-icon.si { width: 2.5rem; height: 2.5rem; }
 /* the Labs brown is too dim on the dark page: there the icon takes the Labs page's own dark accent */
 .dark .x-tile-icon.si-labs { color: var(--labs-accent) !important; }
-.si .si-move { transform-box: view-box; transform-origin: 12px 12px; }
-.si-dice .si-move { transform-origin: 12px 9px; }
-@keyframes si-settle {
-  0% { transform: translateY(0); }
-  40% { transform: translateY(-1.8px); }
-  100% { transform: translateY(0); }
-}
+.si .si-soft { opacity: 0.36; }
+.dark .si .si-soft { opacity: 0.42; }
 @media (prefers-reduced-motion: no-preference) {
   .x-tile .x-tile-icon { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
-  .x-tile .si .si-move { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .x-tile:hover .x-tile-icon, .x-tile:focus-visible .x-tile-icon { transform: scale(1.08); }
-  .x-tile:hover .si-literature .si-move { animation: x-cursor 0.9s steps(1) infinite; }
-  .x-tile:hover .si-resources .si-move { animation: si-settle 0.55s ease-out; }
-  .x-tile:hover .si-labs .si-move { transform: translateY(-0.7px); }
-  .x-tile:hover .si-dice .si-move { transform: rotate(90deg); }
-  .x-tile:hover .si-video .si-move { transform: translateX(1.1px); }
-  .x-tile:hover .si-quantum .si-move { transform: rotate(180deg); }
 }
 
 /* Bitclank Bill — soft pulse on his laser-eye glow */

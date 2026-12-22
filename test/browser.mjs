@@ -125,7 +125,7 @@ try {
   }
 
   // The Labs page: EntropyLab opens its own site in a new window; Ooga Booga Land is a page here. The home page has
-  // one Labs bubble in place of the two.
+  // a Labs tile and nothing beside its title.
   {
     const page = await context.newPage(); watch(page, "labs");
     await page.goto(`${ORIGIN}/labs`);
@@ -134,7 +134,7 @@ try {
     if ((await el.count()) !== 1 || (await el.getAttribute("target")) !== "_blank") failures.push("labs: no EntropyLab link opening a new window");
     if (!(await page.locator('a[href="/oogabooga-land"]').count())) failures.push("labs: no way into Ooga Booga Land");
     await page.goto(`${ORIGIN}/`);
-    if ((await page.locator('h1 a[href="/labs"]').count()) !== 1 || (await page.locator('h1 a[href="/oogabooga-land"], h1 button[aria-label^="EntropyLab"]').count())) failures.push("landing: expected exactly one Labs bubble beside the title");
+    if ((await page.locator('a[href="/labs"]').count()) < 1 || (await page.locator('h1 a').count())) failures.push("landing: expected a Labs tile, and nothing beside the title");
     await page.close();
   }
 

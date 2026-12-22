@@ -4,13 +4,17 @@ import { VideoEssaysIcon } from "@/components/icons/sections";
 import EssaySlide from "@/components/video/EssaySlide";
 import ESSAYS from "@/content/essays.json";
 
-export default function SlideshowGallery({ reels = [] }) {
+export default function SlideshowGallery() {
   const [active, setActive] = useState(0);
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState("slideshow");
   // Reels whose file didn't load (not in R2 yet): the Reel tab shows a placeholder for them, not a broken player.
   const [missing, setMissing] = useState({});
-  const sections = ESSAYS.map((s, i) => ({ ...s, icon: `/assets/images/cubes/${s.slug}.webp`, reel: reels[i] }));
+  const sections = ESSAYS.map((s) => ({
+    ...s,
+    icon: `/assets/images/cubes/${s.slug}.webp`,
+    reel: { video: `/media/videos/essays/${s.slug}.mp4`, image: `/assets/images/reels/${s.slug}.webp` },
+  }));
   const section = sections[active];
   const reel = section.reel;
 

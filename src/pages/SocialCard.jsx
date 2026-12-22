@@ -724,7 +724,7 @@ export default function SocialCard() {
                               <span style={{ fontSize: 20, fontWeight: 700, color: "#fff" }}>Bitcoin Guide</span>
                               <BadgeCheck size={18} color="#1D9BF0" fill="#1D9BF0" strokeWidth={2} />
                             </div>
-                            <div style={{ fontSize: 15, color: "#71767B" }}>@bitcoinguideapp</div>
+                            <div style={{ fontSize: 15, color: "#71767B" }}>@bitclankbill</div>
                           </div>
                         </div>
                         <div style={{ fontSize: 17, fontWeight: 700, color: "#fff", letterSpacing: "-0.01em" }}>X.com</div>

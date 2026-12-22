@@ -189,9 +189,11 @@ try {
 
   // 3. A PDF guide, from its link on the Literature page.
   await page.goto(`${ORIGIN}/literature`);
-  await page.locator("#evolution-of-money button", { hasText: "View" }).click();
-  await page.waitForTimeout(1000);
-  if (!page.url().endsWith("/literature") || !(await page.locator('iframe[src="/guides/Understanding_Money.pdf"]').count())) failures.push(`pdf: View on an essay didn't open the PDF (now at ${page.url()})`);
+  // In a browser that can show PDFs it opens on the page; in one that can't (this headless one, phones) in a tab of its own.
+  const [tab] = await Promise.all([page.context().waitForEvent("page", { timeout: 4000 }).catch(() => null), page.locator("#evolution-of-money button", { hasText: "View" }).click()]);
+  const opened = tab || (await page.locator('iframe[src="/guides/Understanding_Money.pdf"]').count());
+  if (tab) await tab.close();
+  if (!page.url().endsWith("/literature") || !opened) failures.push(`pdf: View on an essay didn't open the PDF (now at ${page.url()})`);
   const bytes = Buffer.from(await (await page.request.get(`${ORIGIN}/guides/Understanding_Money.pdf`)).body());
   if (bytes.subarray(0, 5).toString() !== "%PDF-" || bytes.length < 5000) failures.push(`pdf: /guides/Understanding_Money.pdf isn't a PDF (${bytes.length} bytes)`);
   else notes.push(`pdf: Understanding_Money.pdf downloaded, ${bytes.length} bytes`);

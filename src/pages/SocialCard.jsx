@@ -7,12 +7,12 @@ import {
   Type,
   LayoutDashboard,
   PanelLeft,
-  Twitter,
   BadgeCheck,
   X,
 } from "lucide-react";
 import html2canvas from "html2canvas";
 import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
+import XLogo from "@/components/icons/XLogo";
 import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 
 const SECTIONS = [
@@ -52,7 +52,7 @@ const LAYOUTS = [
   { key: "bento", label: "Bento", Icon: LayoutGrid },
   { key: "columns", label: "Columns", Icon: Columns3 },
   { key: "icons", label: "Icons", Icon: LayoutDashboard },
-  { key: "tweet", label: "Tweet", Icon: Twitter },
+  { key: "tweet", label: "Tweet", Icon: XLogo },
   { key: "split", label: "Split", Icon: PanelLeft },
   { key: "resources", label: "Resources", Icon: ResourcesIcon },
   { key: "minimal", label: "Minimal", Icon: Type },
@@ -724,7 +724,7 @@ export default function SocialCard() {
                               <span style={{ fontSize: 20, fontWeight: 700, color: "#fff" }}>Bitcoin Guide</span>
                               <BadgeCheck size={18} color="#1D9BF0" fill="#1D9BF0" strokeWidth={2} />
                             </div>
-                            <div style={{ fontSize: 15, color: "#71767B" }}>@bitcoinguideapp</div>
+                            <div style={{ fontSize: 15, color: "#71767B" }}>@bitclankbill</div>
                           </div>
                         </div>
                         <div style={{ fontSize: 17, fontWeight: 700, color: "#fff", letterSpacing: "-0.01em" }}>X.com</div>

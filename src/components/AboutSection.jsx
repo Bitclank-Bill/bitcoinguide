@@ -60,12 +60,12 @@ export default function AboutSection() {
               </a>
               <span className="text-border">|</span>
               <a
-                href="https://x.com/riekert_billy"
+                href="https://x.com/bitclankbill"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono text-xs tracking-widest uppercase text-verdigris hover:text-ink transition-colors duration-300 border-b border-verdigris/30 pb-0.5"
               >
-                X / Twitter
+                X
               </a>
             </div>
           </motion.div>

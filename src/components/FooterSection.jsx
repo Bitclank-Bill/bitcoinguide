@@ -1,5 +1,6 @@
 import React from "react";
-import { Twitter, Mail, Instagram } from "lucide-react";
+import { Mail, Instagram } from "lucide-react";
+import XLogo from "@/components/icons/XLogo";
 import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon } from "@/components/icons/sections";
 import { Link } from "react-router-dom";
 import BeerTip from "@/components/BeerTip";
@@ -41,16 +42,16 @@ export default function FooterSection() {
           <div className="flex items-center gap-3 md:flex-1 md:justify-end shrink-0">
             <BeerTip />
             <a
-              href="https://x.com/bitcoinguideapp"
+              href="https://x.com/bitclankbill"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="X / Twitter"
+              aria-label="X"
               className="flex items-center justify-center h-7 w-7 md:h-8 md:w-8 text-lead hover:text-ink transition-colors duration-300"
             >
-              <Twitter size={18} />
+              <XLogo size={16} />
             </a>
             <a
-              href="https://www.instagram.com/bitcoin_guideapp?igsi=MWRnNGdvdXZrYzcybw%3D%3D&utm_source=qr"
+              href="https://www.instagram.com/bitcoin_guideapp"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"

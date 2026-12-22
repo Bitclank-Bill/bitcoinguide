@@ -123,7 +123,7 @@ export const ATTACK = {
 // 3. Which coins are exposed.
 export const EXPOSED = {
   types: [
-    { prefix: "No address", name: "The earliest coins (P2PK)", showing: true, note: "The public key itself is on the blockchain. Includes Satoshi's coins." },
+    { prefix: "No address", name: "The earliest coins (P2PK)", showing: true, note: "The public key itself is on the blockchain. Includes the coins thought to be Satoshi's." },
     { prefix: "bc1p…", name: "Taproot", showing: true, note: "The address holds a public key." },
     { prefix: "bc1q…", name: "SegWit", showing: false, note: "Hidden until you first spend from it." },
     { prefix: "3…", name: "Script addresses", showing: false, note: "Hidden until you first spend from it." },

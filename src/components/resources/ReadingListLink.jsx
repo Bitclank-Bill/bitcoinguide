@@ -38,29 +38,15 @@ export default function ReadingListLink() {
     <>
       <div id="bitcoin-bill-reading-list" className="scroll-mt-20">
         <button
+          type="button"
           onClick={() => setOpen(true)}
-          className="group flex items-start gap-4 border border-border bg-parchment hover:border-[var(--page-accent)] hover:shadow-sm transition-all duration-300 p-5 w-full text-left"
+          className="w-full flex items-baseline gap-2.5 py-2 pl-3 pr-3 text-left hover:bg-secondary/60 transition-colors duration-150"
         >
-          <img
-            src="/assets/images/bitclank-bill-ooga.jpg"
-            alt="Bitclank Bill Reading List"
-            className="w-14 h-14 object-cover rounded-sm shrink-0 border border-border group-hover:border-[var(--page-accent)] transition-colors duration-300"
-          />
-          <div className="flex-1 min-w-0">
-            <h3 className="font-heading text-lg text-ink group-hover:text-[var(--page-accent)] transition-colors duration-300 flex items-center gap-2 flex-wrap">
-              Bitclank Bill Reading List
-              <span className="font-mono text-[9px] tracking-widest uppercase text-lead/50 border border-border px-1.5 py-0.5 rounded">
-                Reading List
-              </span>
-            </h3>
-            <p className="font-body text-sm text-lead leading-relaxed mt-1">
-              My essential reading list — 15 recommended books on monetary knowledge and Bitcoin, from Broken Money and Gradually Then Suddenly to The Bitcoin Standard and The Blocksize War.
-            </p>
-          </div>
-          <BookOpen
-            size={18}
-            className="text-lead/40 group-hover:text-[var(--page-accent)] transition-colors duration-300 shrink-0 mt-1"
-          />
+          <span aria-hidden="true" className="shrink-0 font-mono text-xs text-lead/50">•</span>
+          <span className="flex-1 min-w-0 font-body text-[15px] leading-snug text-ink">
+            Bitclank Bill Reading List<span className="text-lead text-sm"> · 15 recommended books</span>
+          </span>
+          <BookOpen size={14} className="shrink-0 self-center text-lead/60" />
         </button>
       </div>
 

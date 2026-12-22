@@ -1,30 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import { Boxes } from "lucide-react";
-import ResourceSectionBubble from "@/components/resources/ResourceSectionBubble";
-import ResourceSectionNav from "@/components/resources/ResourceSectionNav";
+import ResourceTree from "@/components/resources/ResourceTree";
 import FeaturedResource from "@/components/resources/FeaturedResource";
-
-const SECTION_COLORS = [
-  "#FF8C00", // orange — Introduction
-  "#009DFF", // blue — Where to Buy
-  "#16A34A", // green — Hardware Wallets
-  "#8B5CF6", // purple — Software Wallets
-  "#EC4899", // pink — Self-Custody & Multisig
-  "#FACC15", // yellow — Run a Node
-  "#0EA5E9", // sky — Mining & Energy
-  "#F97316", // copper-orange — Earn & Spend
-  "#14B8A6", // teal — Education & Media
-  "#EF4444", // red — Communities
-  "#A855F7", // violet — Tools & Calculators
-  "#6366F1", // indigo — Books & Literature
-];
-
-function slugify(s) {
-  return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
 
 export const sections = [
   {
@@ -878,29 +857,6 @@ export const sections = [
 ];
 
 export default function Resources() {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const scrollToSection = (title, delay = 0) => {
-    setTimeout(() => {
-      const el = document.getElementById(slugify(title));
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, delay);
-  };
-
-  const handleToggle = (idx) => {
-    const willOpen = openIndex !== idx;
-    setOpenIndex(willOpen ? idx : null);
-    if (willOpen) scrollToSection(sections[idx].title, 340);
-  };
-
-  const handleJump = (title) => {
-    const idx = sections.findIndex((s) => s.title === title);
-    if (idx === -1) return;
-    const isOpen = openIndex === idx;
-    setOpenIndex(idx);
-    scrollToSection(title, isOpen ? 0 : 340);
-  };
-
   return (
     <div className="x-page min-h-screen bg-parchment">
       <Navbar />
@@ -925,24 +881,9 @@ export default function Resources() {
       <section className="relative pb-20">
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
 
-        <div className="max-w-5xl mx-auto px-6 lg:px-12">
-          <div className="sticky top-[100px] md:top-16 z-40 mb-8 md:mb-10 -mx-6 lg:-mx-12 px-6 lg:px-12 py-3 bg-parchment/95 backdrop-blur-sm border-b border-border/60">
-            <ResourceSectionNav sections={sections} onJump={handleJump} />
-          </div>
-
+        <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <FeaturedResource />
-
-          <div className="flex flex-col gap-4">
-            {sections.map((section, si) => (
-              <ResourceSectionBubble
-                key={si}
-                section={section}
-                color={SECTION_COLORS[si % SECTION_COLORS.length]}
-                expanded={openIndex === si}
-                onToggle={() => handleToggle(si)}
-              />
-            ))}
-          </div>
+          <ResourceTree sections={sections} />
         </div>
       </section>
 

@@ -5,7 +5,6 @@ import { Sun, Moon, ExternalLink } from "lucide-react";
 import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
-import LabsHeaderBubble from "@/components/LabsHeaderBubble";
 import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR } from "@/components/icons/sections";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
@@ -88,7 +87,6 @@ export default function Landing() {
             <h1 className="x-hero-title relative inline-flex items-center justify-center font-heading text-4xl md:text-6xl font-light text-ink leading-[0.95] tracking-tight">
               <OrangeCubeLogo className="absolute right-full mr-3 h-11 w-11 md:h-14 md:w-14 shrink-0" />
               Bitcoin Guide
-              <LabsHeaderBubble className="absolute left-full ml-3 top-1/2 -translate-y-1/2" />
             </h1>
             <p className="x-hero-sub font-heading text-base md:text-lg text-ink/70 italic max-w-lg mx-auto mt-4">
               A starting point for learning Bitcoin — choose a section below to begin.

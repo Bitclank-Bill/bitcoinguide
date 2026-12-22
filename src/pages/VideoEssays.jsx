@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import InstagramTopLink from "@/components/video/InstagramTopLink";
 import SlideshowGallery from "@/components/video/SlideshowGallery";
-import { Clapperboard } from "lucide-react";
+import { VideoEssaysIcon } from "@/components/icons/sections";
 
 const REELS = [
   {
@@ -77,7 +77,7 @@ export default function VideoEssays() {
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-5xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-2">
-            <Clapperboard strokeWidth={1.5} className="h-12 w-12 md:h-14 md:w-14 text-[#FACC15]" />
+            <VideoEssaysIcon className="h-12 w-12 md:h-14 md:w-14 text-[#FACC15]" />
             <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">
               Video Essays
             </h1>

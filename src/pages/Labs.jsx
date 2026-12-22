@@ -6,6 +6,7 @@ import FooterSection from "@/components/FooterSection";
 import { Image } from "@/components/ui/image";
 import { useTheme } from "@/components/ThemeProvider";
 import OogaCavemanIcon from "@/components/OogaCavemanIcon";
+import { LabsIcon } from "@/components/icons/sections";
 import {
   ENTROPYLAB_URL,
   ENTROPYLAB_THUMB_LIGHT,
@@ -29,7 +30,7 @@ export default function Labs() {
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-2">
-            <OogaCavemanIcon className="h-12 w-12 md:h-14 md:w-14 shrink-0" />
+            <LabsIcon className="h-12 w-12 md:h-14 md:w-14 text-[var(--page-accent)]" />
             <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">{LABS_LABEL}</h1>
           </div>
           <p className="x-tagline font-heading text-lg text-lead italic mb-3">{LABS_TAGLINE}.</p>

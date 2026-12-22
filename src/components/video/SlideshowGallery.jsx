@@ -1,6 +1,7 @@
 import React, { useState, useRef } from "react";
 import { Image } from "@/components/ui/image";
-import { ChevronLeft, ChevronRight, Clapperboard } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { VideoEssaysIcon } from "@/components/icons/sections";
 
 import { SLIDES as moneySlides } from "@/components/video/MoneySlides";
 import { SLIDES as gameTheorySlides } from "@/components/video/GameTheorySlides";
@@ -248,7 +249,7 @@ export default function SlideshowGallery({ reels = [] }) {
                   className="x-empty-icon relative flex items-center justify-center h-14 w-14 rounded-full border"
                   style={{ borderColor: section.accent, color: section.accent }}
                 >
-                  <Clapperboard size={24} strokeWidth={1.5} />
+                  <VideoEssaysIcon size={26} />
                 </span>
                 <p className="x-empty-title relative font-heading text-xl text-white">Reel coming soon</p>
                 <p className="relative font-mono text-[10px] tracking-[0.15em] uppercase text-white/60">

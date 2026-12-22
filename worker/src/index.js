@@ -61,6 +61,10 @@ const api = async (request, env, ctx, url) => {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // One address for the site: www.bitcoinguide.app goes to bitcoinguide.app, so sign-in, its cookie and the same-site check see one origin.
+    if (url.hostname.startsWith("www.") && env.SITE_ORIGIN && new URL(env.SITE_ORIGIN).hostname === url.hostname.slice(4)) {
+      return new Response(null, { status: 301, headers: { location: env.SITE_ORIGIN + url.pathname + url.search } });
+    }
     try {
       if (url.pathname.startsWith("/api/")) return await api(request, env, ctx, url);
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/media/obl-ooga-life")) return await serveAssetWithRange(env, request);

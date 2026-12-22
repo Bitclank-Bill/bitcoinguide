@@ -1,24 +1,23 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { BookOpen, Boxes, Dices, Clapperboard, Sun, Moon, ExternalLink } from "lucide-react";
+import { Sun, Moon, ExternalLink } from "lucide-react";
 import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
 import LabsHeaderBubble from "@/components/LabsHeaderBubble";
-import OogaCavemanIcon from "@/components/OogaCavemanIcon";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
 
 
 // The five main tabs, in Billy's order.
-const LabsIcon = ({ className }) => <OogaCavemanIcon className={`w-[26px] h-[26px] ${className || ""}`} />;
 const choices = [
   {
     to: "/literature",
     label: "Literature",
     tagline: "The essential essays & articles",
-    icon: BookOpen,
+    icon: LiteratureIcon,
     color: "#009DFF",
     wide: true,
   },
@@ -26,7 +25,7 @@ const choices = [
     to: "/resources",
     label: "Resources",
     tagline: "Everything to buy, store & understand",
-    icon: Boxes,
+    icon: ResourcesIcon,
     color: "#FF8C00",
     wide: true,
   },
@@ -42,14 +41,14 @@ const choices = [
     to: DICE_PATH,
     label: DICE_LABEL,
     tagline: DICE_TAGLINE,
-    icon: Dices,
+    icon: DicePassphraseIcon,
     color: DICE_COLOR,
   },
   {
     to: "/video-essays",
     label: "Video Essays",
     tagline: "Short reels that bring the essays to life",
-    icon: Clapperboard,
+    icon: VideoEssaysIcon,
     color: "#FACC15",
   },
 ];
@@ -109,10 +108,9 @@ export default function Landing() {
                     />
                   ) : (
                     React.createElement(c.icon, {
-                      size: 26,
-                      strokeWidth: 1.6,
+                      size: 32,
                       style: { color: c.color },
-                      className: "x-tile-icon mb-4 transition-transform duration-500 group-hover:scale-110",
+                      className: "x-tile-icon mb-4",
                     })
                   )}
                   <h3 className="x-tile-label font-body font-semibold text-ink text-lg mb-1 flex items-center gap-1.5">

@@ -1,6 +1,6 @@
 import React from "react";
-import { BookOpen, Boxes, Twitter, Mail, Dices, Clapperboard, Instagram } from "lucide-react";
-import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
+import { Twitter, Mail, Instagram } from "lucide-react";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
 import { Link } from "react-router-dom";
 import BeerTip from "@/components/BeerTip";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, DICE_LABEL, DICE_PATH } from "@/lib/labs";
@@ -16,22 +16,22 @@ export default function FooterSection() {
         <div className="flex flex-col md:flex-row items-center md:items-center gap-4 md:gap-6">
           <div className="flex items-center gap-2 md:gap-2.5 md:flex-1 md:justify-start">
             <Link to="/literature" aria-label="Literature" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <BookOpen className="text-[#009DFF]" size={18} strokeWidth={1.4} />
+              <LiteratureIcon className="text-[#009DFF]" size={20} />
             </Link>
             <Link to="/resources" aria-label="Resources" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <Boxes className="text-[#FF8C00]" size={18} strokeWidth={1.4} />
+              <ResourcesIcon className="text-[#FF8C00]" size={20} />
             </Link>
             <Link to={LABS_PATH} aria-label={`${LABS_LABEL}: ${LABS_TAGLINE}`} className="group relative flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <OogaPalmTreeIcon className="w-[18px] h-[18px] shrink-0" />
+              <LabsIcon className="text-[var(--labs-accent)]" size={20} />
               <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 font-mono text-[9px] tracking-[0.15em] uppercase text-parchment opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 {LABS_LABEL}
               </span>
             </Link>
             <Link to={DICE_PATH} aria-label={DICE_LABEL} className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <Dices className="text-[#8B5CF6]" size={18} strokeWidth={1.4} />
+              <DicePassphraseIcon className="text-[#8B5CF6]" size={20} />
             </Link>
             <Link to="/video-essays" aria-label="Video Essays" className="flex items-center justify-center h-6 w-6 md:h-7 md:w-7 hover:opacity-70 transition-opacity duration-300">
-              <Clapperboard className="text-[#FACC15]" size={18} strokeWidth={1.4} />
+              <VideoEssaysIcon className="text-[#FACC15]" size={20} />
             </Link>
           </div>
 

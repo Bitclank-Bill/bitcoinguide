@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
-import { Boxes } from "lucide-react";
+import { ResourcesIcon } from "@/components/icons/sections";
 import ResourceSectionBubble from "@/components/resources/ResourceSectionBubble";
 import ResourceSectionNav from "@/components/resources/ResourceSectionNav";
 import FeaturedResource from "@/components/resources/FeaturedResource";
@@ -910,7 +910,7 @@ export default function Resources() {
 
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-2">
-            <Boxes strokeWidth={1.5} className="h-12 w-12 md:h-14 md:w-14 text-[#FF8C00]" />
+            <ResourcesIcon className="h-12 w-12 md:h-14 md:w-14 text-[#FF8C00]" />
             <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">
               Resources
             </h1>

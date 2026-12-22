@@ -1,9 +1,10 @@
 import React from "react";
+import { PassphraseIcon } from "@/components/icons/sections";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import PassphraseExternalLink from "@/components/passphrase/PassphraseExternalLink";
 import EntropyLabLink from "@/components/EntropyLabLink";
-import { KeyRound, AlertTriangle, CheckCircle, Dices, FileText } from "lucide-react";
+import { AlertTriangle, CheckCircle, Dices, FileText } from "lucide-react";
 
 const steps = [
   {
@@ -44,7 +45,7 @@ export default function Passphrase() {
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-2">
-            <KeyRound strokeWidth={1.5} className="h-12 w-12 md:h-14 md:w-14 text-[#16A34A]" />
+            <PassphraseIcon className="h-12 w-12 md:h-14 md:w-14 text-[#16A34A]" />
             <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">
               BIP39 Passphrase
             </h1>

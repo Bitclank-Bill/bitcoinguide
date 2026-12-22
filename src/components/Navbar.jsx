@@ -5,17 +5,12 @@ import {
   Moon,
   Menu,
   X,
-  BookOpen,
-  Boxes,
-  MessageSquare,
   ArrowLeft,
   ArrowRight,
   ChevronDown,
   Compass,
-  Dices,
-  Clapperboard,
 } from "lucide-react";
-import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -108,7 +103,7 @@ export default function Navbar() {
                   to="/literature"
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
-                  <BookOpen size={15} className="text-[#3B82F6]" />
+                  <LiteratureIcon size={16} className="text-[#009DFF]" />
                   Literature
                 </Link>
               </DropdownMenuItem>
@@ -117,7 +112,7 @@ export default function Navbar() {
                   to="/resources"
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
-                  <Boxes size={15} className="text-[#FF8C00]" />
+                  <ResourcesIcon size={16} className="text-[#FF8C00]" />
                   Resources
                 </Link>
               </DropdownMenuItem>
@@ -126,7 +121,7 @@ export default function Navbar() {
                   to={LABS_PATH}
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
-                  <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
+                  <LabsIcon size={16} className="text-[var(--labs-accent)]" />
                   {LABS_LABEL}
                 </Link>
               </DropdownMenuItem>
@@ -135,7 +130,7 @@ export default function Navbar() {
                   to={DICE_PATH}
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
-                  <Dices size={15} className="text-[#8B5CF6]" />
+                  <DicePassphraseIcon size={16} className="text-[#8B5CF6]" />
                   {DICE_LABEL}
                 </Link>
               </DropdownMenuItem>
@@ -144,7 +139,7 @@ export default function Navbar() {
                   to="/video-essays"
                   className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
                 >
-                  <Clapperboard size={15} className="text-[#FACC15]" />
+                  <VideoEssaysIcon size={16} className="text-[#FACC15]" />
                   Video Essays
                 </Link>
               </DropdownMenuItem>
@@ -205,7 +200,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
-              <BookOpen size={15} className="text-[#009DFF]" />
+              <LiteratureIcon size={16} className="text-[#009DFF]" />
               Literature
             </Link>
             <Link
@@ -213,7 +208,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
-              <Boxes size={15} className="text-[#FF8C00]" />
+              <ResourcesIcon size={16} className="text-[#FF8C00]" />
               Resources
             </Link>
             <Link
@@ -221,7 +216,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
-              <OogaPalmTreeIcon className="w-[15px] h-[15px] shrink-0" />
+              <LabsIcon size={16} className="text-[var(--labs-accent)]" />
               {LABS_LABEL}
             </Link>
             <Link
@@ -229,7 +224,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
-              <Dices size={15} className="text-[#8B5CF6]" />
+              <DicePassphraseIcon size={16} className="text-[#8B5CF6]" />
               {DICE_LABEL}
             </Link>
             <Link
@@ -237,7 +232,7 @@ export default function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
             >
-              <Clapperboard size={15} className="text-[#FACC15]" />
+              <VideoEssaysIcon size={16} className="text-[#FACC15]" />
               Video Essays
             </Link>
           </div>

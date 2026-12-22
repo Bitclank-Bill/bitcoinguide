@@ -1,9 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
 import {
-  BookOpen,
-  Boxes,
-  Dices,
-  Clapperboard,
   Sun,
   Moon,
   LayoutGrid,
@@ -16,24 +12,15 @@ import {
   X,
 } from "lucide-react";
 import html2canvas from "html2canvas";
-import OogaCavemanIcon from "@/components/OogaCavemanIcon";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
 import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 
-// The Labs caveman, sized like the lucide icons it sits beside.
-function CavemanIcon({ size = 24, style }) {
-  return (
-    <span style={{ display: "inline-block", width: size, height: size, ...(style?.marginBottom ? { marginBottom: style.marginBottom } : {}) }}>
-      <OogaCavemanIcon className="w-full h-full" />
-    </span>
-  );
-}
-
 const SECTIONS = [
-  { key: "literature", label: "Literature", sub: "The essential essays & articles", Icon: BookOpen, color: "#3B82F6" },
-  { key: "resources", label: "Resources", sub: "Everything to buy, store & understand", Icon: Boxes, color: "#FF8C00" },
-  { key: "labs", label: LABS_LABEL, sub: LABS_TAGLINE, Icon: CavemanIcon, color: LABS_COLOR },
-  { key: "dice-passphrase", label: DICE_LABEL, sub: DICE_TAGLINE, Icon: Dices, color: DICE_COLOR },
-  { key: "video-essays", label: "Video Essays", sub: "Modular slideshows & visual essays", Icon: Clapperboard, color: "#FACC15" },
+  { key: "literature", label: "Literature", sub: "The essential essays & articles", Icon: LiteratureIcon, color: "#3B82F6" },
+  { key: "resources", label: "Resources", sub: "Everything to buy, store & understand", Icon: ResourcesIcon, color: "#FF8C00" },
+  { key: "labs", label: LABS_LABEL, sub: LABS_TAGLINE, Icon: LabsIcon, color: LABS_COLOR },
+  { key: "dice-passphrase", label: DICE_LABEL, sub: DICE_TAGLINE, Icon: DicePassphraseIcon, color: DICE_COLOR },
+  { key: "video-essays", label: "Video Essays", sub: "Modular slideshows & visual essays", Icon: VideoEssaysIcon, color: "#FACC15" },
 ];
 
 const BENTO_WIDE = ["literature", "resources", "labs"];
@@ -67,7 +54,7 @@ const LAYOUTS = [
   { key: "icons", label: "Icons", Icon: LayoutDashboard },
   { key: "tweet", label: "Tweet", Icon: Twitter },
   { key: "split", label: "Split", Icon: PanelLeft },
-  { key: "resources", label: "Resources", Icon: Boxes },
+  { key: "resources", label: "Resources", Icon: ResourcesIcon },
   { key: "minimal", label: "Minimal", Icon: Type },
 ];
 

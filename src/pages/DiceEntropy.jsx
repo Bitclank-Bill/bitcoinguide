@@ -1,11 +1,12 @@
 import React from "react";
+import { DiceIcon } from "@/components/icons/sections";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import AlternativeVideoLink from "@/components/dice/AlternativeVideoLink";
 import OfflineInstructionsPdf from "@/components/dice/OfflineInstructionsPdf";
 import EntropyExplainer from "@/components/dice/EntropyExplainer";
 import EntropyLabLink from "@/components/EntropyLabLink";
-import { Dices, ExternalLink, AlertTriangle, CheckCircle, Youtube } from "lucide-react";
+import { ExternalLink, AlertTriangle, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Image } from "@/components/ui/image";
 
@@ -65,7 +66,7 @@ export default function DiceEntropy() {
         <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-2">
-            <Dices strokeWidth={1.5} className="h-12 w-12 md:h-14 md:w-14 text-[#8B5CF6]" />
+            <DiceIcon className="h-12 w-12 md:h-14 md:w-14 text-[#8B5CF6]" />
             <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">
               Dice Rolls & Entropy
             </h1>

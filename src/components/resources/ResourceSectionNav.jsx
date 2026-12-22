@@ -1,5 +1,6 @@
 import React from "react";
-import { ChevronDown, Compass, Dices, KeyRound } from "lucide-react";
+import { ChevronDown, Compass } from "lucide-react";
+import { DiceIcon, PassphraseIcon } from "@/components/icons/sections";
 import { Link } from "react-router-dom";
 import {
   DropdownMenu,
@@ -59,14 +60,14 @@ export default function ResourceSectionNav({ sections, onJump }) {
         aria-label="Dice Rolls & Entropy"
         className="inline-flex items-center justify-center h-[42px] w-[42px] border border-border bg-parchment hover:border-[#8B5CF6] hover:shadow-sm transition-all duration-300 rounded-sm group"
       >
-        <Dices size={18} strokeWidth={1.4} className="text-[#8B5CF6] group-hover:scale-110 transition-transform duration-300" />
+        <DiceIcon size={20} className="text-[#8B5CF6] group-hover:scale-110 transition-transform duration-300" />
       </Link>
       <Link
         to="/passphrase"
         aria-label="BIP39 Passphrase"
         className="inline-flex items-center justify-center h-[42px] w-[42px] border border-border bg-parchment hover:border-[#16A34A] hover:shadow-sm transition-all duration-300 rounded-sm group"
       >
-        <KeyRound size={18} strokeWidth={1.4} className="text-[#16A34A] group-hover:scale-110 transition-transform duration-300" />
+        <PassphraseIcon size={20} className="text-[#16A34A] group-hover:scale-110 transition-transform duration-300" />
       </Link>
     </div>
   );

@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { BookOpen } from "lucide-react";
+import { LiteratureIcon } from "@/components/icons/sections";
 
 export default function HeroSection() {
   return (
@@ -15,7 +15,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="shrink-0"
           >
-            <BookOpen strokeWidth={1.5} className="h-12 w-12 md:h-14 md:w-14 text-[#009DFF]" />
+            <LiteratureIcon className="h-12 w-12 md:h-14 md:w-14 text-[#009DFF]" />
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

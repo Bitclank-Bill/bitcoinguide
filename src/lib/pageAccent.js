@@ -11,6 +11,7 @@ const ACCENTS = {
   "/dice-entropy": { light: "#8B5CF6", dark: "#A78BFA" },
   "/passphrase": { light: "#16A34A", dark: "#4ADE80" },
   "/video-essays": { light: "#A16207", dark: "#FDE047" },
+  "/quantum": { light: "#BE185D", dark: "#F472B6" },
   "/gradually-then-suddenly-summary": { light: "#009DFF", dark: "#00E5FF" },
   "/entropylab": { light: "#8B5CF6", dark: "#A78BFA" },
   "/labs": { light: "#B45309", dark: "#F59E0B" },

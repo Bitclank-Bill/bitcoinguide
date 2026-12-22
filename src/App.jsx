@@ -22,6 +22,7 @@ import VideoEssays from '@/pages/VideoEssays';
 import OogaBoogaLand from '@/pages/OogaBoogaLand';
 import Labs from '@/pages/Labs';
 import DicePassphrase from '@/pages/DicePassphrase';
+import Quantum from '@/pages/Quantum';
 // Add page imports here
 
 const AuthenticatedApp = () => {
@@ -51,6 +52,7 @@ const AuthenticatedApp = () => {
       <Route path="/dice-entropy" element={<DiceEntropy />} />
       <Route path="/passphrase" element={<Passphrase />} />
       <Route path="/video-essays" element={<VideoEssays />} />
+      <Route path="/quantum" element={<Quantum />} />
       <Route path="/labs" element={<Labs />} />
       <Route path="/dice-passphrase" element={<DicePassphrase />} />
       <Route path="/oogabooga-land" element={<OogaBoogaLand />} />

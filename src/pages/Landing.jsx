@@ -6,12 +6,12 @@ import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
 import LabsHeaderBubble from "@/components/LabsHeaderBubble";
-import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR } from "@/components/icons/sections";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
 
 
-// The five main tabs, in Billy's order.
+// The six main tabs, in Billy's order.
 const choices = [
   {
     to: "/literature",
@@ -50,6 +50,13 @@ const choices = [
     tagline: "Short reels that bring the essays to life",
     icon: VideoEssaysIcon,
     color: "#FACC15",
+  },
+  {
+    to: "/quantum",
+    label: "Quantum",
+    tagline: "The threat, the upgrades & what's decided",
+    icon: QuantumIcon,
+    color: QUANTUM_COLOR,
   },
 ];
 

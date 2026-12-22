@@ -22,7 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PAGES = [
   ["/", "landing"], ["/literature", "literature"], ["/gradually-then-suddenly-summary", "gradually-then-suddenly"], ["/resources", "resources"],
 ["/social-card", "social-card"], ["/dice-passphrase", "dice-passphrase"], ["/dice-entropy", "dice-entropy"], ["/passphrase", "passphrase"],
-  ["/video-essays", "video-essays"], ["/labs", "labs"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
+  ["/video-essays", "video-essays"], ["/labs", "labs"], ["/quantum", "quantum"], ["/oogabooga-land", "oogabooga-land"], ["/login", "login"], ["/register", "register"],
   ["/forgot-password", "forgot-password"], ["/reset-password?token=nothing", "reset-password"], ["/no-such-page", "not-found"],
 ];
 
@@ -86,12 +86,12 @@ try {
     if (r.status !== 301 || new URL(r.headers.get("location") || "", ORIGIN).pathname !== "/") failures.push(`${gone}: expected a 301 to /, got ${r.status} ${r.headers.get("location")}`);
   }
 
-  // The five main tabs, in order, on the home page and in the menu.
+  // The six main tabs, in order, on the home page and in the menu.
   {
-    const TABS = ["/literature", "/resources", "/labs", "/dice-passphrase", "/video-essays"];
+    const TABS = ["/literature", "/resources", "/labs", "/dice-passphrase", "/video-essays", "/quantum"];
     const page = await context.newPage(); watch(page, "tabs");
     await page.goto(`${ORIGIN}/`);
-    await page.locator("section .grid a").nth(4).waitFor({ timeout: 10000 }).catch(() => {});
+    await page.locator("section .grid a").nth(5).waitFor({ timeout: 10000 }).catch(() => {});
     const landing = await page.locator("section .grid a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     if (JSON.stringify(landing) !== JSON.stringify(TABS)) failures.push(`landing tabs: ${JSON.stringify(landing)}`);
     await page.goto(`${ORIGIN}/literature`);
@@ -101,6 +101,25 @@ try {
     await page.goto(`${ORIGIN}/dice-passphrase`);
     for (const t of ["/dice-entropy", "/passphrase"]) if (!(await page.locator(`a[href="${t}"]`).count())) failures.push(`dice-passphrase: no link to ${t}`);
     await page.close();
+  }
+
+  // The Quantum page: folds open by button and by #hash (a building block opens the section around it), its sources are
+  // links to outside sites in a new window, and nothing scrolls sideways on a phone with every section open.
+  {
+    const phone = await browser.newContext({ viewport: { width: 375, height: 800 } });
+    const page = await phone.newPage(); watch(page, "quantum");
+    await page.goto(`${ORIGIN}/quantum#shrincs`);
+    await page.locator("#shrincs").waitFor({ timeout: 10000 }).catch(() => failures.push("quantum: #shrincs didn't open its section"));
+    const fold = page.locator("#exposed-coins button");
+    if ((await fold.getAttribute("aria-expanded")) !== "false") failures.push("quantum: a section was open that nobody opened");
+    await fold.focus(); await page.keyboard.press("Enter");
+    if ((await fold.getAttribute("aria-expanded")) !== "true") failures.push("quantum: a section didn't open from the keyboard");
+    await page.getByRole("button", { name: "Open all" }).click();
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (wide > 0) failures.push(`quantum: scrolls sideways by ${wide}px at 375px`);
+    const loose = await page.locator('.q-page a[href^="http"]').evaluateAll((as) => as.filter((a) => a.target !== "_blank" || !a.rel.includes("noopener")).length);
+    if (loose) failures.push(`quantum: ${loose} outside link(s) don't open safely in a new window`);
+    await phone.close();
   }
 
   // The Labs page: EntropyLab opens its own site in a new window; Ooga Booga Land is a page here. The home page has
@@ -170,9 +189,11 @@ try {
 
   // 3. A PDF guide, from its link on the Literature page.
   await page.goto(`${ORIGIN}/literature`);
-  await page.locator("#evolution-of-money button", { hasText: "View" }).click();
-  await page.waitForTimeout(1000);
-  if (!page.url().endsWith("/literature") || !(await page.locator('iframe[src="/guides/Understanding_Money.pdf"]').count())) failures.push(`pdf: View on an essay didn't open the PDF (now at ${page.url()})`);
+  // In a browser that can show PDFs it opens on the page; in one that can't (this headless one, phones) in a tab of its own.
+  const [tab] = await Promise.all([page.context().waitForEvent("page", { timeout: 4000 }).catch(() => null), page.locator("#evolution-of-money button", { hasText: "View" }).click()]);
+  const opened = tab || (await page.locator('iframe[src="/guides/Understanding_Money.pdf"]').count());
+  if (tab) await tab.close();
+  if (!page.url().endsWith("/literature") || !opened) failures.push(`pdf: View on an essay didn't open the PDF (now at ${page.url()})`);
   const bytes = Buffer.from(await (await page.request.get(`${ORIGIN}/guides/Understanding_Money.pdf`)).body());
   if (bytes.subarray(0, 5).toString() !== "%PDF-" || bytes.length < 5000) failures.push(`pdf: /guides/Understanding_Money.pdf isn't a PDF (${bytes.length} bytes)`);
   else notes.push(`pdf: Understanding_Money.pdf downloaded, ${bytes.length} bytes`);

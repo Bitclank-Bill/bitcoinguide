@@ -10,7 +10,7 @@ import {
   ChevronDown,
   Compass,
 } from "lucide-react";
-import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon } from "@/components/icons/sections";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon } from "@/components/icons/sections";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -33,7 +33,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const pageOrder = ["/", "/literature", "/resources", "/labs", "/oogabooga-land", "/dice-passphrase", "/dice-entropy", "/passphrase", "/video-essays"];
+  const pageOrder = ["/", "/literature", "/resources", "/labs", "/oogabooga-land", "/dice-passphrase", "/dice-entropy", "/passphrase", "/video-essays", "/quantum"];
   const goRelative = (dir) => {
     const idx = pageOrder.indexOf(location.pathname);
     const next = idx === -1 ? 0 : (idx + dir + pageOrder.length) % pageOrder.length;
@@ -143,6 +143,15 @@ export default function Navbar() {
                   Video Essays
                 </Link>
               </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link
+                  to="/quantum"
+                  className="flex items-center gap-2.5 font-mono text-xs tracking-[0.15em] uppercase text-lead hover:text-ink"
+                >
+                  <QuantumIcon size={16} className="text-[#EC4899]" />
+                  Quantum
+                </Link>
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -234,6 +243,14 @@ export default function Navbar() {
             >
               <VideoEssaysIcon size={16} className="text-[#FACC15]" />
               Video Essays
+            </Link>
+            <Link
+              to="/quantum"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2.5 font-mono text-xs tracking-[0.2em] uppercase text-lead hover:text-ink transition-colors duration-300"
+            >
+              <QuantumIcon size={16} className="text-[#EC4899]" />
+              Quantum
             </Link>
           </div>
         </div>

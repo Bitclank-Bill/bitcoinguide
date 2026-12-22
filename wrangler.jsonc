@@ -1,0 +1,49 @@
+// The Bitcoin Guide on Cloudflare. The top level is this computer (`npm run try`); `env.production` is bitcoinguide.app
+// (DEPLOY.md in the handoff folder, and AGENTS.md). Nothing here is a secret: secrets are set with `wrangler secret put`.
+{
+  "name": "bitcoinguide-local",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-10-02",
+  "observability": { "enabled": false },
+  // The built site (npm run build). The Worker runs first only for the API, the R2 media and uploads.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/media/*", "/files/*"] },
+  "vars": {
+    "ENVIRONMENT": "local",
+    "SITE_ORIGIN": "http://localhost:8797",
+    // This computer's mail: a file each, in untracked/mail/ (scripts/mail-local.mjs).
+    "MAIL_LOCAL": "http://127.0.0.1:8798/",
+    "MAILS_DAY": "1000",
+    "MAILS_PLACE": "1000",
+    "LLM_DAILY_CAP": "100"
+  },
+  "workers_dev": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "bitcoinguide-local", "database_id": "local-only-bitcoinguide", "migrations_dir": "worker/migrations" }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "bitcoinguide-files-local" }],
+  // The two Base44 workflows (worker/src/index.js CRONS): BIP-110 refresh twice a day; This Week in Bitcoin Sunday and Wednesday.
+  "triggers": { "crons": ["0 11,23 * * *", "0 17 * * 0,3"] },
+  "env": {
+    "production": {
+      "name": "bitcoinguide",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "bitcoinguide.app", "custom_domain": true }, { "pattern": "www.bitcoinguide.app", "custom_domain": true }],
+      "vars": {
+        "ENVIRONMENT": "production",
+        "SITE_ORIGIN": "https://bitcoinguide.app",
+        // "cloudflare": mail goes through the EMAIL binding below (worker/src/mail.js). "" turns mail off, and sign-up with it.
+        "MAIL_SERVICE": "cloudflare",
+        // Mails a day at most, for the whole site and from one place (codes, new-password links, reply notices, receipts).
+        "MAILS_DAY": "200",
+        "MAILS_PLACE": "20",
+        // Answers from the AI a day, for the whole site (FAQ, debate tools, the two scheduled jobs).
+        "LLM_DAILY_CAP": "1000"
+      },
+      // Cloudflare Email Sending, from this one address only.
+      "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hello@bitcoinguide.app"] }],
+      // Made by the owner (DEPLOY.md step 2). Its id is not a secret.
+      "d1_databases": [{ "binding": "DB", "database_name": "bitcoinguide", "database_id": "REPLACE_WITH_DATABASE_ID", "migrations_dir": "worker/migrations" }],
+      "r2_buckets": [{ "binding": "FILES", "bucket_name": "bitcoinguide-files" }],
+      "triggers": { "crons": ["0 11,23 * * *", "0 17 * * 0,3"] }
+    }
+  }
+}

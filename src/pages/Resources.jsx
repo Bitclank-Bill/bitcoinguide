@@ -138,11 +138,6 @@ export const sections = [
         fit: "contain",
         description: "A no-KYC Bitcoin toolkit hub — all the pleb tools in one place. Aggregates StackFreedom (personal stacking roadmap), SatChek (future value of today's expenses), BTC Loan Calc (sell vs. borrow), Sovereign Scorecard (self-custody quiz), SatConvert (sats/BTC/fiat), Satoshi Machine (inflation vs. Bitcoin), Halvening (halving countdown), and StackSim (DCA supply modeling). Created by @aastack.",
       },
-      {
-        title: "Learn Me A Bitcoin — How Bitcoin Works",
-        url: "https://learnmeabitcoin.com/",
-        description: "Greg Walker's free, illustrated technical guide to how Bitcoin actually works — keys, transactions, blocks, mining, and script, explained step by step with diagrams and live tools. The place to go when you want to understand what is happening under the hood.",
-      },
     ],
   },
   {
@@ -856,6 +851,35 @@ export const sections = [
         thumbnail: "/assets/images/54550acb8_generated_image.png",
         thumbnailDark: "/assets/images/191e46903_generated_image.png",
         description: "A green energy and Bitcoin mining company in Alberta, Canada — developing 5–100 MW facilities on 140+ acres near Calgary, with 10 additional sites totaling 1,100 MW planned in BC. Combines carbon capture, data center infrastructure, and BTC treasury holdings with Indigenous community partnerships.",
+      },
+    ],
+  },
+  {
+    title: "Built by Bitclank Bill",
+    subtitle: "Apps by the maker of this guide.",
+    links: [
+      {
+        title: "Tee Sniper — Golf Tee Times",
+        url: "https://teesniper.app/",
+        thumbnail: "/assets/images/ext/teesniper-icon.png",
+        description: "Books your tee time the second the booking window opens. Works on Club Prophet courses.",
+      },
+      {
+        title: "My Go-To — Workers for a Day",
+        url: "https://mygoto.trade/",
+        thumbnail: "/assets/images/ext/mygoto-icon.png",
+        description: "Contractors find a worker for a day, and workers show the days they're open. A web app made for phones.",
+      },
+      {
+        title: "Home Tree — Learning World for Kids",
+        url: "https://hometree.app/",
+        thumbnail: "/assets/images/ext/hometree-icon.png",
+        description: "A great big tree by the creek, full of things to make, read and find out. Free, works offline, and nothing about your child leaves the device. Runs on the open-source engine made by the Ooga Booga Land contributors.",
+      },
+      {
+        title: "Nohoch — Club App",
+        thumbnail: "/assets/images/ext/nohoch-icon.png",
+        description: "The private app of an outdoor adventure club, for its families, coaches and crew. Members join through the club.",
       },
     ],
   },

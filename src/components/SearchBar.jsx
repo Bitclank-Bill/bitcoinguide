@@ -54,7 +54,7 @@ function buildIndex() {
       items.push({
         title: link.title,
         description: link.description || "",
-        url: link.url,
+        url: link.url || "",
         location: `/resources#${slugify(link.title)}`,
         category: "Resources",
         icon: null,

@@ -876,6 +876,12 @@ export const sections = [
         description: "Contractors find a worker for a day, and workers show the days they're open. A web app made for phones.",
       },
       {
+        title: "Home Tree — Learning World for Kids",
+        url: "https://hometree.app/",
+        thumbnail: "/assets/images/ext/hometree-icon.png",
+        description: "A great big tree by the creek, full of things to make, read and find out. Free, works offline, and nothing about your child leaves the device. Runs on the open-source engine made by the Ooga Booga Land contributors.",
+      },
+      {
         title: "Nohoch — Club App",
         thumbnail: "/assets/images/ext/nohoch-icon.png",
         description: "The private app of an outdoor adventure club, for its families, coaches and crew. Members join through the club.",

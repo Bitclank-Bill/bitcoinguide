@@ -87,6 +87,15 @@ export const essays = [
     url: "/guides/Conclusion.pdf",
     description: "The synthesis of all preceding texts — bringing together economics, philosophy, and technology into a unified understanding of Bitcoin's transformative potential.",
   },
+  {
+    title: "Project HODL Mary",
+    icon: "/assets/images/09f1d867a_Untitleddesign3.png",
+    accent: "#F7931A",
+    url: "https://x.com/bitclankbill/status/2073164359233151047",
+    externalOnly: true,
+    externalLabel: "Read it on X",
+    description: "Fiat money is Astrophage, Bitcoin is Taumoeba. Where money came from, how fiat quietly takes from savers, and why the error is assuming you know what money is. A 7-minute read.",
+  },
 ];
 
 export const saifedeanItems = [

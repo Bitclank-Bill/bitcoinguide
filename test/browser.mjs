@@ -27,8 +27,8 @@ const PAGES = [
 ];
 
 /**
- * What doesn't count as the site's own error: the videos and reading PDFs are in R2 only after
- * scripts/media-to-r2.mjs, so here /media/ answers 404; and outside sites (YouTube, X, fonts) may be slow or refuse
+ * What doesn't count as the site's own error: the videos and reading PDFs are only in the live site's
+ * R2 bucket, so here /media/ answers 404; and outside sites (YouTube, X, fonts) may be slow or refuse
  * a headless browser. Everything else fails the run.
  */
 const forgiven = (text, url = "") => /\/media\/(videos|files)\//.test(url) || (url && !url.startsWith(ORIGIN));

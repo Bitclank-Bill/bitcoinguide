@@ -1,37 +1,8 @@
 import React, { useState, useRef } from "react";
-import { Image } from "@/components/ui/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { VideoEssaysIcon } from "@/components/icons/sections";
-
-import { SLIDES as moneySlides } from "@/components/video/MoneySlides";
-import { SLIDES as gameTheorySlides } from "@/components/video/GameTheorySlides";
-import { SLIDES as greshamsLawSlides } from "@/components/video/GreshamsLawSlides";
-import { SLIDES as lowTimePreferenceSlides } from "@/components/video/LowTimePreferenceSlides";
-import { SLIDES as innovationsSlides } from "@/components/video/InnovationsSlides";
-import { SLIDES as valueSlides } from "@/components/video/ValueSlides";
-import { SLIDES as liminalStateSlides } from "@/components/video/LiminalStateSlides";
-import { SLIDES as cognitiveDissonanceSlides } from "@/components/video/CognitiveDissonanceSlides";
-import { SLIDES as monetaryAbuseSlides } from "@/components/video/MonetaryAbuseSlides";
-import { SLIDES as humanNatureSlides } from "@/components/video/HumanNatureSlides";
-import { SLIDES as intuitionSlides } from "@/components/video/IntuitionSlides";
-import { SLIDES as conclusionSlides } from "@/components/video/ConclusionSlides";
-
-const ICON_BASE = "/assets/images";
-
-const SECTIONS = [
-  { name: "Evolution of Money", accent: "#F97316", icon: `${ICON_BASE}/efe742dd7_Moneys.png`, description: "A simple guide — from stones to Satoshi.", slides: moneySlides },
-  { name: "Game Theory", accent: "#FF2D95", icon: `${ICON_BASE}/f66b036e3_Gametheory.png`, description: "How rational incentives keep Bitcoin honest.", slides: gameTheorySlides },
-  { name: "Gresham's Law", accent: "#9CA3AF", icon: `${ICON_BASE}/16766f4bd_Greshamslaw.png`, description: "Why bad money drives out good — and how Bitcoin flips the script.", slides: greshamsLawSlides },
-  { name: "Low-Time Preference", accent: "#FACC15", icon: `${ICON_BASE}/79ac2fd82_Lowtimepreferene.png`, description: "How Bitcoin rewards patience and long-term thinking.", slides: lowTimePreferenceSlides },
-  { name: "Innovations", accent: "#14B8A6", icon: `${ICON_BASE}/a9b5387db_Innovations.png`, description: "How sound money sparks creation and fiat flattens it.", slides: innovationsSlides },
-  { name: "Value", accent: "#FF6FB5", icon: `${ICON_BASE}/89b0043aa_value.png`, description: "How Bitcoin turns energy into incorruptible proof.", slides: valueSlides },
-  { name: "Liminal State", accent: "#10B981", icon: `${ICON_BASE}/1c090c010_Liminalstate.png`, description: "How fiat traps the mind between reality and illusion.", slides: liminalStateSlides },
-  { name: "Cognitive Dissonance", accent: "#9F1239", icon: `${ICON_BASE}/90ad8dd2b_cognitivedissonance.png`, description: "The mental discomfort that keeps the fiat illusion alive.", slides: cognitiveDissonanceSlides },
-  { name: "Monetary Abuse", accent: "#CC5500", icon: `${ICON_BASE}/36dbbfe62_monetaryabuse.png`, description: "How fiat mirrors the tactics of an abuser.", slides: monetaryAbuseSlides },
-  { name: "Human Nature", accent: "#34D399", icon: `${ICON_BASE}/b1e0599c1_humannature.png`, description: "How Bitcoin turns selfishness into security.", slides: humanNatureSlides },
-  { name: "Intuition", accent: "#0891B2", icon: `${ICON_BASE}/da2e0827a_intuition.png`, description: "Recognizing the fiat illusion for what it is.", slides: intuitionSlides },
-  { name: "Conclusion", accent: "#000000", icon: `${ICON_BASE}/dda3bc4e7_conclusion.png`, description: "The principles that anchor civilization back to something incorruptible.", slides: conclusionSlides },
-];
+import EssaySlide from "@/components/video/EssaySlide";
+import ESSAYS from "@/content/essays.json";
 
 export default function SlideshowGallery({ reels = [] }) {
   const [active, setActive] = useState(0);
@@ -39,9 +10,8 @@ export default function SlideshowGallery({ reels = [] }) {
   const [mode, setMode] = useState("slideshow");
   // Reels whose file didn't load (not in R2 yet): the Reel tab shows a placeholder for them, not a broken player.
   const [missing, setMissing] = useState({});
-  const sections = SECTIONS.map((s, i) => ({ ...s, reel: reels[i] }));
+  const sections = ESSAYS.map((s, i) => ({ ...s, icon: `/assets/images/cubes/${s.slug}.webp`, reel: reels[i] }));
   const section = sections[active];
-  const slide = section.slides[index];
   const reel = section.reel;
 
   const selectSection = (i) => {
@@ -53,13 +23,10 @@ export default function SlideshowGallery({ reels = [] }) {
     setIndex(0);
   };
   const total = section.slides.length;
-  const [hideArrows, setHideArrows] = useState(false);
-  const hideTimer = useRef(null);
-  const go = (dir) => {
-    setIndex((i) => (i + dir + total) % total);
-    setHideArrows(true);
-    if (hideTimer.current) clearTimeout(hideTimer.current);
-    hideTimer.current = setTimeout(() => setHideArrows(false), 700);
+  const go = (dir) => setIndex((i) => Math.min(total - 1, Math.max(0, i + dir)));
+  const onKeyDown = (e) => {
+    if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft") go(-1);
   };
 
   const touchX = useRef(null);
@@ -136,7 +103,7 @@ export default function SlideshowGallery({ reels = [] }) {
               onClick={() => setMode(m)}
               className={`px-4 py-1.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase border transition-colors duration-200 ${
                 mode === m
-                  ? "border-transparent text-white"
+                  ? "border-transparent text-[#07110B] font-semibold"
                   : "border-border text-lead hover:text-ink"
               }`}
               style={mode === m ? { backgroundColor: section.accent } : undefined}
@@ -147,83 +114,58 @@ export default function SlideshowGallery({ reels = [] }) {
         </div>
 
         {mode === "slideshow" ? (
-          <div className="md:grid md:grid-cols-[210px_1fr] md:gap-8">
+          <div className="lg:grid lg:grid-cols-[210px_1fr] lg:gap-8">
             {/* Chapters */}
-            <div className="md:pr-2 mb-4 md:mb-0">
-              <p className="hidden md:block font-mono text-[10px] tracking-[0.15em] uppercase text-lead/60 mb-3">
-                Chapters
-              </p>
-              <div className="flex md:flex-col gap-2 overflow-x-auto md:overflow-x-hidden md:overflow-y-auto md:max-h-[70vh] pb-2 md:pb-0 -mx-1 px-1">
-                {section.slides.map((s, i) => {
-                  const isActive = i === index;
-                  return (
+            <div className="hidden lg:block">
+              <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead mb-3">Chapters</p>
+              <ol className="flex flex-col gap-1.5">
+                {section.slides.map((s, i) => (
+                  <li key={i}>
                     <button
-                      key={i}
                       onClick={() => setIndex(i)}
-                      className={`shrink-0 md:shrink text-left px-3 py-2 rounded-lg border transition-colors duration-200 whitespace-nowrap md:whitespace-normal ${
-                        isActive
-                          ? "border-transparent text-white"
-                          : "border-border text-lead hover:text-ink hover:bg-secondary/60"
+                      aria-current={i === index ? "step" : undefined}
+                      className={`w-full flex gap-2.5 text-left px-3 py-2 border-l-2 text-sm leading-snug transition-colors duration-200 ${
+                        i === index ? "bg-secondary/60 text-ink font-medium" : "border-border text-lead hover:text-ink"
                       }`}
-                      style={isActive ? { backgroundColor: section.accent } : undefined}
+                      style={i === index ? { borderColor: section.accent } : undefined}
                     >
-                      <span className="font-mono text-[10px] tracking-[0.15em] uppercase opacity-70 mr-2">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-heading text-sm md:text-base">
-                        {s.title.replace(/^\d+\.\s*/, "")}
-                      </span>
+                      <span className="font-mono text-[11px] leading-[1.6] opacity-70">{String(i).padStart(2, "0")}</span>
+                      {s.title || s.heading}
                     </button>
-                  );
-                })}
-              </div>
+                  </li>
+                ))}
+              </ol>
             </div>
 
             {/* Slide */}
-            <div className="max-w-[300px] md:max-w-none mx-auto md:mx-0 w-full">
-              <div className="flex items-center justify-between mb-2 px-1">
-                <p
-                  className="font-mono text-[10px] tracking-[0.15em] uppercase"
-                  style={{ color: section.accent }}
-                >
-                  {index + 1} / {section.slides.length}
-                </p>
-                <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead/50">
-                  swipe or click for next image
-                </p>
+            <div
+              className="es touch-pan-y"
+              style={{ "--acc": section.accent }}
+              role="group"
+              aria-roledescription="slideshow"
+              aria-label={`${section.name} slides`}
+              tabIndex={0}
+              onKeyDown={onKeyDown}
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
+            >
+              <div className="es-bar">
+                <i /><i /><i />
+                <span>~/essays/<b>{section.slug}</b></span>
+                <span aria-live="polite">{index + 1}/{total}</span>
               </div>
-              <div className="flex items-center gap-2 md:gap-3">
-                <button
-                  onClick={() => go(-1)}
-                  aria-label="Previous slide"
-                  className="hidden md:flex shrink-0 items-center justify-center h-9 w-9 rounded-full text-white hover:brightness-110 transition-colors duration-200"
-                  style={{ backgroundColor: section.accent }}
-                >
-                  <ChevronLeft size={20} className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]" />
+              <EssaySlide essay={section} index={index} onWatch={() => setMode("reel")} />
+              <div className="es-foot">
+                <button onClick={() => go(-1)} disabled={index === 0} aria-label="Previous slide" className="disabled:opacity-30">
+                  <ChevronLeft size={20} />
                 </button>
-                <div
-                  className="group relative flex-1 md:flex-none md:w-fit rounded-2xl overflow-hidden border border-border bg-[#121212] touch-pan-y cursor-pointer select-none"
-                  onTouchStart={onTouchStart}
-                  onTouchEnd={onTouchEnd}
-                  onClick={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    go(e.clientX - rect.left < rect.width / 2 ? -1 : 1);
-                  }}
-                >
-                  <Image
-                    src={slide.image}
-                    alt={`${slide.title} — ${slide.subtitle}`}
-                    className="w-full md:w-auto md:h-[70vh] aspect-[9/16]"
-                    fittingType="fit"
-                  />
+                <div className="es-prog">
+                  {section.slides.map((s, i) => (
+                    <button key={i} onClick={() => setIndex(i)} data-on={i <= index ? "" : undefined} aria-label={`Slide ${i + 1}: ${s.title || s.heading}`} />
+                  ))}
                 </div>
-                <button
-                  onClick={() => go(1)}
-                  aria-label="Next slide"
-                  className="hidden md:flex shrink-0 items-center justify-center h-9 w-9 rounded-full text-white hover:brightness-110 transition-colors duration-200"
-                  style={{ backgroundColor: section.accent }}
-                >
-                  <ChevronRight size={20} className="drop-shadow-[0_1px_1px_rgba(0,0,0,0.6)]" />
+                <button onClick={() => go(1)} disabled={index === total - 1} aria-label="Next slide" className="disabled:opacity-30">
+                  <ChevronRight size={20} />
                 </button>
               </div>
             </div>

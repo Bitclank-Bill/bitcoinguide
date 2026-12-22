@@ -1,0 +1,1014 @@
+[
+ {
+  "slug": "money",
+  "name": "Evolution of Money",
+  "description": "A simple guide — from stones to Satoshi.",
+  "accent": "#F97316",
+  "essay": "/guides/Understanding_Money.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Understanding Money: A Simple Guide",
+    "sub": "From Stones to Satoshi",
+    "hook": "Prices aren’t rising — <m>your money is losing value.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "RAI STONES",
+    "heading": "The Stone Money of Yap",
+    "body": "Large limestone discs used on Yap Island, valued for difficulty of transport and symbolic ownership — <m>some of the earliest “hard money.”</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "SEASHELL MONEY",
+    "heading": "The Cowries",
+    "body": "Cowrie shells served as early currency across multiple continents — <m>durable, transportable, visually distinct,</m> and standardized trade."
+   },
+   {
+    "type": "text",
+    "eyebrow": "COINAGE",
+    "heading": "The Evolution of Money",
+    "body": "Standardized metal coins (gold, silver, etc.) introduced in Lydia (~600 BCE), allowing <m>reliable trade and storing wealth.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "SILVER AND GOLD",
+    "heading": "Money Systems",
+    "body": "Precious-metal systems gave stability and trust, linking money to finite resources, but were <m>eventually replaced by fiat</m> due to economic-growth limits."
+   },
+   {
+    "type": "text",
+    "eyebrow": "FIAT MONEY",
+    "heading": "Trust-Based Currency",
+    "body": "Value comes from government trust, not intrinsic worth. Offers flexibility but <m>invites inflation and manipulation.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "BITCOIN",
+    "heading": "Digital Decentralized Money",
+    "body": "Fixed 21 million supply, transparent blockchain, decentralized and deflationary — <m>protection against inflation and control.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "REALITY",
+    "heading": "Money grows in value, not volume.",
+    "lines": [
+     "Prices aren’t rising — your money is losing value.",
+     "Fiat currency quietly devalues <m>your time and labor.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Ready to learn more?",
+    "line": "Fair Money. No Middleman. Bitcoin."
+   }
+  ]
+ },
+ {
+  "slug": "game-theory",
+  "name": "Game Theory",
+  "description": "How rational incentives keep Bitcoin honest.",
+  "accent": "#FF2D95",
+  "essay": "/guides/GameTheory.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Game Theory and Bitcoin",
+    "sub": "A Strategic Framework for Decentralized Incentives",
+    "hook": "The system does not require trust, virtue, or oversight. — only that participants pursue their own economic interests."
+   },
+   {
+    "type": "text",
+    "eyebrow": "INTRODUCTION",
+    "heading": "What is game theory?",
+    "body": "Game theory studies how rational players make decisions in systems where <m>each outcome depends on others’ actions.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "BITCOIN AS A GAME",
+    "heading": "Bitcoin = incentive alignment",
+    "body": "The system rewards honest participation and punishes malicious behavior — <m>making honesty the winning move.</m>"
+   },
+   {
+    "type": "rows",
+    "eyebrow": "MINING & NASH EQUILIBRIUM",
+    "heading": "Why miners stay honest",
+    "rows": [
+     {
+      "icon": "yes",
+      "k": "Honest mining",
+      "v": "Earn rewards, keep network stable."
+     },
+     {
+      "icon": "no",
+      "k": "Selfish mining / 51% attack",
+      "v": "High cost, low reward, risk of losing it all."
+     }
+    ],
+    "foot": "<m>Cheating is self-defeating.</m>"
+   },
+   {
+    "type": "rows",
+    "eyebrow": "PRISONER’S DILEMMA",
+    "heading": "Why cooperation wins",
+    "lead": "When miners and nodes validate honestly:",
+    "rows": [
+     {
+      "icon": "yes",
+      "k": "Both win",
+      "v": "Network secure."
+     },
+     {
+      "icon": "no",
+      "k": "Cheat",
+      "v": "Network collapses."
+     }
+    ],
+    "foot": "Rational actors prioritize <m>long-term profit over short-term greed.</m>"
+   },
+   {
+    "type": "rows",
+    "eyebrow": "FORKING & COORDINATION",
+    "heading": "When the network splits",
+    "rows": [
+     {
+      "icon": "dot",
+      "k": "Hard forks",
+      "v": "Compete for survival (e.g., Bitcoin Cash)."
+     },
+     {
+      "icon": "dot",
+      "k": "Soft forks",
+      "v": "Align incentives via backward compatibility (e.g., SegWit)."
+     }
+    ],
+    "foot": "<m>Consensus through coordination, not coercion.</m>"
+   },
+   {
+    "type": "rows",
+    "eyebrow": "HODLING AS STRATEGY",
+    "heading": "The Stag Hunt of Bitcoin holders",
+    "rows": [
+     {
+      "icon": "up",
+      "k": "If most HODL",
+      "v": "Scarcity increases and value rises."
+     },
+     {
+      "icon": "down",
+      "k": "If many panic sell",
+      "v": "Value drops."
+     }
+    ],
+    "foot": "Strategic patience aligns incentives for <m>collective long-term gain.</m>"
+   },
+   {
+    "type": "quote",
+    "eyebrow": "CONCLUSION",
+    "heading": "Game theory = Bitcoin’s immune system",
+    "quote": "In Bitcoin, rational behavior builds trust — <m>without ever requiring it.</m>"
+   },
+   {
+    "type": "end",
+    "heading": "Play the rational game",
+    "line": "Understand incentives → Understand Bitcoin."
+   }
+  ]
+ },
+ {
+  "slug": "greshams-law",
+  "name": "Gresham's Law",
+  "description": "Why bad money drives out good — and how Bitcoin flips the script.",
+  "accent": "#C3CAD4",
+  "essay": "/guides/GreshamsLaw.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Gresham’s Law",
+    "sub": "Why Bad Money Drives Out Good",
+    "hook": "Hold the good money. <m>Spend the bad.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "THE CORE PRINCIPLE",
+    "heading": "What Is Gresham’s Law?",
+    "body": "Gresham’s Law states that <m>bad money drives out good money</m> when both circulate at the same value."
+   },
+   {
+    "type": "rows",
+    "eyebrow": "THE TWO KINDS OF MONEY",
+    "heading": "Bad Money vs. Good Money",
+    "rows": [
+     {
+      "icon": "no",
+      "k": "Bad Money",
+      "v": "Inflated or overissued currency. Loses purchasing power over time. Example: Fiat currencies (USD, EUR, MXN)."
+     },
+     {
+      "icon": "yes",
+      "k": "Good Money",
+      "v": "Scarce and hard to produce. Holds value long-term. Example: Bitcoin, Gold, Silver."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "HOW IT PLAYS OUT",
+    "heading": "People act rationally:",
+    "lines": [
+     "Spend the bad money (fiat).",
+     "<m>Hoard the good money (Bitcoin).</m>"
+    ]
+   },
+   {
+    "type": "rows",
+    "eyebrow": "FIAT VS. BITCOIN",
+    "heading": "Sound money doesn’t need permission.",
+    "rows": [
+     {
+      "icon": "no",
+      "k": "Fiat (Bad Money)",
+      "v": "Infinite supply. Inflation-prone. Controlled by central banks."
+     },
+     {
+      "icon": "yes",
+      "k": "Bitcoin (Good Money)",
+      "v": "Fixed at 21 million. Deflationary design. Decentralized, incorruptible."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "GOOD MONEY LEAVES THE SYSTEM",
+    "heading": "Gresham’s Law in Action",
+    "lines": [
+     "When Bitcoin and fiat coexist, people spend fiat and save Bitcoin — a reversal of monetary decay.",
+     "Over time, good money leaves the system — <m>but Bitcoin changes the game.</m>"
+    ]
+   },
+   {
+    "type": "rows",
+    "eyebrow": "GRESHAM’S LAW",
+    "heading": "Implications for the Economy",
+    "rows": [
+     {
+      "icon": "dot",
+      "k": "Shift to Bitcoin",
+      "v": "Store of value and hedge against inflation."
+     },
+     {
+      "icon": "dot",
+      "k": "Pressure on Fiat Systems",
+      "v": "Trust erosion accelerates."
+     },
+     {
+      "icon": "dot",
+      "k": "Rise of Bitcoin Economies",
+      "v": "Especially in countries with failing currencies."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "GOOD MONEY ESCAPES",
+    "heading": "Rethinking Gresham’s Law",
+    "body": "In the fiat-Bitcoin world, good money isn’t driven out — <m>it escapes.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "THE FOUNDATION OF FREEDOM",
+    "heading": "Good Money Always Wins",
+    "lines": [
+     "Understand the incentives — that’s the foundation of freedom.",
+     "Bitcoin reverses Gresham’s Law by existing outside state control and within free-market valuation.",
+     "Instead of bad money driving out good, <m>the market now allows good money to escape and eventually dominate.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Find More Resources Here:"
+   }
+  ]
+ },
+ {
+  "slug": "low-time-preference",
+  "name": "Low-Time Preference",
+  "description": "How Bitcoin rewards patience and long-term thinking.",
+  "accent": "#FACC15",
+  "essay": "/guides/LowTimePreference.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Low-Time Preference",
+    "sub": "The Foundation of Civilization",
+    "hook": "Those who plant seeds for trees they’ll never sit under <m>are the architects of civilization</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "DELAYING GRATIFICATION FOR THE FUTURE",
+    "heading": "What is low-time preference?",
+    "lines": [
+     "It’s the ability to delay immediate gratification for long-term reward — <m>to save, plan, and build for the future.</m>",
+     "It’s the opposite of fiat culture — consumption, credit, and short-term dopamine."
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "LONG-TERM THINKING BUILDS CIVILIZATIONS",
+    "heading": "Why It Matters",
+    "lines": [
+     "Every great civilization was built on long-term thinking.",
+     "When time preference rises, societies decay — <m>morality, trust, and innovation collapse alongside the currency.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "PATIENCE",
+    "heading": "Bitcoin and Low-Time Preference",
+    "lines": [
+     "Bitcoin restores this principle.",
+     "A fixed supply means your time and effort can’t be stolen through inflation.",
+     "It rewards patience, savings, and discipline — <m>the core traits of a healthy civilization.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "A CULTURE OBSESSED WITH THE NOW",
+    "heading": "Fiat and High-Time Preference",
+    "lines": [
+     "Fiat money breeds consumerism, debt, and dependency.",
+     "When money loses value, people stop saving — and start surviving.",
+     "The result? <m>A culture obsessed with the now, bankrupt of the future.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "WHAT WILL YOU BUILD WITH YOUR TIME?",
+    "heading": "Choose the Future",
+    "lines": [
+     "Bitcoin realigns incentives with time itself.",
+     "It gives you back your tomorrow.",
+     "<m>What will you build with your time when it finally belongs to you?</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Want to learn more about LTP?"
+   }
+  ]
+ },
+ {
+  "slug": "innovations",
+  "name": "Innovations",
+  "description": "How sound money sparks creation and fiat flattens it.",
+  "accent": "#2DD4BF",
+  "essay": "/guides/Innovations.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Innovations: Zero to One",
+    "sub": "The Leap of Creation",
+    "hook": "When money is sound, ideas explode. <m>When money is fake, innovation flatlines.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "THE LEAP OF CREATION",
+    "heading": "Zero to One",
+    "lines": [
+     "True innovation isn’t iteration — it’s ignition.",
+     "“Zero to one” is the spark that births entire industries.",
+     "It’s the combustion engine, not a better carriage.",
+     "<m>The light bulb, not a brighter candle.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "BUILT FOR PERMANENCE",
+    "heading": "The Gold Standard Era",
+    "lines": [
+     "People built for permanence — not subsidies.",
+     "19th-century visionaries created the modern world: plumbing, electricity, engines, telegraphs, medicine.",
+     "<m>All born from honest capital and fearless curiosity.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "WHEN GOVERNMENTS SEIZED MONEY",
+    "heading": "The Fiat Plateau",
+    "lines": [
+     "When governments seized money, they seized creativity.",
+     "Innovation became committee-driven. “Research” replaced invention.",
+     "We scaled what already existed — <m>but stopped dreaming beyond it.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "CATHEDRALS VS. CUBICLES",
+    "heading": "Art Reflects the Age",
+    "lines": [
+     "Sound money inspired cathedrals.",
+     "Fiat money inspired cubicles.",
+     "Once, artists competed with God.",
+     "<m>Now, they compete for grants.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "INNOVATION WITHOUT PERMISSION",
+    "heading": "Bitcoin — The New Frontier",
+    "lines": [
+     "Bitcoin frees innovation from permission.",
+     "No boardroom, no bailout, no bureaucracy.",
+     "It’s a return to skin-in-the-game creation — <m>a new age where builders outnumber influencers.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "FROM ZERO TO ONE AGAIN",
+    "heading": "Innovation doesn’t need permission.",
+    "lines": [
+     "<m>It needs sound money.</m>",
+     "Bitcoin is how humanity goes from zero to one again."
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "The door to freedom is in your mind"
+   }
+  ]
+ },
+ {
+  "slug": "value",
+  "name": "Value",
+  "description": "How Bitcoin turns energy into incorruptible proof.",
+  "accent": "#FF6FB5",
+  "essay": "/guides/Value.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Energy Is the Foundation of Sound Money",
+    "sub": "Bitcoin Turns Energy Into Truth",
+    "hook": "Energy isn’t waste — <m>it’s proof.</m> Bitcoin converts electricity into incorruptibility."
+   },
+   {
+    "type": "text",
+    "eyebrow": "EFFORT EQUALS VALUE",
+    "heading": "Why It Matters",
+    "lines": [
+     "Every form of honest money has been hard to create.",
+     "Gold took mining.",
+     "Bitcoin takes energy.",
+     "<m>Effort equals value. That’s why it lasts.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "PROOF-OF-WORK",
+    "heading": "Security Through Energy",
+    "lines": [
+     "Proof-of-Work makes Bitcoin unforgeable.",
+     "It costs real energy to produce — <m>making it impossible to counterfeit, inflate, or corrupt.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "BELIEF VS. VERIFICATION",
+    "heading": "Energy as Proof of Value",
+    "lines": [
+     "Fiat can be printed.",
+     "Bitcoin must be earned.",
+     "<m>That’s the difference between belief and verification.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "GREED TURNED INTO EFFICIENCY",
+    "heading": "Mining Sparks Innovation",
+    "lines": [
+     "Miners chase efficiency — not waste.",
+     "Their competition drives renewable energy breakthroughs and lowers global power costs.",
+     "<m>Bitcoin turns human greed into energy innovation.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "FROM SECURITY TO UTILITY",
+    "heading": "Nothing Wasted",
+    "lines": [
+     "Bitcoin heat warms homes, pools, and greenhouses.",
+     "The byproduct of security becomes utility.",
+     "<m>Proof-of-work is proof of creativity.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "BIG DIGITAL ENERGY",
+    "heading": "Bitcoin is not consuming energy – it’s converting it.",
+    "lines": [
+     "From power to security.",
+     "From heat to innovation.",
+     "<m>From waste to value.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Proof of Work, Proof of Freedom"
+   }
+  ]
+ },
+ {
+  "slug": "liminal-state",
+  "name": "Liminal State",
+  "description": "How fiat traps the mind between reality and illusion.",
+  "accent": "#19E59A",
+  "essay": "/guides/LiminalState.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "The Liminal State",
+    "sub": "Fiat’s Psychological Prison",
+    "hook": "We live between two worlds — <m>the real and the artificial.</m> This is what fiat has done to the human mind."
+   },
+   {
+    "type": "text",
+    "eyebrow": "A WAITING ROOM BETWEEN TRUTH AND ILLUSION",
+    "heading": "The Threshold",
+    "lines": [
+     "A liminal state is a transition — not here, not there — a waiting room between truth and illusion.",
+     "<m>Fiat keeps us trapped inside it.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "WHEN NATURE BECOMES NUMBERS",
+    "heading": "Artificial Value Systems",
+    "lines": [
+     "We’ve replaced nature with numbers.",
+     "A tree is no longer a tree — it’s “real estate.”",
+     "Clean air is a “market externality.”",
+     "<m>Everything real becomes an abstraction.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "THE FOUNDATION IS IMAGINARY",
+    "heading": "Ephemeral Security",
+    "lines": [
+     "Our faith in fiat depends on trust — trust in banks, governments, and markets.",
+     "Yet deep down, everyone feels it: <m>the foundation is imaginary.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "PERCEPTION VS. REALITY",
+    "heading": "Cognitive Dissonance",
+    "lines": [
+     "Humans evolved to survive in reality — not in spreadsheets.",
+     "We chase digits on screens <m>while our instincts starve for meaning.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "A DREAM THAT’S COLLAPSING",
+    "heading": "The Descent into Madness",
+    "lines": [
+     "Fiat rewards illusion and punishes truth.",
+     "It replaces sanity with productivity, peace with performance.",
+     "<m>We work to survive inside a dream that’s collapsing.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "PROOF REPLACES PROMISES",
+    "heading": "Bitcoin Ends the Liminal State",
+    "lines": [
+     "It restores the bridge between energy, value, and reality.",
+     "Proof replaces promises.",
+     "<m>Truth replaces trust.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Exit the Simulation",
+    "line": "The way out is within."
+   }
+  ]
+ },
+ {
+  "slug": "cognitive-dissonance",
+  "name": "Cognitive Dissonance",
+  "description": "The mental discomfort that keeps the fiat illusion alive.",
+  "accent": "#F4477E",
+  "essay": "/guides/CognitiveDissonance.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Cognitive Dissonance",
+    "sub": "The Enemy Within",
+    "hook": "We hate being wrong <m>more than we love being free.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "WHEN REALITY COLLIDES WITH BELIEF",
+    "heading": "Definition:",
+    "lines": [
+     "Cognitive dissonance is the mental discomfort that arises when reality collides with belief.",
+     "When our actions or beliefs contradict each other, our mind scrambles to justify the inconsistency.",
+     "It’s not stupidity — <m>it’s a defense mechanism against truth.</m>"
+    ]
+   },
+   {
+    "type": "rows",
+    "eyebrow": "COGNITIVE DISSONANCE",
+    "heading": "Everyday Examples",
+    "rows": [
+     {
+      "icon": "dot",
+      "k": "Preaching health",
+      "v": "while living off processed food."
+     },
+     {
+      "icon": "dot",
+      "k": "Calling for peace",
+      "v": "but cheering for war."
+     },
+     {
+      "icon": "dot",
+      "k": "Trusting the government",
+      "v": "that’s stealing your time through inflation."
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "HOW RATIONALIZATION KEEPS THE LIE BREATHING",
+    "heading": "Why It Matters",
+    "lines": [
+     "Cognitive dissonance keeps the system alive.",
+     "If the population admits the money is fake, the illusion collapses. So instead — we rationalize.",
+     "“It’s just how the economy works.” “Everyone does it.” “Bitcoin’s too volatile.”",
+     "<m>Each justification keeps the lie breathing.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "SEEK DISCOMFORT",
+    "heading": "The Cure",
+    "lines": [
+     "Awareness is the antidote.",
+     "When your thoughts and beliefs align with truth, the tension dissolves.",
+     "That’s sovereignty — mental, moral, and monetary.",
+     "<m>Freedom begins when discomfort outweighs delusion.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "THAT’S WHERE FREEDOM STARTS",
+    "heading": "Face the Enemy Within.",
+    "lines": [
+     "If your mind resists a truth — it’s probably the one you need most.",
+     "Don’t flee the discomfort. Follow it.",
+     "<m>That’s where freedom starts.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Discomfort Is the Doorway."
+   }
+  ]
+ },
+ {
+  "slug": "monetary-abuse",
+  "name": "Monetary Abuse",
+  "description": "How fiat mirrors the tactics of an abuser.",
+  "accent": "#FF7A1A",
+  "essay": "/guides/MonetaryAbuse.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Monetary Abuse",
+    "sub": "Both fiat currency and abusers thrive on perception, not truth.",
+    "hook": "Different system. <m>Same manipulation.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "DEPENDENCE SOLD AS SAFETY",
+    "heading": "Perception Over Truth",
+    "lines": [
+     "“You only believe it’s real because they told you it is.”",
+     "Both fiat currency and abusers thrive on perception, not truth.",
+     "They survive by convincing you that <m>dependence equals safety.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "ARTIFICIAL SCARCITY MAINTAINS POWER",
+    "heading": "Scarcity as Control",
+    "lines": [
+     "“They take abundance and turn it into leverage.”",
+     "Central banks restrict the supply of money.",
+     "Narcissists restrict affection, attention, or approval.",
+     "<m>Both create artificial scarcity to maintain power.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "YOUR ENERGY FUNDS THEIR ILLUSION",
+    "heading": "Exploitation for Gain",
+    "lines": [
+     "Fiat systems inflate away your labor.",
+     "Narcissists drain your spirit for validation.",
+     "<m>Both leave you exhausted — but compliant.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "EXPLOITATION REDEFINED AS CARE",
+    "heading": "Gaslighting and Misdirection",
+    "lines": [
+     "“It’s not theft. It’s policy.”",
+     "Manipulators twist truth to maintain the lie.",
+     "They redefine exploitation as care, <m>and you thank them for it.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "UNSTABLE BY DESIGN, PREDICTABLE BY INTENTION",
+    "heading": "Cycles of Abuse",
+    "lines": [
+     "“Love-bombing. Inflation. Collapse. Repeat.”",
+     "The highs feel like hope — the lows keep you hooked.",
+     "<m>Unstable by design. Predictable by intention.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "THE LESS YOU QUESTION, THE MORE THEY OWN",
+    "heading": "Erosion of Autonomy",
+    "lines": [
+     "“Dependence is their favorite drug — yours.”",
+     "They promise safety while quietly stealing control.",
+     "<m>The less you question, the more they own.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "UNTIL THERE’S NOTHING LEFT BUT BELIEF",
+    "heading": "Infinite Growth at Your Expense",
+    "lines": [
+     "Their survival requires your depletion.",
+     "Both systems demand more — of your time, trust, and energy — <m>until there’s nothing left but belief.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Stop the Monetary Abuse."
+   }
+  ]
+ },
+ {
+  "slug": "human-nature",
+  "name": "Human Nature",
+  "description": "How Bitcoin turns selfishness into security.",
+  "accent": "#34D399",
+  "essay": "/guides/HumanNature.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Bitcoin & Human Nature",
+    "sub": "Designing fairness in a flawed world.",
+    "hook": "Don’t fix people. <m>Fix incentives.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "WORKING WITH HUMAN NATURE, NOT AGAINST IT",
+    "heading": "The Premise",
+    "lines": [
+     "Bitcoin doesn’t try to change human nature. It works with it.",
+     "Every system fails when it pretends humans are angels.",
+     "<m>Bitcoin succeeds because it assumes we aren’t.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "FIAT REWARDS PROXIMITY TO POWER",
+    "heading": "The Flawed System",
+    "lines": [
+     "Fiat doesn’t reward virtue — it rewards proximity to power.",
+     "Central banks weaponize selfishness against us through inflation, credit, and dependency.",
+     "<m>Bitcoin redirects that same instinct toward fairness and sustainability.</m>"
+    ]
+   },
+   {
+    "type": "rows",
+    "eyebrow": "SAME TRAIT, TWO OUTCOMES",
+    "heading": "The Reality of Selfishness",
+    "rows": [
+     {
+      "icon": "no",
+      "k": "In fiat",
+      "v": "selfishness fuels corruption."
+     },
+     {
+      "icon": "yes",
+      "k": "In Bitcoin",
+      "v": "selfishness fuels security."
+     }
+    ],
+    "lead": "Humans won’t stop being selfish. The question is — who does it serve?",
+    "foot": "The same trait — two outcomes. <m>Design matters.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "DON’T FIX PEOPLE — FIX INCENTIVES",
+    "heading": "The Design Shift",
+    "lines": [
+     "Don’t fix people. Fix incentives.",
+     "Bitcoin aligns human behavior with integrity through math, not morality.",
+     "<m>It doesn’t ask for belief — it just runs.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "ARCHITECTURE, NOT IDEOLOGY",
+    "heading": "Beyond Debate",
+    "lines": [
+     "Bitcoin isn’t ideology. It’s architecture.",
+     "It doesn’t demand faith, only understanding.",
+     "No central authority. No permission.",
+     "<m>Just a system that neutralizes harm rather than weaponizing it.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Design for What We Are.",
+    "line": "Build What We Need."
+   }
+  ]
+ },
+ {
+  "slug": "intuition",
+  "name": "Intuition",
+  "description": "Recognizing the fiat illusion for what it is.",
+  "accent": "#22C7EE",
+  "essay": "/guides/Intuition.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "Intuition",
+    "sub": "Seeing What’s Always Been There",
+    "hook": "You don’t have to fix the ship. <m>You can step into the lifeboat.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "INTUITION",
+    "heading": "The Premise",
+    "lines": [
+     "The truth about money isn’t complex.",
+     "It’s counterintuitive only because we were trained to ignore it.",
+     "Bitcoin feels difficult only because <m>the fiat system taught us to stop trusting our intuition.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "INFLATION ISN’T NATURAL — IT’S NORMALIZED",
+    "heading": "The Illusion of Normal",
+    "lines": [
+     "You were born into a leaky ship and told that bailing water was life.",
+     "Inflation isn’t natural — it’s normalized.",
+     "<m>The system taught you dependency, then convinced you it was freedom.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "STEP INTO THE LIFEBOAT",
+    "heading": "The Intuitive Realization",
+    "lines": [
+     "You don’t have to fix the ship. You can step into the lifeboat.",
+     "Bitcoin isn’t complicated — it’s clarity.",
+     "<m>It restores what’s been eroded: time, trust, and value.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "IT’S NOT INTELLIGENCE — IT’S INERTIA",
+    "heading": "Why People ‘Don’t Get It’",
+    "lines": [
+     "It’s not intelligence. It’s inertia.",
+     "Most reject Bitcoin not because it’s hard — but because <m>it demands they confront the lie they were born into.</m>"
+    ]
+   },
+   {
+    "type": "text",
+    "eyebrow": "SURVIVAL CAN BE SOVEREIGNTY",
+    "heading": "The Fiat Trap",
+    "lines": [
+     "The more you study fiat, the more you understand Bitcoin.",
+     "Fiat conditions you to think survival is struggle.",
+     "<m>Bitcoin reminds you survival can be sovereignty.</m>"
+    ]
+   },
+   {
+    "type": "end",
+    "heading": "Trust Your Intuition.",
+    "line": "Not Their Incentives."
+   }
+  ]
+ },
+ {
+  "slug": "conclusion",
+  "name": "Conclusion",
+  "description": "The principles that anchor civilization back to something incorruptible.",
+  "accent": "#FFB000",
+  "essay": "/guides/Conclusion.pdf",
+  "slides": [
+   {
+    "type": "cover",
+    "title": "The Conclusion",
+    "sub": "A New Monetary Paradigm",
+    "hook": "It’s not rebellion. <m>It’s repair.</m>"
+   },
+   {
+    "type": "text",
+    "eyebrow": "A NEW KIND OF MIRROR",
+    "heading": "The Shift",
+    "lines": [
+     "Bitcoin isn’t just a new kind of money. It’s a new kind of mirror.",
+     "It reflects the best and worst of human nature — greed, trust, creativity, fear — <m>and turns them into equilibrium.</m>"
+    ],
+    "cube": "game-theory"
+   },
+   {
+    "type": "text",
+    "eyebrow": "SOUND MONEY. LOW-TIME PREFERENCE. DEFLATION BY DESIGN.",
+    "heading": "The Core Principles",
+    "lines": [
+     "Scarcity teaches patience.",
+     "Durability teaches discipline.",
+     "Transparency teaches trust.",
+     "<m>Bitcoin’s structure encodes the virtues civilization forgot.</m>"
+    ],
+    "cube": "low-time-preference"
+   },
+   {
+    "type": "text",
+    "eyebrow": "BREAKING THE SPELL",
+    "heading": "Fiat’s Liminal State",
+    "lines": [
+     "The old system thrives on confusion.",
+     "Cognitive dissonance keeps people defending their captors.",
+     "Bitcoin breaks the spell — <m>it restores alignment between value, effort, and truth.</m>"
+    ],
+    "cube": "liminal-state"
+   },
+   {
+    "type": "text",
+    "eyebrow": "PROOF OF WORK IS CREATION THROUGH ORDER",
+    "heading": "Innovation & Energy",
+    "lines": [
+     "What they call waste, we call proof.",
+     "Proof of Work isn’t destruction — it’s creation through order.",
+     "Energy transformed into integrity.",
+     "<m>Computation as conscience.</m>"
+    ],
+    "cube": "innovations"
+   },
+   {
+    "type": "text",
+    "eyebrow": "THE QUIET REVOLUTION",
+    "heading": "Self-Sovereignty",
+    "lines": [
+     "Self-custody is the quiet revolution.",
+     "You don’t need permission to hold your value, verify truth, or transact freely.",
+     "<m>That’s not finance — that’s freedom.</m>"
+    ],
+    "cube": "monetary-abuse"
+   },
+   {
+    "type": "text",
+    "eyebrow": "MONEY TIED TO ENERGY IS MONEY TIED TO REALITY",
+    "heading": "Redefining Value",
+    "lines": [
+     "Money tied to energy is money tied to reality.",
+     "Bitcoin reconnects economics to physics, time, and effort — <m>anchoring civilization back to something incorruptible.</m>"
+    ],
+    "cube": "cognitive-dissonance"
+   },
+   {
+    "type": "text",
+    "eyebrow": "CHANGING INCENTIVES, NOT PEOPLE",
+    "heading": "The Human Element",
+    "lines": [
+     "Bitcoin doesn’t change people. It changes incentives.",
+     "By designing for human nature — not against it — it neutralizes corruption and <m>rewards integrity through math, not morality.</m>"
+    ],
+    "cube": "human-nature"
+   },
+   {
+    "type": "end",
+    "heading": "Freedom is responsibility",
+    "line": "Hold your keys. Hold your life."
+   }
+  ]
+ }
+]

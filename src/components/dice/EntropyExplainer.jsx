@@ -51,7 +51,7 @@ export default function EntropyExplainer() {
             className="relative rounded-md border border-border bg-card p-4 pt-5 overflow-hidden"
           >
             <span
-              className="absolute top-0 left-0 right-0 h-1"
+              className="x-strip absolute top-0 left-0 right-0 h-1"
               style={{ background: `linear-gradient(90deg, ${t.accent}, transparent)` }}
             />
             <t.Icon

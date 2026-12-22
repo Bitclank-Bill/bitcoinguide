@@ -9,7 +9,7 @@ export default function OogaArcadeEntry() {
         Built for the island · playable here
       </p>
       <h2 className="font-heading text-2xl text-ink leading-tight mb-2">FUD Patrol</h2>
-      <div className="w-12 h-px bg-[#B45309] mb-4" />
+      <div className="x-rule w-12 h-px bg-[#B45309] mb-4" />
 
       <div className="space-y-3 font-body text-base text-lead leading-relaxed mb-6">
         <p>

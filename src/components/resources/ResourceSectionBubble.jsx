@@ -14,9 +14,9 @@ export default function ResourceSectionBubble({ section, color, expanded, onTogg
 
   return (
     <div id={id} className="scroll-mt-44 md:scroll-mt-40">
-      <div className="group relative rounded-2xl bg-white dark:bg-card border border-black/5 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
+      <div className="group relative x-card rounded-2xl bg-white dark:bg-card border border-black/5 dark:border-white/5 shadow-sm hover:shadow-md transition-shadow duration-300 overflow-hidden">
         <span
-          className="absolute top-0 left-0 right-0 h-1"
+          className="x-strip absolute top-0 left-0 right-0 h-1"
           style={{ background: `linear-gradient(90deg, ${color}, transparent)` }}
         />
         <button
@@ -30,7 +30,7 @@ export default function ResourceSectionBubble({ section, color, expanded, onTogg
             style={{ background: color }}
           />
           <div className="flex-1 min-w-0">
-            <h3 className="font-heading text-xl text-ink leading-tight flex items-center gap-2">
+            <h3 className="x-card-title font-heading text-xl text-ink leading-tight flex items-center gap-2">
               {section.title}
             </h3>
             <p className="font-body text-sm text-lead leading-relaxed mt-1">

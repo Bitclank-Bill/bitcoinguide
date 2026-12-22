@@ -63,42 +63,42 @@ export default function Landing() {
   }, [setTheme]);
 
   return (
-    <div className="bg-parchment min-h-screen flex flex-col">
+    <div className="x-page x-landing bg-parchment min-h-screen flex flex-col">
       <button
         onClick={toggleTheme}
         aria-label="Toggle light or dark theme"
-        className="fixed top-9 right-5 z-50 flex items-center justify-center h-9 w-9 rounded-full border border-border bg-parchment/80 backdrop-blur-sm transition-colors duration-300 hover:text-ink"
+        className="x-themebtn fixed top-9 right-5 z-50 flex items-center justify-center h-9 w-9 rounded-full border border-border bg-parchment/80 backdrop-blur-sm transition-colors duration-300 hover:text-ink"
       >
         {theme === "dark" ? <Sun size={16} className="text-yellow-400" /> : <Moon size={16} className="text-teal-500" />}
       </button>
-      <section className="relative flex-1 flex items-center justify-center pt-16 pb-16 md:pt-24">
+      <section className="x-landing-main relative flex-1 flex items-center justify-center pt-16 pb-16 md:pt-24">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 w-full">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-center mb-12 md:mb-16 relative z-50"
+            className="x-hero text-center mb-12 md:mb-16 relative z-50"
           >
-            <h1 className="relative inline-flex items-center justify-center font-heading text-4xl md:text-6xl font-light text-ink leading-[0.95] tracking-tight">
+            <h1 className="x-hero-title relative inline-flex items-center justify-center font-heading text-4xl md:text-6xl font-light text-ink leading-[0.95] tracking-tight">
               <OrangeCubeLogo className="absolute right-full mr-3 h-11 w-11 md:h-14 md:w-14 shrink-0" />
               Bitcoin Guide
               <LabsHeaderBubble className="absolute left-full ml-3 top-1/2 -translate-y-1/2" />
             </h1>
-            <p className="font-heading text-base md:text-lg text-ink/70 italic max-w-lg mx-auto mt-4">
+            <p className="x-hero-sub font-heading text-base md:text-lg text-ink/70 italic max-w-lg mx-auto mt-4">
               A starting point for learning Bitcoin — choose a section below to begin.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+          <div className="x-tiles grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
             {choices.map((c, i) => {
               const isExternal = !!c.href;
               const isExpandable = !!c.expandable;
               const cardClassName =
-                "group relative flex flex-col h-full rounded-2xl bg-white dark:bg-card p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/5 transition-shadow duration-300 overflow-hidden";
+                "x-tile group relative flex flex-col h-full x-card rounded-2xl bg-white dark:bg-card p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/5 transition-shadow duration-300 overflow-hidden";
               const inner = (
                 <>
                   <span
-                    className="absolute top-0 left-0 right-0 h-1"
+                    className="x-strip absolute top-0 left-0 right-0 h-1"
                     style={{ background: c.gradient ? c.gradient : `linear-gradient(90deg, ${c.color}, transparent)` }}
                   />
                   {c.thumb ? (
@@ -112,14 +112,14 @@ export default function Landing() {
                       size: 26,
                       strokeWidth: 1.6,
                       style: { color: c.color },
-                      className: "mb-4 transition-transform duration-500 group-hover:scale-110",
+                      className: "x-tile-icon mb-4 transition-transform duration-500 group-hover:scale-110",
                     })
                   )}
-                  <h3 className="font-body font-semibold text-ink text-lg mb-1 flex items-center gap-1.5">
+                  <h3 className="x-tile-label font-body font-semibold text-ink text-lg mb-1 flex items-center gap-1.5">
                     {c.label}
                     {isExternal && <ExternalLink size={13} className="text-lead" />}
                   </h3>
-                  <p className="font-body text-sm text-lead">{c.tagline}</p>
+                  <p className="x-tile-tag font-body text-sm text-lead">{c.tagline}</p>
                 </>
               );
               return (

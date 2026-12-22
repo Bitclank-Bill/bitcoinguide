@@ -4,8 +4,8 @@ import { BookOpen } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative pt-36 pb-4 md:pt-36 md:pb-6">
-      <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
+    <section className="x-head relative pt-36 pb-4 md:pt-36 md:pb-6">
+      <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 lg:px-12">
         <div className="flex items-center gap-3 mb-2">
@@ -21,7 +21,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="font-heading text-4xl md:text-5xl font-light text-ink leading-tight"
+            className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight"
           >
             Literature
           </motion.h1>
@@ -31,7 +31,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
-          className="font-heading text-lg text-lead italic mb-3"
+          className="x-tagline font-heading text-lg text-lead italic mb-3"
         >
           Twelve essays exploring the economics, philosophy, and technology of sound money.
         </motion.p>
@@ -40,7 +40,7 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="w-12 h-px bg-[var(--page-accent)]"
+          className="x-rule w-12 h-px bg-[var(--page-accent)]"
         />
       </div>
     </section>

@@ -158,7 +158,7 @@ export const unchainedItems = [
 export default function ArchiveSection() {
   return (
     <section id="archive" className="relative py-12 md:py-16">
-      <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
+      <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
 
       <div className="max-w-4xl mx-auto px-6 lg:px-12">
         {/* Essays list — two columns on desktop to reduce scrolling */}
@@ -175,13 +175,13 @@ export default function ArchiveSection() {
 
         {/* Saifedean Ammous section */}
         <div className="mt-12 md:mt-16 mb-8 md:mb-10">
-          <p className="font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
+          <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
             Further Reading
           </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
+          <h2 className="x-h2 font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
             Saifedean Ammous
           </h2>
-          <div className="w-12 h-px bg-[var(--page-accent)] mt-4" />
+          <div className="x-rule w-12 h-px bg-[var(--page-accent)] mt-4" />
         </div>
 
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12">
@@ -192,13 +192,13 @@ export default function ArchiveSection() {
 
         {/* Parker A. Lewis section */}
         <div className="mt-12 md:mt-16 mb-8 md:mb-10">
-          <p className="font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
+          <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
             Further Reading
           </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
+          <h2 className="x-h2 font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
             Parker A. Lewis
           </h2>
-          <div className="w-12 h-px bg-[var(--page-accent)] mt-4" />
+          <div className="x-rule w-12 h-px bg-[var(--page-accent)] mt-4" />
           <img
             src="/assets/images/8c1a70660_IMG_8767.jpeg"
             alt="Parker A. Lewis"
@@ -214,13 +214,13 @@ export default function ArchiveSection() {
 
         {/* Allen Farrington section */}
         <div className="mt-12 md:mt-16 mb-8 md:mb-10">
-          <p className="font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
+          <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
             Further Reading
           </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
+          <h2 className="x-h2 font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
             Allen Farrington
           </h2>
-          <div className="w-12 h-px bg-[var(--page-accent)] mt-4" />
+          <div className="x-rule w-12 h-px bg-[var(--page-accent)] mt-4" />
         </div>
 
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12">
@@ -231,16 +231,16 @@ export default function ArchiveSection() {
 
         {/* Further Reading */}
         <div className="mt-12 md:mt-16 mb-8 md:mb-10">
-          <p className="font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
+          <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
             Further Reading
           </p>
-          <h2 className="font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
+          <h2 className="x-h2 font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
             Phil Geiger
           </h2>
           <p className="font-mono text-xs text-lead/70 mt-1 tracking-wide">
             unchained.com
           </p>
-          <div className="w-12 h-px bg-[var(--page-accent)] mt-4" />
+          <div className="x-rule w-12 h-px bg-[var(--page-accent)] mt-4" />
         </div>
 
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12">

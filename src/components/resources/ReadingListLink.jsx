@@ -107,7 +107,7 @@ export default function ReadingListLink() {
                   </div>
                 </div>
 
-                <div className="w-12 h-px bg-[var(--page-accent)] mb-6" />
+                <div className="x-rule w-12 h-px bg-[var(--page-accent)] mb-6" />
 
                 <ul className="space-y-3">
                   {readingList.map((book, i) => (

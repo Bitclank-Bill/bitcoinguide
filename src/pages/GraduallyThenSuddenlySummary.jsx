@@ -6,7 +6,7 @@ import FooterSection from "@/components/FooterSection";
 
 export default function GraduallyThenSuddenlySummary() {
   return (
-    <div className="min-h-screen bg-parchment">
+    <div className="x-page min-h-screen bg-parchment">
       <Navbar />
 
       <article className="max-w-3xl mx-auto px-6 lg:px-12 pt-36 pb-20">
@@ -18,18 +18,18 @@ export default function GraduallyThenSuddenlySummary() {
           Back to Archive
         </Link>
 
-        <p className="font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
+        <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
           Book Summary
         </p>
-        <h1 className="font-heading text-4xl md:text-5xl font-light text-ink leading-tight mb-2">
+        <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight mb-2">
           Gradually, Then Suddenly
         </h1>
-        <p className="font-heading text-lg text-lead italic mb-6">
+        <p className="x-tagline font-heading text-lg text-lead italic mb-6">
           A Framework for Understanding Bitcoin as Money — Parker A. Lewis
         </p>
-        <div className="w-12 h-px bg-[var(--page-accent)] mb-10" />
+        <div className="x-rule w-12 h-px bg-[var(--page-accent)] mb-10" />
 
-        <div className="font-body text-ink/90 space-y-6 text-[17px] leading-relaxed">
+        <div className="x-prose font-body text-ink/90 space-y-6 text-[17px] leading-relaxed">
           <section>
             <h2 className="font-heading text-2xl text-ink mb-3">1. Why Our Current Money System Is Broken</h2>
             <p>

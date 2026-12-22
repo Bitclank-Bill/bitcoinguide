@@ -8,7 +8,7 @@ const OBL = typeof __OBL_VIDEO__ !== "undefined" ? __OBL_VIDEO__ : { show: false
 export default function OblFilm() {
   if (!OBL.show) return null;
   return (
-    <section className="mt-10 mb-12" aria-label="Ooga Booga Land film">
+    <section className="x-film mt-10 mb-12" aria-label="Ooga Booga Land film">
       <video
         controls
         playsInline

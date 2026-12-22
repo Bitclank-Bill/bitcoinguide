@@ -9,8 +9,8 @@ import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, DICE_LABEL, DICE_PATH } from "@/li
 export default function FooterSection() {
 
   return (
-    <footer className="relative border-t border-border py-3 md:py-4">
-      <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
+    <footer className="x-footer relative border-t border-border py-3 md:py-4">
+      <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex flex-col md:flex-row items-center md:items-center gap-4 md:gap-6">

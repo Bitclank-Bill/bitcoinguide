@@ -6,23 +6,23 @@ import FooterSection from "@/components/FooterSection";
 
 export default function DebateIntro() {
   return (
-    <div className="min-h-screen bg-parchment">
+    <div className="x-page min-h-screen bg-parchment">
       <Navbar />
 
       <section className="relative pt-28 pb-10 md:pt-36">
-        <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
+        <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <p className="font-mono text-xs tracking-[0.3em] uppercase text-verdigris mb-3">
             Live — free and open
           </p>
-          <h1 className="font-heading text-4xl md:text-5xl font-light text-ink leading-tight mb-2 flex items-center gap-3">
+          <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight mb-2 flex items-center gap-3">
             <MessagesSquare className="text-[#F7931A] h-12 w-12 md:h-14 md:w-14" strokeWidth={1.4} />
             Debate Forum
           </h1>
-          <p className="font-heading text-lg text-lead italic mb-3">
+          <p className="x-tagline font-heading text-lg text-lead italic mb-3">
             Free for all members — create an account to join the debate.
           </p>
-          <div className="w-12 h-px bg-verdigris mb-4" />
+          <div className="x-rule w-12 h-px bg-verdigris mb-4" />
 
           <div className="border border-border bg-parchment rounded-sm p-5 mb-6 space-y-4">
             <div className="flex items-start gap-3">

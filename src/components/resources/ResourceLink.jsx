@@ -36,7 +36,7 @@ export default function ResourceLink({ link, index, noLink = false }) {
             setExpanded((v) => !v);
           }
         }}
-        className="group flex items-start gap-4 border border-border bg-parchment hover:border-[var(--page-accent)] hover:shadow-sm transition-all duration-300 p-5 cursor-pointer"
+        className="x-reslink group flex items-start gap-4 border border-border bg-parchment hover:border-[var(--page-accent)] hover:shadow-sm transition-all duration-300 p-5 cursor-pointer"
       >
         {thumbnail && (
           <img
@@ -73,7 +73,7 @@ export default function ResourceLink({ link, index, noLink = false }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1.5 mt-3 font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300"
+                    className="inline-flex items-center gap-1.5 mt-3 x-chip font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300"
                   >
                     Open Link
                     <ExternalLink size={12} />

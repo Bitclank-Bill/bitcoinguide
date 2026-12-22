@@ -39,7 +39,7 @@ export default function LiteratureCard({ item, index }) {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
         onClick={() => setPinned((p) => !p)}
-        className="group relative border-b border-border py-5 md:py-6 scroll-mt-20 cursor-pointer"
+        className="x-lit group relative border-b border-border py-5 md:py-6 scroll-mt-20 cursor-pointer"
       >
         <div className="flex items-start gap-4 md:gap-6">
           {/* Cube icon */}
@@ -66,7 +66,7 @@ export default function LiteratureCard({ item, index }) {
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h3 className="font-heading text-xl md:text-2xl text-ink group-hover:text-[var(--page-accent)] transition-colors duration-300">
+                <h3 className="x-lit-title font-heading text-xl md:text-2xl text-ink group-hover:text-[var(--page-accent)] transition-colors duration-300">
                   {item.title}
                 </h3>
                 {item.author && (
@@ -78,7 +78,7 @@ export default function LiteratureCard({ item, index }) {
 
               {/* Category badge */}
               {item.category && (
-                <span className="font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-2 py-1 shrink-0">
+                <span className="x-chip font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-2 py-1 shrink-0">
                   {item.category}
                 </span>
               )}
@@ -136,7 +136,7 @@ export default function LiteratureCard({ item, index }) {
                   <div key={li} className="flex items-center gap-3">
                     <button
                       onClick={() => handleLinkClick(link)}
-                      className="flex-1 font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-2 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300 text-left"
+                      className="flex-1 x-chip font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-2 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300 text-left"
                     >
                       {link.title}
                     </button>
@@ -170,14 +170,14 @@ export default function LiteratureCard({ item, index }) {
               {isInternalLink(item.url) ? (
                 <button
                   onClick={() => navigate(item.url)}
-                  className="font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300"
+                  className="x-chip font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300"
                 >
                   View
                 </button>
               ) : (
                 <button
                   onClick={() => setQuickViewOpen(true)}
-                  className="font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300"
+                  className="x-chip font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300"
                 >
                   View
                 </button>
@@ -202,7 +202,7 @@ export default function LiteratureCard({ item, index }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300 inline-block"
+                className="x-chip font-mono text-[10px] tracking-widest uppercase text-lead border border-border px-3 py-1.5 hover:bg-[var(--page-accent)] hover:text-parchment hover:border-[var(--page-accent)] transition-colors duration-300 inline-block"
               >
                 {item.externalLabel || "Read on X"}
               </a>

@@ -6,7 +6,7 @@ import FooterSection from "@/components/FooterSection";
 
 export default function Home() {
   return (
-    <div className="bg-parchment min-h-screen">
+    <div className="x-page bg-parchment min-h-screen">
       <Navbar />
       <HeroSection />
       <ArchiveSection />

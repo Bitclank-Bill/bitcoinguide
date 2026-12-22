@@ -26,8 +26,8 @@ export default function SlideshowScroll({
         className="flex items-center gap-3 mb-2 text-left w-full group"
         aria-expanded={open}
       >
-        <div className="w-12 h-px shrink-0" style={{ backgroundColor: accent }} />
-        <h2 className="font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
+        <div className="x-rule w-12 h-px shrink-0" style={{ backgroundColor: accent }} />
+        <h2 className="x-h2 font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
           {title}
         </h2>
         <ChevronDown
@@ -39,7 +39,7 @@ export default function SlideshowScroll({
         />
       </button>
       {description && (
-        <p className="font-heading text-lg text-lead italic mb-6">{description}</p>
+        <p className="x-tagline font-heading text-lg text-lead italic mb-6">{description}</p>
       )}
 
       {open && (

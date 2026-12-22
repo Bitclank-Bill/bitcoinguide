@@ -8,7 +8,7 @@ export default function AboutSection() {
   return (
     <section id="about" className="relative py-32 md:py-40">
       {/* Vertical rule */}
-      <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
+      <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="grid md:grid-cols-2 gap-16 md:gap-24 items-start">
@@ -19,7 +19,7 @@ export default function AboutSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="font-mono text-xs tracking-[0.3em] uppercase text-lead mb-4">
+            <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-4">
               About the Guide
             </p>
             <h2 className="font-heading text-4xl md:text-5xl text-ink font-light leading-tight mb-8">

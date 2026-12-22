@@ -11,15 +11,15 @@ export default function OogaHero() {
     <div className="pb-14">
       <div className="flex items-center gap-3 mb-2">
         <OogaCavemanIcon className="h-12 w-12 md:h-14 md:w-14 shrink-0" />
-        <h1 className="font-heading text-4xl md:text-5xl font-light text-ink leading-tight">
+        <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">
           Ooga Booga Land
         </h1>
         <OogaPalmTreeIcon className="h-10 w-10 md:h-12 md:w-12 shrink-0" />
       </div>
-      <p className="font-heading text-lg text-lead italic mb-3">
+      <p className="x-tagline font-heading text-lg text-lead italic mb-3">
         A floating island of caves, cavemen and arcade games — and one small file that puts you on it.
       </p>
-      <div className="w-12 h-px bg-[#B45309]" />
+      <div className="x-rule w-12 h-px bg-[#B45309]" />
 
       <div className="mt-6 space-y-4 font-body text-base text-lead leading-relaxed">
         <p>

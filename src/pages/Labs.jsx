@@ -16,38 +16,38 @@ import {
 import { LABS_LABEL, LABS_TAGLINE, LABS_COLOR } from "@/lib/labs";
 
 const cardClass =
-  "group relative flex flex-col h-full rounded-2xl bg-white dark:bg-card p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/5 transition-shadow duration-300 overflow-hidden";
+  "group relative flex flex-col h-full x-card rounded-2xl bg-white dark:bg-card p-6 shadow-sm hover:shadow-md border border-black/5 dark:border-white/5 transition-shadow duration-300 overflow-hidden";
 
 // EntropyLab and Ooga Booga Land, side by side. EntropyLab is a third-party site and opens in a new window, as before.
 export default function Labs() {
   const { theme } = useTheme();
   return (
-    <div className="min-h-screen bg-parchment">
+    <div className="x-page min-h-screen bg-parchment">
       <Navbar />
 
-      <section className="relative pt-36 pb-2 md:pt-36 md:pb-4">
-        <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
+      <section className="x-head relative pt-36 pb-2 md:pt-36 md:pb-4">
+        <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-2">
             <OogaCavemanIcon className="h-12 w-12 md:h-14 md:w-14 shrink-0" />
-            <h1 className="font-heading text-4xl md:text-5xl font-light text-ink leading-tight">{LABS_LABEL}</h1>
+            <h1 className="x-title font-heading text-4xl md:text-5xl font-light text-ink leading-tight">{LABS_LABEL}</h1>
           </div>
-          <p className="font-heading text-lg text-lead italic mb-3">{LABS_TAGLINE}.</p>
-          <div className="w-12 h-px bg-[var(--page-accent)]" />
+          <p className="x-tagline font-heading text-lg text-lead italic mb-3">{LABS_TAGLINE}.</p>
+          <div className="x-rule w-12 h-px bg-[var(--page-accent)]" />
         </div>
       </section>
 
       <section className="relative pb-20 pt-8">
-        <div className="absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
+        <div className="x-rail absolute left-6 lg:left-12 top-0 bottom-0 w-px bg-border hidden md:block" />
         <div className="max-w-4xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className={cardClass}>
-            <span className="absolute top-0 left-0 right-0 h-1" style={{ background: "linear-gradient(90deg, #16A34A, #FF8C00)" }} />
+            <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: "linear-gradient(90deg, #16A34A, #FF8C00)" }} />
             <Image
               src={theme === "dark" ? ENTROPYLAB_THUMB_DARK : ENTROPYLAB_THUMB_LIGHT}
               alt="EntropyLab"
               className="w-12 h-12 rounded-lg mb-4 object-cover"
             />
-            <h2 className="font-body font-semibold text-ink text-lg mb-1 flex items-center gap-1.5">
+            <h2 className="x-card-title font-body font-semibold text-ink text-lg mb-1 flex items-center gap-1.5">
               EntropyLab <ExternalLink size={13} className="text-lead" />
             </h2>
             <p className="font-body text-sm text-lead leading-relaxed mb-3">{ENTROPYLAB_DESCRIPTION}</p>
@@ -68,9 +68,9 @@ export default function Labs() {
           </div>
 
           <Link to="/oogabooga-land" className={cardClass}>
-            <span className="absolute top-0 left-0 right-0 h-1" style={{ background: `linear-gradient(90deg, ${LABS_COLOR}, transparent)` }} />
+            <span className="x-strip absolute top-0 left-0 right-0 h-1" style={{ background: `linear-gradient(90deg, ${LABS_COLOR}, transparent)` }} />
             <OogaCavemanIcon className="w-12 h-12 mb-4 transition-transform duration-500 group-hover:scale-110" />
-            <h2 className="font-body font-semibold text-ink text-lg mb-1">Ooga Booga Land</h2>
+            <h2 className="x-card-title font-body font-semibold text-ink text-lg mb-1">Ooga Booga Land</h2>
             <p className="font-body text-sm text-lead leading-relaxed mb-4">Make your own caveman with AI and join the island.</p>
             <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.15em] uppercase text-lead group-hover:text-ink">
               Enter <ArrowRight size={12} />

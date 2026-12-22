@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 import { Image } from "@/components/ui/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clapperboard } from "lucide-react";
 
 import { SLIDES as moneySlides } from "@/components/video/MoneySlides";
 import { SLIDES as gameTheorySlides } from "@/components/video/GameTheorySlides";
@@ -36,6 +36,8 @@ export default function SlideshowGallery({ reels = [] }) {
   const [active, setActive] = useState(0);
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState("slideshow");
+  // Reels whose file didn't load (not in R2 yet): the Reel tab shows a placeholder for them, not a broken player.
+  const [missing, setMissing] = useState({});
   const sections = SECTIONS.map((s, i) => ({ ...s, reel: reels[i] }));
   const section = sections[active];
   const slide = section.slides[index];
@@ -227,20 +229,38 @@ export default function SlideshowGallery({ reels = [] }) {
           </div>
         ) : (
           <div className="max-w-[300px] md:max-w-none mx-auto">
-            {reel ? (
+            {reel && !missing[reel.video] ? (
               <video
                 key={reel.video}
                 src={reel.video}
                 poster={reel.image}
                 controls
                 playsInline
+                onError={() => setMissing((m) => ({ ...m, [reel.video]: true }))}
                 className="w-full md:w-auto md:h-[70vh] aspect-[9/16] rounded-2xl border border-border bg-black object-contain"
               />
             ) : (
-              <div className="w-full md:w-auto md:h-[70vh] aspect-[9/16] rounded-2xl border border-border bg-[#121212] flex items-center justify-center">
-                <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead/50">
+              <div className="x-empty relative w-full md:w-auto md:h-[70vh] aspect-[9/16] rounded-2xl border border-border bg-[#121212] overflow-hidden flex flex-col items-center justify-center gap-4 p-6 text-center">
+                {reel?.image && (
+                  <img src={reel.image} alt="" aria-hidden="true" className="x-empty-poster absolute inset-0 w-full h-full object-cover opacity-20 blur-[2px]" />
+                )}
+                <span
+                  className="x-empty-icon relative flex items-center justify-center h-14 w-14 rounded-full border"
+                  style={{ borderColor: section.accent, color: section.accent }}
+                >
+                  <Clapperboard size={24} strokeWidth={1.5} />
+                </span>
+                <p className="x-empty-title relative font-heading text-xl text-white">Reel coming soon</p>
+                <p className="relative font-mono text-[10px] tracking-[0.15em] uppercase text-white/60">
                   No reel available
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setMode("slideshow")}
+                  className="x-empty-action relative px-4 py-1.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase border border-white/30 text-white hover:bg-white/10 transition-colors duration-200"
+                >
+                  Slideshow
+                </button>
               </div>
             )}
           </div>

@@ -69,7 +69,7 @@ export default function PathsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         {/* Section header */}
         <div className="mb-20">
-          <p className="font-mono text-xs tracking-[0.3em] uppercase text-lead mb-4">
+          <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-4">
             Curated Paths
           </p>
           <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl text-parchment font-light leading-tight">

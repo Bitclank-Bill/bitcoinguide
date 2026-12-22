@@ -53,7 +53,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
+      className={`x-nav fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${scrolled ? "x-nav-scrolled " : ""}${
         scrolled
           ? "bg-parchment/95 backdrop-blur-sm border-b border-border"
           : "bg-transparent"
@@ -62,7 +62,7 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-16">
         <Link to="/" className="flex items-center gap-2.5 shrink-0">
           <OrangeCubeLogo className="h-6 w-6 shrink-0" />
-          <span className="font-heading text-lg tracking-wide text-ink">
+          <span className="x-brand font-heading text-lg tracking-wide text-ink">
             Bitcoin Guide
           </span>
         </Link>
@@ -244,7 +244,7 @@ export default function Navbar() {
         </div>
       )}
 
-      <div className="md:hidden fixed left-0 right-0 top-16 z-30 h-9 flex items-center justify-center bg-parchment/95 backdrop-blur-sm border-b border-border">
+      <div className="x-tickerbar md:hidden fixed left-0 right-0 top-16 z-30 h-9 flex items-center justify-center bg-parchment/95 backdrop-blur-sm border-b border-border">
         <BtcTicker />
       </div>
     </nav>

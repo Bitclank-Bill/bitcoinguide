@@ -1,2 +1,7 @@
 /*
   Content-Security-Policy: media-src 'self'
+
+# The museum plays its read-aloud clips from memory (blob:).
+/genesis-museum/walk/*
+  ! Content-Security-Policy
+  Content-Security-Policy: media-src 'self' blob:

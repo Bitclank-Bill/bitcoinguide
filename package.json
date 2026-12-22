@@ -11,9 +11,10 @@
     "test:browser": "flock /tmp/treefort-browser.lock timeout 900 node test/browser.mjs",
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
+    "museum": "node scripts/museum-walk.mjs",
     "media:r2": "node scripts/essay-videos-to-r2.mjs",
     "db:production": "node scripts/ready.mjs && sh scripts/clean-tree.sh && wrangler d1 migrations apply DB --remote --env production",
-    "deploy:production": "node scripts/ready.mjs && sh scripts/clean-tree.sh && npm test && npm run build && wrangler d1 migrations apply DB --remote --env production && wrangler deploy --env production"
+    "deploy:production": "node scripts/ready.mjs && sh scripts/clean-tree.sh && node scripts/museum-walk.mjs --check && npm test && npm run build && wrangler d1 migrations apply DB --remote --env production && wrangler deploy --env production"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

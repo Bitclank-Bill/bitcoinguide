@@ -36,3 +36,6 @@ public/guides/
 .dev.vars
 untracked/
 test-results/
+
+# The built walk-through museum (scripts/museum-walk.mjs)
+public/genesis-museum/

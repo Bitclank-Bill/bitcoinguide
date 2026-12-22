@@ -1,10 +1,11 @@
 import React from "react";
-import { ExternalLink, GitPullRequest } from "lucide-react";
+import { ExternalLink, GitPullRequest, MessageCircle } from "lucide-react";
 import OogaCavemanIcon from "@/components/OogaCavemanIcon";
 import OogaPalmTreeIcon from "@/components/OogaPalmTreeIcon";
 
 export const OOGA_REPO = "https://github.com/OogaBoogaX/oogaboogaland";
 export const OOGA_SITE = "https://oogabooga.land";
+export const OOGA_CHAT = "https://ooga.chat";
 
 export default function OogaHero() {
   return (
@@ -45,6 +46,14 @@ export default function OogaHero() {
           Visit the island <ExternalLink size={13} />
         </a>
         <a
+          href={OOGA_CHAT}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase px-5 py-3 rounded-sm border border-[#B45309] text-[#B45309] hover:bg-[#B45309] hover:text-white transition-colors duration-300"
+        >
+          <MessageCircle size={14} /> Ooga Chat
+        </a>
+        <a
           href={OOGA_REPO}
           target="_blank"
           rel="noopener noreferrer"
@@ -54,8 +63,13 @@ export default function OogaHero() {
         </a>
       </div>
 
+      <p className="font-body text-sm text-lead leading-relaxed mt-4">
+        Ooga Chat is the island's live voice chat as an app of its own, made for phones. Sign in to listen;
+        contributors can speak.
+      </p>
+
       <p className="font-mono text-[10px] tracking-[0.15em] uppercase text-lead/50 mt-4 flex items-center gap-1.5">
-        <ExternalLink size={11} /> Third-party site & repository — open in a new window
+        <ExternalLink size={11} /> Third-party sites & repository — open in a new window
       </p>
     </div>
   );

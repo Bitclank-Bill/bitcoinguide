@@ -159,7 +159,7 @@ export const sections = [
       {
         title: "Debian — The Universal Operating System",
         url: "https://www.debian.org/",
-        description: "A free, open-source Linux distribution ideal for a minimal, persistent air-gapped signer. Install it with no desktop (or a minimal one), enable full-disk encryption (LUKS), and never connect the machine to a network after install. Transfer Sparrow or Electrum installers in via USB and verify their GPG signatures offline.",
+        description: "A free, open-source Linux distribution ideal for a minimal, persistent air-gapped signer. Use the full DVD-1 image, which installs without a network. Install it with no desktop (or a minimal one), enable full-disk encryption (LUKS), and never connect the machine to a network after install. Transfer Sparrow or Electrum installers in via USB and verify their GPG signatures offline.",
       },
       {
         title: "Ubuntu — Beginner-Friendly Linux Desktop",
@@ -234,7 +234,7 @@ export const sections = [
         thumbnail: "/assets/images/ext/86367a89ac-plus_compare.svg",
         thumbnailDark: "/assets/images/ext/86367a89ac-plus_compare.svg",
         fit: "contain",
-        description: "Blockstream's open-source, air-gapped Bitcoin hardware wallet — secure self-custody with a camera-based QR workflow, no direct USB data connection, native multisig and BIP39 passphrase support, and full compatibility with Sparrow, BlueWallet, and the Blockstream App. Available as Jade and the enhanced Jade Plus. Confirmed unaffected by the recent COLDCARD entropy vulnerability.",
+        description: "Blockstream's open-source Bitcoin hardware wallet — secure self-custody with a fully air-gapped, camera-based QR workflow, or USB-C and Bluetooth if you prefer, native multisig and BIP39 passphrase support, and full compatibility with Sparrow, BlueWallet, and the Blockstream App. Available as Jade and the enhanced Jade Plus. Confirmed unaffected by the recent COLDCARD entropy vulnerability.",
       },
       {
         title: "Trezor Suite — Hardware Wallet App",
@@ -667,7 +667,7 @@ export const sections = [
         url: "https://x.com/callebtc",
         thumbnail: "/assets/images/ext/396e935576-bZIoBxFq_400x400.jpg",
         fit: "contain",
-        description: "Physicist and Lightning Network developer. Creator of LNbits and a key figure in open-source Bitcoin and Lightning infrastructure.",
+        description: "Physicist and Lightning Network developer. Creator of Cashu, an ecash protocol for Bitcoin, a contributor to LNbits, and a key figure in open-source Bitcoin and Lightning infrastructure.",
       },
       {
         title: "Magoo PhD (@HodlMagoo)",

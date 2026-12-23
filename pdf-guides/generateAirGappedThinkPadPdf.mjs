@@ -31,7 +31,7 @@ export default async function generate(req) {
     bullet('An older ThinkPad (e.g. T420, T430, T440, X220, X230) — any model with a removable bottom panel and accessible Wi-Fi card.');
     bullet('A small Phillips screwdriver set and a plastic spudger for prying connectors.');
     bullet('Two USB sticks (8 GB or larger) for the installer and for Tails.');
-    bullet('The Tails ISO (tails.net) and/or a minimal Debian ISO (debian.org).');
+    bullet('The Tails image (tails.net) and/or the Debian DVD-1 image (debian.org), which can install without a network.');
     bullet('A second, internet-connected computer for downloading software and broadcasting signed transactions.');
     bullet('Sparrow Wallet (sparrowwallet.com) or Electrum (electrum.org) — download the installers and verify their signatures on your online machine first.');
     bullet('Optional: a USB webcam or smartphone for QR-code scanning, and a microSD card if your ThinkPad has a reader.');
@@ -54,7 +54,7 @@ export default async function generate(req) {
 
     para('Enter the BIOS (press F1 or Enter at the Lenovo splash screen) and harden the boot environment:');
 
-    bullet('Set a supervisor (power-on) password so no one can change BIOS settings without it.');
+    bullet('Set a supervisor password so no one can change BIOS settings without it. A power-on password is a separate one: it is asked for each time the laptop starts. You can set both. Write them down somewhere safe.');
     bullet('Disable Wi-Fi, Bluetooth, WWAN, and any "Wireless LAN" radio options — they should already be absent after Step 1, but disable any leftover entries.');
     bullet('Set the boot order to USB first, then the internal drive. Disable "Network Boot" / PXE entirely.');
     bullet('Disable the webcam, microphone, and fingerprint reader if you will not use them.');
@@ -78,7 +78,7 @@ export default async function generate(req) {
 
     heading('Step 5 — Install Debian (Minimal, Persistent)');
 
-    numberedBullet(1, 'On your online computer, download the Debian netinst ISO and verify its signature. Also download the Sparrow or Electrum .deb/AppImage and its PGP signature for offline transfer.');
+    numberedBullet(1, 'On your online computer, download the Debian DVD-1 image (the file name ends in amd64-DVD-1.iso) and verify its signature. Do not use the small netinst image: it fetches the rest of Debian over the internet. Also download the Sparrow or Electrum .deb/AppImage and its PGP signature for offline transfer.');
     numberedBullet(2, 'Flash the Debian ISO to a USB stick and boot the ThinkPad from it.');
     numberedBullet(3, 'Install Debian with a minimal desktop (or no desktop) — decline network mirror setup since there is no network. Set a strong disk encryption passphrase (LUKS).');
     numberedBullet(4, 'After install, transfer the Sparrow/Electrum installer via a second USB stick and install it. Verify its GPG signature offline against the publisher key you brought with you.');

@@ -184,7 +184,7 @@ export default async function generate(req) {
 
     subheading('Non-Custodial Wallets');
 
-    para('Important: Always back up your seed phrase on a durable medium such as a steel SEEDPLATE or Stamp Seed. Never store your seed phrase digitally — no photos, no cloud, no password manager. A seed phrase written on paper can survive a fire; a seed phrase stored on a phone might not.');
+    para('Important: Always back up your seed phrase on a durable medium such as a steel SEEDPLATE or Stamp Seed. Never store your seed phrase digitally — no photos, no cloud, no password manager. Paper burns, so if you write your seed phrase on paper, keep a second copy in another safe place, or use steel.');
 
     numberedBullet(1, 'App Wallets (with Seed Phrases): After purchasing Bitcoin, transfer it to a private wallet where you control the keys. Examples include:');
     bullet('MUUN: A self-custodial wallet for Bitcoin and Lightning — all payments from a single balance with a mempool-based fee estimator. Available on iOS and Android.', 28);
@@ -193,7 +193,7 @@ export default async function generate(req) {
 
     numberedBullet(2, 'Hardware Wallets (Cold Storage):');
     bullet('Trezor Wallet: A hardware wallet with a desktop application. Trezor also integrates with third-party exchanges, enabling users to buy Bitcoin directly into their wallet.', 28);
-    bullet('Jade Wallet by Blockstream: A hardware wallet with desktop, laptop, and phone compatibility for secure Bitcoin storage at an affordable price point. Air-gapped, fully open-source, and Bitcoin-only — pairs with Sparrow Wallet for secure, offline storage.', 28);
+    bullet('Jade Wallet by Blockstream: A hardware wallet with desktop, laptop, and phone compatibility for secure Bitcoin storage at an affordable price point. Signs over QR codes, USB-C, or Bluetooth, fully open-source, and made for Bitcoin and Liquid — pairs with Sparrow Wallet for secure, offline storage.', 28);
 
     heading('Simple Bitcoin Transactions (For Beginners)');
 

@@ -14,6 +14,8 @@ export const readBlock = (b) =>
 export const blockWords = ({ height, size }) =>
   `Block ${height.toLocaleString("en-US")} · ${size >= 1e5 ? `${(size / 1e6).toFixed(2)} MB` : `${(size / 1e3).toFixed(1)} kB`}`;
 
+export const blockLink = ({ id }) => `https://mempool.space/block/${id}`;
+
 /** What a message changes: a block found just now counts as `found`; the list a connection opens with never does. */
 export const nextState = (state, message) => {
   const listed = Array.isArray(message?.blocks) ? message.blocks.map(readBlock).filter(Boolean).sort((a, b) => b.height - a.height)[0] : null;

@@ -37,6 +37,7 @@ export const SOURCES = {
   morehouse: { group: "debate", label: "Morehouse, a middle position", by: "Matt Morehouse, Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/219" },
   nunchuk: { group: "debate", label: "Nunchuk's fee estimates", by: "A wallet maker's mock-up, Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/178" },
   ruffing: { group: "debate", label: "Tim Ruffing's case for moving quickly", by: "Delving Bitcoin, 12 Dec 2026", url: "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588" },
+  bull: { group: "debate", label: "Bull Bitcoin: The cost of a false alarm", by: "An exchange and wallet maker, on X, 22 Dec 2026. 14 min read", url: "https://x.com/BULLBITCOIN_/status/2135363437337207006" },
   theblock: { group: "debate", label: "The Block, 20 Dec", by: "Developers clash over Hashstone and Waystone", url: "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236" },
 
   // Hashstone in depth
@@ -207,11 +208,36 @@ export const NEWS = [
   { date: "5 Dec", title: "The AI labs confirm it", text: "Anthropic and OpenAI say they separately found weaknesses in some of the cryptography that protects the internet. They say NIST's post-quantum standards are not affected, and they withhold their methods.", src: ["labs"] },
   { date: "7 Dec", title: "The first design, and press reports", text: "Ten developers post a first design. The New York Times, citing unnamed sources, reports that the weakness is in elliptic curves, the family Bitcoin's signatures belong to. Neither lab has confirmed that.", src: ["design", "ruffing"] },
   { date: "11 Dec", title: "Hashcover", text: "James O'Beirne posts a smaller alternative: the new address type and SHRINCS, with little else changed.", src: ["hashcover"] },
+  { date: "14 Dec", title: "SHRINCS tried in a real wallet", text: "Francis Pouliot of Bull Bitcoin publishes data from 101,457 test payments signed with SHRINCS, on a test network. A demo of moving savings to a new address follows a day later. The company says it found many problems, and that a good app can solve most of them.", src: ["bull"] },
   { date: "15 Dec", title: "A public paper, and a number for SHRINCS", text: "Kaiyi Zhang posts a mostly AI-written method against elliptic curves. Its own notes said no human had yet checked and understood any part of it. At Bitcoin's key size he estimates it is slower than methods already known. The same day SHRINCS gets its number, BIP 363. A number is not approval.", src: ["zhang", "aaronson", "shrincs"] },
   { date: "17 Dec", title: "Waystone", big: true, text: "The first design comes back, revised and named. A feature that could have switched off the bigger curve after a proven break is dropped, after pushback.", src: ["waystone"] },
   { date: "19 Dec", title: "Hashstone", big: true, text: "Hashcover returns with the bigger curve added, as a rival to Waystone.", src: ["hashstone"] },
   { date: "22 Dec", title: "Hashstone's draft rules", text: "Hashstone's authors post draft rules. SHRINCS now goes through Bitcoin's existing signature check instead of a new one. Both threads are still busy, and neither design is final.", src: ["hsPr", "hsDraft"] },
 ];
+
+// How fast to move: a fair case for each side, three points each.
+export const HURRY = {
+  title: "Should Bitcoin hurry?",
+  sides: [
+    {
+      name: "Move quickly",
+      points: [
+        { text: "A serious attack that needs no quantum computer is plausible, and nobody outside the private briefings can rule it out, says Tim Ruffing.", src: ["ruffing"] },
+        { text: "If Bitcoin waits for proof, the people keeping the details private decide when it moves, he says.", src: ["ruffing"] },
+        { text: "Nine developers made this their top priority, and want drafts ready by the end of January.", src: ["devs"] },
+      ],
+    },
+    {
+      name: "Take more time",
+      points: [
+        { text: "Nobody has publicly shown a weakness in Bitcoin itself. Changing its rules over a rumour would show that pressure works, says Bull Bitcoin.", src: ["bull"] },
+        { text: "An upgrade has its own dangers. A new curve could turn out to be weak, or a wallet could get the new signatures wrong and lose coins.", src: ["bull"] },
+        { text: "The parts are still improving. Test versions of the large SHRINCS signature are shrinking towards 2,500 bytes, so rushing could lock in a worse one.", src: ["bull"] },
+      ],
+    },
+  ],
+  note: { text: "Bull Bitcoin sells bitcoin and makes the BULL Wallet. It is building the upgrade anyway, so people can test it, and says nobody has to move any coins now.", src: ["bull"] },
+};
 
 // 5. The building blocks.
 export const BLOCKS = [
@@ -251,6 +277,7 @@ export const TWO_WAYS = {
     { name: "Large", size: "5,777 bytes", needs: "Needs only the key", text: "Always works, even after you restore from a seed phrase, which can't remember the count. It takes more space." },
   ],
   src: ["shrincs"],
+  two: { text: "The counter is a problem if you use the same seed phrase in two wallets, or on two hardware devices. Neither knows what the other has signed, says Bull Bitcoin.", src: ["bull"] },
 };
 // Bytes. `from` is where a range starts. `safe`: designed to resist quantum computers.
 export const SIZES = {
@@ -295,6 +322,7 @@ export const COMPARE = {
       points: [
         { text: "It is about trust in Bitcoin as a whole. If most people move but keep using today's keys and reusing addresses, one bad break still shakes everyone, says Wuille.", src: ["wuilleScale"] },
         { text: "You can't count on keys staying hidden. Hardware wallets, shared wallets and Lightning pass public keys around all the time, says Matt Corallo.", src: ["coralloKeys"] },
+        { text: "People who want today's keys can keep today's addresses. The new one doesn't need them, says Kaixuan Zhang.", src: ["zhangK"] },
         { text: "An option can be added later. Taking away one that people use would mean taking coins, says Wuille.", src: ["wuilleRemove"] },
       ],
     },
@@ -304,6 +332,7 @@ export const COMPARE = {
       points: [
         { text: "It should be the user's choice. If you don't reuse addresses, you get today's low fees plus a hidden backup, says O'Beirne.", src: ["hashstone"] },
         { text: "An address can't prove a wallet is safe. People should judge the wallet, not trust a bc1z label, says O'Beirne.", src: ["obeirneWallets"] },
+        { text: "Leaving today's key out could backfire. People who want it would stay in Taproot, where the key shows, and have to rush across if it broke, says Bull Bitcoin.", src: ["bull"] },
         { text: "Good practice can live in wallet standards instead of Bitcoin's rules, suggests Anthony Towns.", src: ["towns"] },
       ],
     },
@@ -470,6 +499,7 @@ export const HASHSTONE = {
     { lead: "Can a hostile block slow the network?", text: "A tester found scripts that took nine to ten times longer to check. The new draft answers with a shortcut node software should use. Without it, one block could take over ten seconds instead of about two. The shortcut is advice, not a rule.", src: ["hsSlow", "chilton", "hsDraft"] },
     { lead: "How do shared wallets hide their keys?", text: "Co-signers normally swap public keys. Corallo sees a serious gap. Nunchuk says sharing them privately in a small group is a much smaller risk than showing them on the blockchain.", src: ["coralloMultisig", "nunchukMultisig"] },
     { lead: "What should the backup be?", text: "Maxwell suggested adding P-521 with today's key as a cheaper first backup, before SHRINCS.", src: ["maxwellHatch"] },
+    { lead: "Is P-521 the right bigger curve?", text: "Bull Bitcoin would spend a few more months reviewing another, Ed448, whose designers explained how they chose its numbers. P-521 has been a US standard since 2000 and is far more widely used. This question applies to Waystone too.", src: ["bull"] },
     { lead: "Should there be an off switch?", text: "One poster suggests an optional one, for people who want their coins to refuse a broken key.", src: ["cestari"] },
     { lead: "Are separate checks as tight as a combined key?", text: "Hashstone checks each signature on its own. A poster asks whether someone could then alter the weaker one. We found no answer yet.", src: ["chilton"] },
   ],

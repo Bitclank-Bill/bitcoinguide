@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import LiteratureCard from "@/components/LiteratureCard";
 import ReadingListLink from "@/components/resources/ReadingListLink";
 
@@ -164,6 +165,16 @@ export const unchainedItems = [
   },
 ];
 
+export const bullBitcoinItems = [
+  {
+    title: "The Cost of a False Alarm",
+    url: "https://x.com/BULLBITCOIN_/status/2135363437337207006",
+    externalOnly: true,
+    externalLabel: "Read it on X",
+    description: "Should you have to move your bitcoin to protect the value of ours? Bull Bitcoin argues against rushing Bitcoin's first big change to its cryptography — on fear and falling prices, who gets to decide about your keys, and what the company learned from testing quantum-resistant signatures in a real wallet. A 14-minute read.",
+  },
+];
+
 export default function ArchiveSection() {
   return (
     <section id="archive" className="relative py-12 md:py-16">
@@ -254,6 +265,26 @@ export default function ArchiveSection() {
 
         <div className="lg:grid lg:grid-cols-2 lg:gap-x-12">
           {unchainedItems.map((item, i) => (
+            <LiteratureCard key={item.title} item={item} index={i} />
+          ))}
+        </div>
+
+        {/* Bull Bitcoin section */}
+        <div className="mt-12 md:mt-16 mb-8 md:mb-10">
+          <p className="x-eyebrow font-mono text-xs tracking-[0.3em] uppercase text-lead mb-3">
+            Further Reading
+          </p>
+          <h2 className="x-h2 font-heading text-3xl md:text-4xl font-light text-ink leading-tight">
+            Bull Bitcoin
+          </h2>
+          <Link to="/quantum" className="inline-block font-body text-[15px] text-lead underline underline-offset-4 hover:text-ink mt-2">
+            New to this? Start with our Quantum page
+          </Link>
+          <div className="x-rule w-12 h-px bg-[var(--page-accent)] mt-4" />
+        </div>
+
+        <div className="lg:grid lg:grid-cols-2 lg:gap-x-12">
+          {bullBitcoinItems.map((item, i) => (
             <LiteratureCard key={item.title} item={item} index={i} />
           ))}
         </div>

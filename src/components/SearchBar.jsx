@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Search, X, FileText, BookOpen, Link2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { essays, saifedeanItems, parkerLewisItems, farringtonItems } from "@/components/ArchiveSection";
+import { essays, saifedeanItems, parkerLewisItems, farringtonItems, unchainedItems, bullBitcoinItems } from "@/components/ArchiveSection";
 import { sections } from "@/pages/Resources";
 import { QUANTUM_SEARCH } from "@/content/quantum";
 import { LABS_LABEL, LABS_SEARCH } from "@/lib/labs";
@@ -49,6 +49,8 @@ function buildIndex() {
   addLit(saifedeanItems, "Saifedean Ammous");
   addLit(parkerLewisItems, "Parker A. Lewis");
   addLit(farringtonItems, "Allen Farrington");
+  addLit(unchainedItems, "Phil Geiger");
+  addLit(bullBitcoinItems, "Bull Bitcoin");
 
   sections.forEach((section) => {
     section.links.forEach((link) => {

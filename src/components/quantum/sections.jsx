@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, Eye, EyeOff, Lock, X } from "lucide-react";
-import { ATTACK, BLOCKS, COMPARE, EXPOSED, FAR, HASHSTONE, NEWS, NEWS_LEAD, SIZES, SOURCES, SOURCE_GROUPS, TODO, TODO_NOTE, TWO_WAYS } from "@/content/quantum";
+import { ATTACK, BLOCKS, COMPARE, EXPOSED, FAR, HASHSTONE, HURRY, NEWS, NEWS_LEAD, SIZES, SOURCES, SOURCE_GROUPS, TODO, TODO_NOTE, TWO_WAYS } from "@/content/quantum";
 import { Cite, Fact, Figure, Key, OutLink } from "@/components/quantum/parts";
 
 // What is inside each fold on the Quantum page. The words and numbers are in src/content/quantum.js.
@@ -140,6 +140,18 @@ export function ThisMonth() {
           </li>
         ))}
       </ol>
+      <div>
+        <h4 className="q-h font-body font-semibold text-base text-ink leading-snug mb-3">{HURRY.title}</h4>
+        <div className="grid md:grid-cols-2 gap-4">
+          {HURRY.sides.map((x) => (
+            <div key={x.name} className="q-box">
+              <p className="mb-3 font-mono font-bold text-lg text-ink">{x.name}</p>
+              <ul className="space-y-3">{x.points.map((p) => <li key={p.text}><Fact {...p} /></li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <Fact {...HURRY.note} />
     </>
   );
 }
@@ -213,6 +225,7 @@ export function BuildingBlocks() {
           <Fact text={b.text} src={b.src} />
           {b.id === "p2mr" && <HiddenPaths />}
           {b.id === "shrincs" && <TwoWays />}
+          {b.id === "shrincs" && <Fact {...TWO_WAYS.two} />}
           <Fact {...b.limit} />
         </section>
       ))}

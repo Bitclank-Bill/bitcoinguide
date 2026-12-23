@@ -1,6 +1,13 @@
-// From base44/functions/generateDiceEntropyPdf/entry.ts (Bitcoin Guide export, 3 Nov). Unchanged except for the imports, the old upload call (now req.site.save) and the image
+// From base44/functions/generateDiceEntropyPdf/entry.ts (Bitcoin Guide export, 3 Nov). Changed since: the imports, the old upload call (now req.site.save) and the image
 // addresses, which now point at the site's own copies. scripts/build-pdfs.mjs runs it at build time.
+// The words come from src/content/dice.js, which the page (src/pages/DiceEntropy.jsx) uses too.
 import { jsPDF } from 'jspdf';
+import { COLDCARD, EXAMPLE, FINAL, HARDWARE, INTRO, NOTES, RECORD, REMINDER, SPARROW, STEPS, VERIFY, WARNING, WHY_BASE_10 } from '../src/content/dice.js';
+
+/** The page's marked-up words as plain text for paper: links show their address, and the arrow the font lacks becomes ">". */
+export const plain = (s) => s
+  .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => { const to = href.replace(/^https:\/\//, '').replace(/\/$/, ''); return href.startsWith('/') || to === label ? label : `${label} (${to})`; })
+  .replace(/\*\*|`/g, '').replace(/\u2192/g, '>');
 
 export default async function generate(req) {
   try {
@@ -128,7 +135,7 @@ export default async function generate(req) {
     }
 
     // --- CRITICAL WARNING BOX ---
-    function warningBox(title, body) {
+    function warningBox(title, body, [line, fill] = [redDark, redBg]) {
       const boxPad = 12;
       space(100);
       doc.setFont('helvetica', 'bold');
@@ -137,16 +144,16 @@ export default async function generate(req) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(10.5);
       const bodyLines = doc.splitTextToSize(body, CW - boxPad * 2);
-      const boxH = titleLines.length * 13 + 6 + bodyLines.length * 14 + boxPad * 2 + 4;
+      const boxH = titleLines.length * 13 + 6 + bodyLines.length * 14 + boxPad * 2;
       space(boxH + 8);
-      doc.setFillColor(redBg[0], redBg[1], redBg[2]);
-      doc.setDrawColor(redDark[0], redDark[1], redDark[2]);
+      doc.setFillColor(...fill);
+      doc.setDrawColor(...line);
       doc.setLineWidth(1.5);
       doc.roundedRect(M, y, CW, boxH, 4, 4, 'FD');
-      let by = y + boxPad;
+      let by = y + boxPad + 8;
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      doc.setTextColor(redDark[0], redDark[1], redDark[2]);
+      doc.setTextColor(...line);
       for (const line of titleLines) {
         doc.text(line, M + boxPad, by);
         by += 13;
@@ -159,89 +166,57 @@ export default async function generate(req) {
         doc.text(line, M + boxPad, by);
         by += 14;
       }
-      y += boxH + 16;
+      y += boxH + 24;
     }
 
-    warningBox(
-      'CRITICAL WARNING \u2014 READ BEFORE USING',
-      'Any seed phrase created with this tool while online must never be used for an actual wallet. The tool can and should be downloaded and run entirely offline (air-gapped) for the purpose of generating seeds that will hold real funds.'
-    );
+    const steps = (items) => items.forEach((s, i) => { numberedItem(i + 1, plain(s.text)); (s.sub || []).forEach((x) => bullet(plain(x), 28)); });
+    const bullets = (items) => items.forEach((x) => bullet(plain(x)));
+    const copperBox = [[146, 84, 26], [253, 246, 236]];
+
+    warningBox(WARNING.title.toUpperCase(), plain(WARNING.text));
 
     // --- PART 1: GENERATING THE SEED ---
     heading('Part 1: Generating the Seed with Dice');
-
-    para('The Ian Coleman BIP39 tool is the most widely trusted open-source mnemonic converter in Bitcoin. By supplying your own physical dice rolls as entropy, you can prove to yourself that your seed phrase was generated with true randomness \u2014 not an algorithm you cannot inspect.');
+    para(plain(INTRO));
 
     subheading('Steps');
-    numberedItem(1, 'Go to iancoleman.io/bip39 (download the page and run it offline for real seeds).');
-    numberedItem(2, 'Scroll down and check the box labeled "Show entropy details".');
-    numberedItem(3, 'A new Entropy section will appear on the page.');
-    numberedItem(4, 'In the Entropy section:');
-    bullet('Change the dropdown (entropy type) from the default to Dice [1-6].', 28);
-    bullet('Paste or type your dice roll sequence into the Entropy text box (e.g. 523146261435\u2026).', 28);
-    numberedItem(5, 'Select your desired Mnemonic Length (most people choose 24 words).');
-    numberedItem(6, 'The tool will automatically convert the dice rolls into a BIP39 seed phrase.');
+    steps(STEPS);
+    para(plain(WHY_BASE_10));
+
+    warningBox(EXAMPLE.title.toUpperCase(), [EXAMPLE.before, EXAMPLE.rolls, plain(EXAMPLE.middle), EXAMPLE.words, plain(EXAMPLE.after)].join('\n\n'), copperBox);
 
     subheading('Important Notes');
-    bullet('Use only the digits 1\u20136. Spaces between numbers are usually fine but not required.');
-    bullet('For a full 24-word seed you typically need 99\u2013100 dice rolls.');
-    bullet('If generating a real seed, prefer running the page offline \u2014 save via File \u2192 Save As, or download from the project\u2019s GitHub releases.');
-    bullet('Never share the resulting seed phrase or the entropy you entered with anyone.');
+    bullets(NOTES);
+    y += 8;
+
+    warningBox(COLDCARD.title.toUpperCase(), [...COLDCARD.text, ...COLDCARD.links.map((l) => `${l.label}: ${l.href.replace('https://', '')}`), COLDCARD.read].join('\n\n'), copperBox);
 
     // --- PART 2: WHAT TO DO NEXT ---
     heading('Part 2: After Generating the Seed');
 
-    subheading('1. Record the Critical Information (While Still Offline)');
-    para('From the tool, carefully write down (or stamp on metal later):');
-    bullet('The 24-word BIP39 Mnemonic (this is your seed phrase \u2014 the most important thing)');
-    bullet('Any BIP39 Passphrase you added (the optional \u201C25th word\u201D)');
-    bullet('The first 2\u20133 receiving addresses shown for your chosen derivation path (usually m/84\u2019/0\u2019/0\u2019 for Native Segwit)');
-    bullet('Optionally: the BIP32 Root Key (xprv) \u2014 but you normally only need the mnemonic');
-    para('Do not leave the seed or entropy on the computer longer than necessary. Clear the page / close the browser after recording.');
+    subheading(`1. ${RECORD.title}`);
+    para(plain(RECORD.intro));
+    bullets(RECORD.items);
+    para(plain(RECORD.after));
 
-    subheading('2. Verify the Seed');
-    bullet('Confirm the tool shows a valid mnemonic (no error about checksum).');
-    bullet('Note the first receiving address. You will check this matches later when you restore the wallet.');
-    bullet('Strongly recommended: verify the same seed on a second independent tool or hardware wallet before putting real funds on it.');
+    subheading(`2. ${VERIFY.title}`);
+    bullets(VERIFY.items);
 
-    subheading('3. Import into Sparrow Wallet');
-    numberedItem(1, 'Open Sparrow Wallet.');
-    numberedItem(2, 'Go to File \u2192 New Wallet.');
-    numberedItem(3, 'Give the wallet a name and click Create.');
-    numberedItem(4, 'On the Settings screen:');
-    bullet('Policy Type: Single Signature (default)', 28);
-    bullet('Script Type: Native Segwit (P2WPKH) \u2014 the modern recommended choice (addresses start with bc1q\u2026). You can also choose Nested Segwit or Taproot if you have a specific reason.', 28);
-    numberedItem(5, 'Under Keystores, click New or Imported Software Wallet.');
-    numberedItem(6, 'Select Mnemonic Words (BIP39).');
-    numberedItem(7, 'Choose Enter 24 Words.');
-    numberedItem(8, 'Carefully type (or paste if on a trusted offline machine) your 24-word seed phrase in the correct order.');
-    numberedItem(9, 'If you used a BIP39 passphrase, check the box and enter it carefully (it is case-sensitive).');
-    numberedItem(10, 'Click Create Keystore.');
-    numberedItem(11, 'Click Import Keystore.');
-    numberedItem(12, 'Click Apply.');
-    numberedItem(13, 'Set a strong wallet password if prompted (this encrypts the wallet file on your computer \u2014 it is not the same as the BIP39 passphrase).');
+    subheading(`3. ${SPARROW.title}`);
+    para(plain(SPARROW.intro));
+    steps(SPARROW.items);
+    para(`Verification: ${plain(SPARROW.check)}`);
 
-    para('Verification: Go to the Receive tab and check that the first address matches the one you noted from the Ian Coleman tool (for the same script type / derivation path). If it matches, the import was successful.');
+    subheading(`4. ${HARDWARE.title}`);
+    para(plain(HARDWARE.intro));
+    bullets(HARDWARE.items);
+    para(plain(HARDWARE.after));
+    para(plain(HARDWARE.best));
 
-    subheading('4. Restore on a Hardware Wallet (Recommended for Long-Term Storage)');
-    para('Most hardware wallets support BIP39 seed restore:');
-    bullet('Coldcard: Use the \u201CImport Existing\u201D / restore seed flow and enter the 24 words (and passphrase if used).');
-    bullet('Trezor / Ledger / BitBox / Foundation Passport / Jade / etc.: During setup or recovery, choose \u201CRestore wallet\u201D / \u201CRecover from seed\u201D and enter the words.');
-    para('After restoring on the hardware wallet, always verify the first receiving address matches what you recorded from the Ian Coleman tool.');
-    para('Best practice: Many people generate the seed offline (as you did), then restore it directly onto a hardware wallet and never put the seed into Sparrow (or any software wallet) if the amounts are significant. Sparrow can still be used later as a watch-only wallet by importing the xpub.');
+    subheading(`5. ${FINAL.title}`);
+    bullets(FINAL.items);
 
-    subheading('5. Final Security Steps');
-    bullet('Transfer the seed to a metal backup (steel plate, Capsule, etc.) and destroy any paper notes.');
-    bullet('Test the wallet with a small amount of bitcoin first.');
-    bullet('Only after successful receive + send of a small test amount should you move larger funds.');
-    bullet('Never enter the seed phrase on an internet-connected device if it will hold meaningful funds.');
-    bullet('Consider adding a strong BIP39 passphrase for extra protection (just never lose it).');
-
-    // Security reminder box
-    warningBox(
-      'SECURITY REMINDER',
-      'Generating a seed with your own dice is excellent for verifiable randomness, but the conversion must still be done on a trusted, preferably air-gapped machine. Always verify the resulting words on a second independent tool or hardware wallet before sending funds.'
-    );
+    warningBox(REMINDER.title.toUpperCase(), plain(REMINDER.text));
 
     // Source
     space(30);
@@ -250,7 +225,7 @@ export default async function generate(req) {
     doc.setTextColor(lead[0], lead[1], lead[2]);
     doc.text('Source: iancoleman.io/bip39 \u2014 open-source, MIT licensed', M, y);
     y += 14;
-    doc.text('Bitcoin Guide \u2014 bitcoinguideapp', M, y);
+    doc.text('Bitcoin Guide \u2014 bitcoinguide.app', M, y);
 
     // Page numbers
     const totalPages = doc.getNumberOfPages();

@@ -1,0 +1,3 @@
+eff_large_wordlist.txt  https://www.eff.org/files/2016/07/18/eff_large_wordlist.txt  (EFF, CC BY 4.0, unchanged, fetched 23 Dec 2026)
+bip39_english.txt       https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt  (BIP 39, unchanged, fetched 23 Dec 2026)
+The tests check the site's worked examples against these. Nothing here is served on the site.

@@ -5,18 +5,19 @@ import FooterSection from "@/components/FooterSection";
 import PassphraseExternalLink from "@/components/passphrase/PassphraseExternalLink";
 import EntropyLabLink from "@/components/EntropyLabLink";
 import { AlertTriangle, CheckCircle, Dices, FileText } from "lucide-react";
+import { EXAMPLE, STRENGTH } from "@/content/passphrase";
 
 const steps = [
   {
     n: 1,
     text: "Roll five dice at once (or one die five times) and record the five digits in order, e.g.",
-    code: "42156",
+    code: EXAMPLE[0][0],
     after: ".",
   },
   {
     n: 2,
-    text: "Look up that 5-digit number in the EFF large wordlist to find the matching word, e.g. 42156 →",
-    code: "stumper",
+    text: `Look up that 5-digit number in the EFF large wordlist to find the matching word, e.g. ${EXAMPLE[0][0]} →`,
+    code: EXAMPLE[0][1],
     after: ".",
   },
   {
@@ -31,7 +32,7 @@ const steps = [
 
 const notes = [
   "The EFF large wordlist contains 7,776 words (6^5) — each roll maps to exactly one word.",
-  "A 5-word passphrase from this list provides roughly 51 bits of entropy; 6 words ≈ 62 bits; 7 words ≈ 72 bits.",
+  STRENGTH,
   "Generate the rolls on a clean, offline surface. Never reuse the same roll sequence twice.",
   "Store the passphrase separately from your seed phrase — together they control your wallet.",
 ];
@@ -154,13 +155,16 @@ export default function Passphrase() {
               Five rolls of five dice each:
             </p>
             <p className="font-mono text-sm text-lead leading-relaxed mb-2">
-              42156 &nbsp; 33124 &nbsp; 55201 &nbsp; 21344 &nbsp; 46432
+              {EXAMPLE.map(([rolls]) => rolls).join(" \u00a0 ")}
             </p>
             <p className="font-body text-sm text-ink/90 leading-relaxed">
-              Looked up in the wordlist becomes, for example:
+              Looked up in the wordlist, these become:
               <span className="block font-mono text-sm text-[#16A34A] mt-1">
-                stumper-glimpse-outgas-rebating-yummy
+                {EXAMPLE.map(([, word]) => word).join("-")}
               </span>
+            </p>
+            <p className="font-body text-sm text-ink/90 leading-relaxed mt-2">
+              This example is public. Never use it: roll your own.
             </p>
           </div>
 

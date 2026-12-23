@@ -509,15 +509,15 @@ export const sections = [
       },
       {
         title: "Softwar — PDF Book",
-        url: "https://tr.ee/C_XbupT6mA",
+        url: "https://dspace.mit.edu/handle/1721.1/153030",
         thumbnail: "/assets/images/2b79826b1_Softwarpdfbook.png",
         description: "Major Jason P. Lowery's full thesis — 'Softwar: A Novel Theory on Power Projection and the National Strategic Significance of Bitcoin.' A groundbreaking exploration of Bitcoin as a new form of electro-cyber power projection and national strategic security technology.",
       },
       {
-        title: "The Gold Standard — PDF Book",
-        url: "https://tr.ee/0LwgZP110m",
+        title: "The Gold Standard — First Four Chapters, Free",
+        url: "https://saifedean.com/tgs",
         thumbnail: "/assets/images/63bc972a9_TheGoldstandardBookpdf.png",
-        description: "An alternative history of the twentieth century through the lens of the gold standard — exploring how monetary policy shaped the major events and conflicts of the modern era.",
+        description: "Saifedean Ammous's alternative history of the twentieth century through the lens of the gold standard — exploring how monetary policy shaped the major events and conflicts of the modern era. Read or download chapters 1–4 free on his own site, where the full book is sold.",
       },
       {
         title: "The Saif House — Bitcoin Bookstore",
@@ -529,7 +529,7 @@ export const sections = [
       },
       {
         title: "The Bitcoin Whitepaper",
-        url: "https://ugc.production.linktr.ee/301f8849-6738-45d3-b07a-93e78aac039f_bitcoin-whitepaper.pdf",
+        url: "https://bitcoin.org/bitcoin.pdf",
         thumbnail: "/assets/images/3c2139798_TheBitcoinWhitepaper.png",
         description: "Satoshi Nakamoto's original 2008 whitepaper — 'Bitcoin: A Peer-to-Peer Electronic Cash System.' The foundational document that started it all. Nine pages that changed the world.",
       },

@@ -121,7 +121,9 @@ export const parkerLewisItems = [
   {
     title: "Gradually, Then Suddenly",
     icon: "/assets/images/1a7c67650_IMG_8558.jpeg",
-    url: "https://ugc.production.linktr.ee/bf8cd524-1547-43ae-a11f-c3d8613db5d5_Gradually-Then-Suddenly.pdf",
+    url: "https://nakamotoinstitute.org/library/gradually-then-suddenly/",
+    externalOnly: true,
+    externalLabel: "Read it free",
     description: "Parker A. Lewis's 'Gradually, Then Suddenly' is a systematic, chapter-by-chapter framework for understanding Bitcoin as money — why it's different, why it can't be copied, and why it's the only viable alternative to a broken fiat system.",
   },
   {
@@ -138,7 +140,7 @@ export const parkerLewisItems = [
   {
     title: "Bitcoin is the Greatest Asymmetry",
     icon: "/assets/images/388f6fff6_Screenshot2026-07-09at105227AM.png",
-    url: "https://x.com/parkeralewis/status/2009379860066799953?s=20",
+    url: "https://x.com/parkeralewis/status/2009379860066799953",
     externalOnly: true,
     description: "A presentation Parker A. Lewis gave at Old Parkland in Dallas on December 10th — Bitcoin is the Greatest Asymmetry. It builds on the conclusion of his book, Gradually, Then Suddenly, exploring why bitcoin is the greatest asymmetry in the world today and what a bitcoin standard will look like.",
   },

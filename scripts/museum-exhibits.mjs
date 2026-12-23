@@ -29,6 +29,8 @@ const ERAS = [
   { title: "Bitcoin", years: "2008 and 2009", color: "#F7931A", from: 2007.5 },
 ];
 const when = (s) => s.toLowerCase().replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b/g, (m) => m[0].toUpperCase() + m.slice(1));
+// Source pages that have been taken down since (404 on 23 Dec 2026); each exhibit has another source.
+const GONE = ["https://www.justice.gov/opa/pr/manhattan-us-attorney-announces-charges-against-liberty-reserve-one-world-s-largest-digital"];
 const missing = EXHIBITS.filter((e) => !TITLES[e.key]).map((e) => e.key);
 if (missing.length) throw new Error(`New exhibits need a title here: ${missing}`);
 
@@ -36,7 +38,7 @@ const eras = ERAS.map((era, i) => ({
   title: era.title, years: era.years, color: era.color,
   exhibits: EXHIBITS.filter((e) => e.year >= era.from && !(ERAS[i + 1] && e.year >= ERAS[i + 1].from)).map((e) => ({
     key: e.key, title: TITLES[e.key], name: e.name, when: when(e.when), line: e.line, about: e.about, gave: e.gave, missing: e.missing,
-    link: e.link, ...(e.ref ? { ref: e.ref } : {}), sources: e.sources.map(({ href, label }) => ({ href, label })),
+    link: e.link, ...(e.ref ? { ref: e.ref } : {}), sources: e.sources.filter((s) => !GONE.includes(s.href)).map(({ href, label }) => ({ href, label })),
   })),
 }));
 const n = eras.reduce((s, e) => s + e.exhibits.length, 0);

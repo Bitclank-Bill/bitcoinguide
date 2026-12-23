@@ -1,3 +1,4 @@
+import { LatestBlock } from "@/components/BlockGlow";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -202,6 +203,7 @@ export default function Landing() {
               );
             })}
           </div>
+          <p className="relative mt-8 text-center min-h-[1rem]"><LatestBlock className="text-lead" /></p>
         </div>
       </section>
     </div>

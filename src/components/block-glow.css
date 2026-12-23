@@ -1,0 +1,10 @@
+/* A new Bitcoin block: the edge of the page glows orange, slowly up and down twice, then goes. Only opacity moves. */
+.block-glow { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.block-glow::before { content: ""; position: absolute; inset: 0; opacity: 0; animation: block-glow 8s ease-in-out;
+  box-shadow: inset 0 0 0 2px rgb(247 147 26 / 0.9), inset 0 0 40px 4px rgb(247 147 26 / 0.6), inset 0 0 clamp(90px, 16vw, 220px) 12px rgb(247 147 26 / 0.5); }
+.block-glow p { position: absolute; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1rem;
+  border: 1px solid #F7931A; background: #0B0907; color: #FFE8CC; font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.2; white-space: nowrap; box-shadow: 0 0 28px rgb(247 147 26 / 0.45); animation: block-words 12s ease-in-out both; }
+.block-glow i { font-style: normal; font-weight: 700; color: #F7931A; }
+@keyframes block-glow { 0%, 100% { opacity: 0; } 20% { opacity: 1; } 45% { opacity: 0.45; } 68% { opacity: 1; } }
+@keyframes block-words { 0%, 100% { opacity: 0; } 6%, 92% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .block-glow::before { animation: block-words 8s linear; } }

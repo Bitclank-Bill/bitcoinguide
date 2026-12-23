@@ -3,6 +3,7 @@ import { Mail, Instagram } from "lucide-react";
 import XLogo from "@/components/icons/XLogo";
 import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, MuseumIcon } from "@/components/icons/sections";
 import { Link } from "react-router-dom";
+import { LatestBlock } from "@/components/BlockGlow";
 import BeerTip from "@/components/BeerTip";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, DICE_LABEL, DICE_PATH } from "@/lib/labs";
 
@@ -76,6 +77,7 @@ export default function FooterSection() {
           <p className="font-mono text-[10px] tracking-widest uppercase text-lead/40">
             © {new Date().getFullYear()} Bitclank Bill. All rights reserved.
           </p>
+          <LatestBlock className="text-lead" />
           <div className="flex items-center gap-6">
             <p className="font-mono text-[10px] tracking-widest uppercase text-lead/40">
               SoV ≺ MoE

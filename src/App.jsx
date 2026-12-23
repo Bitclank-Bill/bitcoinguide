@@ -6,6 +6,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import ScrollToTop from './components/ScrollToTop';
+import BlockGlow from '@/components/BlockGlow';
 import { PageAccentSetter } from '@/lib/pageAccent';
 import Landing from '@/pages/Landing';
 import Home from '@/pages/Home';
@@ -76,6 +77,7 @@ function App() {
           <ScrollToTop />
           <PageAccentSetter />
           <AuthenticatedApp />
+          <BlockGlow />
         </Router>
         <Toaster />
       </QueryClientProvider>

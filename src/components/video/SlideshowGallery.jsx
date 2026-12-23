@@ -13,7 +13,7 @@ export default function SlideshowGallery() {
   const sections = ESSAYS.map((s) => ({
     ...s,
     icon: `/assets/images/cubes/${s.slug}.webp`,
-    reel: { video: `/media/videos/essays/${s.slug}.mp4`, image: `/assets/images/reels/${s.slug}.webp` },
+    reel: { video: `/media/videos/essays/${s.slug}.mp4?v=2`, image: `/assets/images/reels/${s.slug}.webp?v=2` },
   }));
   const section = sections[active];
   const reel = section.reel;

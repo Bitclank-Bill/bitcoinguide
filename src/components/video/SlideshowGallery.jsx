@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { VideoEssaysIcon } from "@/components/icons/sections";
-import EssaySlide from "@/components/video/EssaySlide";
+import EssaySlides from "@/components/video/EssaySlide";
 import ESSAYS from "@/content/essays.json";
 
 export default function SlideshowGallery() {
@@ -158,7 +158,7 @@ export default function SlideshowGallery() {
                 <span>~/essays/<b>{section.slug}</b></span>
                 <span aria-live="polite">{index + 1}/{total}</span>
               </div>
-              <EssaySlide essay={section} index={index} onWatch={() => setMode("reel")} />
+              <EssaySlides essay={section} index={index} onWatch={() => setMode("reel")} />
               <div className="es-foot">
                 <button onClick={() => go(-1)} disabled={index === 0} aria-label="Previous slide" className="disabled:opacity-30">
                   <ChevronLeft size={20} />

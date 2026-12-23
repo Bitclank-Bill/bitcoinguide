@@ -7,7 +7,9 @@
 .es-bar i:first-child { background: var(--acc); }
 .es-bar b { color: var(--g); font-weight: 500; }
 .es-bar > span:last-child { margin-left: auto; color: var(--g); }
-.es-body { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 1rem; min-height: 33rem; padding: 1.4rem 1.25rem 1.6rem; animation: es-in 0.28s ease-out; }
+.es-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
+.es-body { grid-area: 1 / 1; visibility: hidden; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 1rem; min-height: 33rem; padding: 1.4rem 1.25rem 1.6rem; }
+.es-body[data-show] { visibility: visible; animation: es-in 0.28s ease-out; }
 .es-words { margin: auto 0; }
 .es-cube { width: 5.5rem; height: auto; align-self: flex-end; }
 .es-body:is([data-type="cover"], [data-type="end"]) .es-cube { width: min(62%, 14rem); align-self: center; }
@@ -51,4 +53,4 @@
   .es-rows b { font-size: 1.1rem; } .es-rows span { font-size: 1.08rem; }
 }
 @keyframes es-in { from { opacity: 0; transform: translateY(6px); } }
-@media (prefers-reduced-motion: reduce) { .es-body { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .es-body[data-show] { animation: none; } }

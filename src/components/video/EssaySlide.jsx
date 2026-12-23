@@ -62,15 +62,22 @@ function Words({ essay, slide, chapter, onWatch }) {
   );
 }
 
-/** One slide, as text in the look of the videos: wide on a computer, tall on a phone. */
-export default function EssaySlide({ essay, index, onWatch }) {
-  const slide = essay.slides[index];
+/**
+ * An essay's slides, as text in the look of the videos: wide on a computer, tall on a phone. They all stay on the page, one
+ * on top of another, and only the current one shows. Swapping a single slide made Safari drop the box to nothing for a
+ * moment, so the page got shorter and jumped up at every press; stacked, the box also keeps one height.
+ */
+export default function EssaySlides({ essay, index, onWatch }) {
   return (
-    <div className="es-body" data-type={slide.type} key={`${essay.slug}-${index}`}>
-      <div className="es-words">
-        <Words essay={essay} slide={slide} chapter={index} onWatch={onWatch} />
-      </div>
-      <img className="es-cube" src={cube(slide.cube || essay.slug)} alt="" width="500" height="500" />
+    <div className="es-stage">
+      {essay.slides.map((slide, i) => (
+        <div className="es-body" data-type={slide.type} data-show={i === index ? "" : undefined} key={i}>
+          <div className="es-words">
+            <Words essay={essay} slide={slide} chapter={i} onWatch={onWatch} />
+          </div>
+          <img className="es-cube" src={cube(slide.cube || essay.slug)} alt="" width="500" height="500" />
+        </div>
+      ))}
     </div>
   );
 }

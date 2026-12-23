@@ -168,7 +168,7 @@ export const unchainedItems = [
 export const bullBitcoinItems = [
   {
     title: "The Cost of a False Alarm",
-    url: "https://x.com/BULLBITCOIN_/status/2135363437337207006",
+    url: "https://x.com/bullbitcoin_/status/2135363437337207006",
     externalOnly: true,
     externalLabel: "Read it on X",
     description: "Should you have to move your bitcoin to protect the value of ours? Bull Bitcoin argues against rushing Bitcoin's first big change to its cryptography — on fear and falling prices, who gets to decide about your keys, and what the company learned from testing quantum-resistant signatures in a real wallet. A 14-minute read.",

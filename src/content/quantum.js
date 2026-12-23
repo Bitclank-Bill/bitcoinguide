@@ -37,7 +37,7 @@ export const SOURCES = {
   morehouse: { group: "debate", label: "Morehouse, a middle position", by: "Matt Morehouse, Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/219" },
   nunchuk: { group: "debate", label: "Nunchuk's fee estimates", by: "A wallet maker's mock-up, Delving Bitcoin, 22 Dec 2026", url: "https://delvingbitcoin.org/t/hashstone-hashcover-p-521/3835/178" },
   ruffing: { group: "debate", label: "Tim Ruffing's case for moving quickly", by: "Delving Bitcoin, 12 Dec 2026", url: "https://delvingbitcoin.org/t/why-bitcoin-needs-to-move-off-secp256k1-quickly/3588" },
-  bull: { group: "debate", label: "Bull Bitcoin: The cost of a false alarm", by: "An exchange and wallet maker, on X, 22 Dec 2026. 14 min read", url: "https://x.com/BULLBITCOIN_/status/2135363437337207006" },
+  bull: { group: "debate", label: "Bull Bitcoin: The cost of a false alarm", by: "An exchange and wallet maker, on X, 22 Dec 2026. 14 min read", url: "https://x.com/bullbitcoin_/status/2135363437337207006" },
   theblock: { group: "debate", label: "The Block, 20 Dec", by: "Developers clash over Hashstone and Waystone", url: "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236" },
 
   // Hashstone in depth

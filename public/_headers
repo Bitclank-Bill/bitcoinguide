@@ -1,7 +1,25 @@
+# Sent with every page and file of the site (Cloudflare static assets); the API and the R2 media set their own (worker/src).
+# What the pages may load, and why:
+#   script-src   this site; the small script in index.html, by its fingerprint (worker/test/headers.test.mjs checks it); Cloudflare's visitor counter
+#   style-src    'unsafe-inline': the page libraries write styles into the page
+#   img-src      pictures from this site, and the few cards that show another site's
+#   connect-src  mempool.space (new blocks), Coinbase (the price), the visitor counter
+#   frame-src    our own PDFs. The checkout pop-ups (tryspeed.com) aren't on any page: add their address here before using them
+# Another site can't show ours inside its own page (frame-ancestors, X-Frame-Options).
 /*
-  Content-Security-Policy: media-src 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Z0gurz4oLwELfb8IvjT/L0mAp5+G8g0yHjNFJUo/++g=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; media-src 'self'; connect-src 'self' wss://mempool.space https://api.coinbase.com https://cloudflareinsights.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-# The museum plays its read-aloud clips from memory (blob:).
+# The museum has its own, stricter rules inside its page, and plays its read-aloud clips from memory (blob:).
 /genesis-museum/walk/*
   ! Content-Security-Policy
-  Content-Security-Policy: media-src 'self' blob:
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' wss://mempool.space; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# A PDF is shown by the browser's own viewer, which needs room to work: only who may frame it is limited.
+/guides/*
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'self'

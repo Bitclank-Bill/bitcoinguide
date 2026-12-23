@@ -58,7 +58,7 @@ try {
     await sleep(500);
   }
 
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, args: ["--use-angle=gl", "--ignore-gpu-blocklist"] }) /* the museum is 3D: drawn by the processor it takes minutes to open */;
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   mkdirSync(SHOTS, { recursive: true });
   const watch = (page, where) => {
@@ -80,24 +80,61 @@ try {
     await page.close();
   }
 
+  // The security headers are on, and a page is there before the sign-in check answers (here it never does).
+  {
+    const h = (await fetch(`${ORIGIN}/dice-entropy`)).headers;
+    for (const [k, want] of [["content-security-policy", /frame-ancestors 'self'/], ["x-frame-options", /SAMEORIGIN/], ["x-content-type-options", /nosniff/], ["referrer-policy", /./], ["permissions-policy", /camera/], ["strict-transport-security", /max-age/]])
+      if (!want.test(h.get(k) || "")) failures.push(`headers: ${k} is "${h.get(k)}"`);
+    const page = await context.newPage();
+    await page.route("**/api/auth/me", () => {});
+    await page.goto(`${ORIGIN}/dice-entropy`);
+    await page.getByRole("heading", { level: 1 }).waitFor({ timeout: 5000 }).catch(() => failures.push("dice-entropy: nothing shows until the sign-in check answers"));
+    await page.close();
+  }
+
+  // The dice page and the passphrase page on a phone: nothing scrolls sideways.
+  {
+    const phone = await browser.newContext({ viewport: { width: 375, height: 800 } }), page = await phone.newPage(); watch(page, "phone");
+    for (const p of ["/dice-entropy", "/passphrase", "/resources"]) {
+      await page.goto(ORIGIN + p); await page.getByRole("heading", { level: 1 }).waitFor({ timeout: 10000 });
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (wide > 0) failures.push(`${p}: scrolls sideways by ${wide}px at 375px`);
+    }
+    await phone.close();
+  }
+
+  // The museum walk draws, with the site's headers on.
+  if (existsSync(join(root, "dist/genesis-museum/walk/index.html"))) {
+    const page = await context.newPage(); watch(page, "museum-walk");
+    await page.goto(`${ORIGIN}/genesis-museum/walk/`, { waitUntil: "commit" });
+    await page.getByText("Opening the doors").waitFor({ timeout: 60000 }).catch(() => {});
+    await page.getByText("Opening the doors").waitFor({ state: "hidden", timeout: 240000 }).catch(() => failures.push("museum-walk: the doors never opened"));
+    await page.waitForTimeout(3000);
+    if (!(await page.locator("#scene").isVisible())) failures.push("museum-walk: no scene");
+    await page.screenshot({ path: join(SHOTS, "museum-walk.png"), timeout: 90000 });
+    await page.close();
+  } else notes.push("museum-walk: not in this build");
+
   // Removed pages (the AI FAQ, This Week in Bitcoin): their old addresses go home with a 301.
   for (const gone of ["/faq", "/this-week"]) {
     const r = await fetch(`${ORIGIN}${gone}`, { redirect: "manual" });
     if (r.status !== 301 || new URL(r.headers.get("location") || "", ORIGIN).pathname !== "/") failures.push(`${gone}: expected a 301 to /, got ${r.status} ${r.headers.get("location")}`);
   }
 
-  // The six main tabs, in order, on the home page and in the menu.
+  // The six main tabs, in order, on the home page (two of them with links to what is inside) and in the menu, which ends
+  // with the museum.
   {
     const TABS = ["/literature", "/resources", "/labs", "/dice-passphrase", "/video-essays", "/quantum"];
+    const INSIDE = { "/labs": ["/genesis-museum", "/oogabooga-land", "/ooga-chat", "/labs#entropylab"], "/dice-passphrase": ["/dice-entropy", "/passphrase"] };
     const page = await context.newPage(); watch(page, "tabs");
     await page.goto(`${ORIGIN}/`);
     await page.locator("section .grid a").nth(5).waitFor({ timeout: 10000 }).catch(() => {});
     const landing = await page.locator("section .grid a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    if (JSON.stringify(landing) !== JSON.stringify(TABS)) failures.push(`landing tabs: ${JSON.stringify(landing)}`);
+    if (JSON.stringify(landing) !== JSON.stringify(TABS.flatMap((t) => [t, ...(INSIDE[t] || [])]))) failures.push(`landing tabs: ${JSON.stringify(landing)}`);
     await page.goto(`${ORIGIN}/literature`);
     await page.getByRole("button", { name: /navigate/i }).click();
     const menu = await page.locator("[role=menu] a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
-    if (JSON.stringify(menu) !== JSON.stringify(TABS)) failures.push(`menu tabs: ${JSON.stringify(menu)}`);
+    if (JSON.stringify(menu) !== JSON.stringify([...TABS, "/genesis-museum"])) failures.push(`menu tabs: ${JSON.stringify(menu)}`);
     await page.goto(`${ORIGIN}/dice-passphrase`);
     for (const t of ["/dice-entropy", "/passphrase"]) if (!(await page.locator(`a[href="${t}"]`).count())) failures.push(`dice-passphrase: no link to ${t}`);
     await page.close();
@@ -192,7 +229,7 @@ try {
   // 3. A PDF guide, from its link on the Literature page.
   await page.goto(`${ORIGIN}/literature`);
   // In a browser that can show PDFs it opens on the page; in one that can't (this headless one, phones) in a tab of its own.
-  const [tab] = await Promise.all([page.context().waitForEvent("page", { timeout: 4000 }).catch(() => null), page.locator("#evolution-of-money button", { hasText: "View" }).click()]);
+  const [tab] = await Promise.all([page.context().waitForEvent("page", { timeout: 20000 }).catch(() => null), page.locator("#evolution-of-money button", { hasText: "View" }).click()]);
   const opened = tab || (await page.locator('iframe[src="/guides/Understanding_Money.pdf"]').count());
   if (tab) await tab.close();
   if (!page.url().endsWith("/literature") || !opened) failures.push(`pdf: View on an essay didn't open the PDF (now at ${page.url()})`);

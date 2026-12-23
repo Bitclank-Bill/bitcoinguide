@@ -70,7 +70,10 @@ export default {
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/media/obl-ooga-life")) return await serveAssetWithRange(env, request);
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/media/")) return await serveR2(env, request, `media/${decodeURIComponent(url.pathname.slice(7))}`);
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/files/")) return await serveR2(env, request, `uploads/${decodeURIComponent(url.pathname.slice(7))}`);
-      return env.ASSETS.fetch(request);
+      const res = await env.ASSETS.fetch(request);
+      // A built file that a new version has replaced: the site's page would come back in its place (the SPA fallback), and a browser can't run that. Say it's gone, so the page can reload itself (index.html).
+      if (url.pathname.startsWith("/assets/") && (res.headers.get("content-type") || "").startsWith("text/html")) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+      return res;
     } catch (e) {
       if (e instanceof Problem) return refusal(e.code, e.status, e.message);
       console.error(JSON.stringify({ app: "bg", error: "unhandled", path: url.pathname, message: String(e?.message || e).slice(0, 200) }));

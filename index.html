@@ -6,6 +6,27 @@
     <link rel="apple-touch-icon" href="/assets/images/09f1d867a_Untitleddesign3.png?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      // While a new version goes live, a page can ask for a script or stylesheet that was just replaced, and would stay blank. Reload for the new version: a few tries, each a little later, then leave it be.
+      (function () {
+        var going = false;
+        function again() {
+          if (going) return;
+          try {
+            var now = Date.now(), t = JSON.parse(sessionStorage.getItem("bg-reload") || "[]").filter(function (x) { return now - x < 120000; });
+            if (t.length >= 5) return;
+            going = true;
+            t.push(now); sessionStorage.setItem("bg-reload", JSON.stringify(t));
+            setTimeout(function () { location.reload(); }, 400 + 1500 * (t.length - 1));
+          } catch (e) { going = false; }
+        }
+        addEventListener("error", function (e) {
+          var el = e.target, at = el && (el.tagName === "SCRIPT" ? el.src : el.tagName === "LINK" && /stylesheet|modulepreload/.test(el.rel) ? el.href : "");
+          if (at && at.indexOf(location.origin + "/assets/") === 0) again();
+        }, true);
+        addEventListener("vite:preloadError", again);
+      })();
+    </script>
     <title>Bitcoin Guide</title>
     <meta name="description" content="Learn Bitcoin from the ground up. Free essays, short videos and tools, and where to buy, store and use it. Plus what quantum computers really mean for your coins.">
     <meta property="og:title" content="Bitcoin Guide: learn Bitcoin, hold your own keys" />

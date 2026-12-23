@@ -3,7 +3,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
-import { AuthProvider, useAuth } from '@/lib/AuthContext';
+import { AuthProvider } from '@/lib/AuthContext';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import ScrollToTop from './components/ScrollToTop';
 import BlockGlow from '@/components/BlockGlow';
@@ -28,19 +28,9 @@ import DicePassphrase from '@/pages/DicePassphrase';
 import Quantum from '@/pages/Quantum';
 // Add page imports here
 
-const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
-
-  // Show loading spinner while checking app public settings or auth
-  if (isLoadingPublicSettings || isLoadingAuth) {
-    return (
-      <div className="fixed inset-0 flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-      </div>
-    );
-  }
-
-  // Render the main app
+// Every page is public, so nothing waits for the sign-in check (AuthContext): on a slow line the page is there at once.
+// A page that needs to know who is signed in asks useAuth() itself, or sits inside ProtectedRoute, which waits.
+const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
@@ -76,7 +66,7 @@ function App() {
         <Router>
           <ScrollToTop />
           <PageAccentSetter />
-          <AuthenticatedApp />
+          <AppRoutes />
           <BlockGlow />
         </Router>
         <Toaster />

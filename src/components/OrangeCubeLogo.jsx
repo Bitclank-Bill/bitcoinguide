@@ -2,7 +2,7 @@ import React from "react";
 import { Image } from "@/components/ui/image";
 
 const LOGO_SRC =
-  "/assets/images/09f1d867a_Untitleddesign3.png";
+  "/assets/images/icon-192.png";
 
 // Radial mask feathers the outer edge of the circular image to transparent,
 // hiding the dark anti-aliased fringe so the logo reads clean on both light

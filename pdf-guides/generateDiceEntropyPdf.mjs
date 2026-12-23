@@ -189,7 +189,7 @@ export default async function generate(req) {
     bullets(NOTES);
     y += 8;
 
-    warningBox(COLDCARD.title.toUpperCase(), [...COLDCARD.text, ...COLDCARD.links.map((l) => `${l.label}: ${l.href.replace('https://', '')}`), COLDCARD.read].join('\n\n'), copperBox);
+    warningBox(COLDCARD.title.toUpperCase(), [...COLDCARD.text, [...COLDCARD.links.map((l) => `${l.label}: ${l.href.replace('https://', '')}`), COLDCARD.read].join('\n')].join('\n\n'), copperBox);
 
     // --- PART 2: WHAT TO DO NEXT ---
     heading('Part 2: After Generating the Seed');

@@ -9,6 +9,7 @@
 //   SeedSigner: Base 10, never Dice [1-6]; 99 rolls = 24 words, 50 = 12; the BIP84 tab
 //     https://github.com/SeedSigner/seedsigner/blob/dev/docs/dice_verification.md
 //   COLDCARD: rolls hashed as typed; 50 and 99 rolls; the 123456 example  https://coldcard.com/docs/verifying-dice-roll-math/
+//   EntropyLab: its "Base 10 [1-6]" method, "matching the method used by COLDCARD and SeedSigner"  https://entropylab.online/
 
 export const WARNING = {
   title: "Critical Warning — Read Before Using",
@@ -35,7 +36,7 @@ export const STEPS = [
 ];
 
 export const WHY_BASE_10 =
-  "**Why Base 10?** It hashes the digits exactly as you rolled them, the same way SeedSigner and COLDCARD's Dice Rolls Only seed do. The same rolls then give the same seed on each. Dice [1-6] turns every 6 into a 0 first, so it gives a different seed. EntropyLab can match too: choose its COLDCARD or SeedSigner method.";
+  "**Why Base 10?** It hashes the digits exactly as you rolled them, the same way SeedSigner and COLDCARD's Dice Rolls Only seed do. The same rolls then give the same seed on each. Dice [1-6] turns every 6 into a 0 first, so it gives a different seed. EntropyLab can match too: choose its Base 10 [1-6] method.";
 
 // Rolls 123456 and their 24 words are COLDCARD's own published example. worker/test/seed-guides.test.mjs works them out again.
 export const EXAMPLE = {

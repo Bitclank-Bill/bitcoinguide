@@ -94,7 +94,7 @@ export default function DiceEntropy() {
                 <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-red-600 dark:text-red-400 mb-1.5">
                   {WARNING.title}
                 </p>
-                <p className="font-body text-sm text-ink leading-relaxed">
+                <p className="font-body text-sm text-ink leading-relaxed [&_strong]:underline">
                   <Rich>{WARNING.text}</Rich>
                 </p>
               </div>

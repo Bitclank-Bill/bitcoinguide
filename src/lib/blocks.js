@@ -25,31 +25,47 @@ export const nextState = (state, message) => {
   return { latest: block, found: fresh ? state.found + 1 : state.found };
 };
 
-let state = { latest: null, found: 0 }, socket = null, timer = 0, wait = 5000;
+// A connection can die without the browser saying so (a change of Wi-Fi, a sleeping laptop), and blocks are minutes apart, so
+// silence alone proves nothing. After QUIET without a message we ask mempool.space for a "pong", as its own site does
+// (action "ping" in its websocket.service.ts). No answer within ANSWER means the connection is dead: drop it, make a new one.
+export const QUIET = 30000, ANSWER = 10000;
+
+let state = { latest: null, found: 0 }, socket = null, timer = 0, watch = 0, wait = 5000;
 const listeners = new Set();
 const set = (next) => { if (next !== state) { state = next; listeners.forEach((f) => f()); } };
 
-const close = () => { clearTimeout(timer); const s = socket; socket = null; if (s) s.close(); };
+const close = () => { clearTimeout(timer); clearTimeout(watch); const s = socket; socket = null; if (s) s.close(); };
 const open = () => {
   clearTimeout(timer);
   if (socket || document.hidden || !listeners.size) return;
   let s;
   try { s = socket = new WebSocket(FEED); } catch { return; }
-  s.onopen = () => s.send(JSON.stringify({ action: "want", data: ["blocks"] }));
+  const lost = () => { if (s !== socket) return; close(); timer = setTimeout(open, wait); wait = Math.min(wait * 2, 300000); };
+  const heard = () => {
+    clearTimeout(watch);
+    watch = setTimeout(() => { watch = setTimeout(lost, ANSWER); try { s.send(JSON.stringify({ action: "ping" })); } catch { lost(); } }, QUIET);
+  };
+  heard(); // also catches one that never opens
+  s.onopen = () => { s.send(JSON.stringify({ action: "want", data: ["blocks"] })); };
   s.onmessage = (e) => {
     if (s !== socket) return;
     wait = 5000;
+    heard();
     try { set(nextState(state, JSON.parse(e.data))); } catch { /* not a message for us */ }
   };
-  s.onclose = () => { if (s !== socket) return; socket = null; timer = setTimeout(open, wait); wait = Math.min(wait * 2, 300000); };
+  s.onclose = lost;
 };
 const onVisible = () => (document.hidden ? close() : open());
+// Back on a network: whatever connection there was belongs to the old one.
+const onOnline = () => { wait = 5000; close(); open(); };
 
-const subscribe = (f) => {
-  if (!listeners.size) document.addEventListener("visibilitychange", onVisible);
+/** Calls `f` on every change, and keeps the one connection open while anyone listens. Returns the way to stop. */
+export const subscribe = (f) => {
+  if (!listeners.size) { document.addEventListener("visibilitychange", onVisible); window.addEventListener("online", onOnline); }
   listeners.add(f);
   open();
-  return () => { listeners.delete(f); if (!listeners.size) { document.removeEventListener("visibilitychange", onVisible); close(); } };
+  return () => { listeners.delete(f); if (!listeners.size) { document.removeEventListener("visibilitychange", onVisible); window.removeEventListener("online", onOnline); close(); } };
 };
 
-export const useBlocks = () => useSyncExternalStore(subscribe, () => state);
+export const blocksNow = () => state;
+export const useBlocks = () => useSyncExternalStore(subscribe, blocksNow);

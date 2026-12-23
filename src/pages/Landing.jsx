@@ -8,10 +8,11 @@ import { Image } from "@/components/ui/image";
 import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR, DiceAndKey } from "@/components/icons/sections";
 import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
 import LabsProjects from "@/components/LabsProjects";
+import DiceLinks from "@/components/DiceLinks";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
 
 
-// The six main tabs, in Billy's order. OogaBooga Labs shows its four projects as links of their own.
+// The six main tabs, in this order. OogaBooga Labs and Dice / Passphrase show their parts as links of their own.
 const choices = [
   {
     to: "/literature",
@@ -34,7 +35,7 @@ const choices = [
     label: LABS_LABEL,
     tagline: LABS_TAGLINE,
     icon: LabsIcon,
-    projects: true,
+    links: LabsProjects,
     color: LABS_COLOR,
     wide: true,
   },
@@ -44,6 +45,7 @@ const choices = [
     tagline: DICE_TAGLINE,
     icon: DicePassphraseIcon,
     pair: true,
+    links: DiceLinks,
     color: DICE_COLOR,
   },
   {
@@ -127,7 +129,7 @@ export default function Landing() {
                     {c.label}
                     {isExternal && <ExternalLink size={13} className="text-lead" />}
                   </h3>
-                  {!c.projects && <p className="x-tile-tag font-body text-sm text-lead">{c.tagline}</p>}
+                  {!c.links && <p className="x-tile-tag font-body text-sm text-lead">{c.tagline}</p>}
                 </>
               );
               return (
@@ -180,12 +182,12 @@ export default function Landing() {
                         )}
                       </AnimatePresence>
                     </div>
-                  ) : c.projects ? (
-                    // The tile opens the Labs page; the four icons on top of it are links of their own, so the tile's link is a layer behind them.
+                  ) : c.links ? (
+                    // The tile opens the section's page; the links on top of it go straight to its parts, so the tile's link is a layer behind them.
                     <div className={cardClassName}>
                       <Link to={c.to} aria-label={c.label} className="absolute inset-0" />
                       <div className="pointer-events-none">{inner}</div>
-                      <LabsProjects className="relative mt-2" />
+                      {React.createElement(c.links, { className: "relative mt-2" })}
                     </div>
                   ) : isExternal ? (
                     <a href={c.href} target="_blank" rel="noopener noreferrer" className={cardClassName}>

@@ -5,12 +5,13 @@ import { Sun, Moon, ExternalLink } from "lucide-react";
 import OrangeCubeLogo from "@/components/OrangeCubeLogo";
 import { useTheme } from "@/components/ThemeProvider";
 import { Image } from "@/components/ui/image";
-import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR, MuseumIcon, MUSEUM_COLOR, DiceAndKey } from "@/components/icons/sections";
-import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR, MUSEUM_PATH } from "@/lib/labs";
+import { LiteratureIcon, ResourcesIcon, LabsIcon, DicePassphraseIcon, VideoEssaysIcon, QuantumIcon, QUANTUM_COLOR, DiceAndKey } from "@/components/icons/sections";
+import { LABS_LABEL, LABS_PATH, LABS_TAGLINE, LABS_COLOR, DICE_LABEL, DICE_PATH, DICE_TAGLINE, DICE_COLOR } from "@/lib/labs";
+import LabsProjects from "@/components/LabsProjects";
 import { ENTROPYLAB_DESCRIPTION, ENTROPYLAB_BETA_NOTE } from "@/components/EntropyLabLink";
 
 
-// The six main tabs, in Billy's order, and the Genesis Museum across the full width below.
+// The six main tabs, in Billy's order. OogaBooga Labs shows its four projects as links of their own.
 const choices = [
   {
     to: "/literature",
@@ -33,6 +34,7 @@ const choices = [
     label: LABS_LABEL,
     tagline: LABS_TAGLINE,
     icon: LabsIcon,
+    projects: true,
     color: LABS_COLOR,
     wide: true,
   },
@@ -57,14 +59,6 @@ const choices = [
     tagline: "The threat, the upgrades & what's decided",
     icon: QuantumIcon,
     color: QUANTUM_COLOR,
-  },
-  {
-    to: MUSEUM_PATH,
-    label: "Genesis Museum",
-    tagline: "Walk through the technologies that led to Bitcoin, 1974 to 2009",
-    icon: MuseumIcon,
-    color: MUSEUM_COLOR,
-    full: true,
   },
 ];
 
@@ -133,7 +127,7 @@ export default function Landing() {
                     {c.label}
                     {isExternal && <ExternalLink size={13} className="text-lead" />}
                   </h3>
-                  <p className="x-tile-tag font-body text-sm text-lead">{c.tagline}</p>
+                  {!c.projects && <p className="x-tile-tag font-body text-sm text-lead">{c.tagline}</p>}
                 </>
               );
               return (
@@ -142,7 +136,7 @@ export default function Landing() {
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 + i * 0.08 }}
-                  className={c.full ? "x-tile-full" : c.wide ? "sm:col-span-2 lg:col-span-2" : ""}
+                  className={c.wide ? "sm:col-span-2 lg:col-span-2" : ""}
                 >
                   {isExpandable ? (
                     <div className={cardClassName}>
@@ -185,6 +179,13 @@ export default function Landing() {
                           </motion.div>
                         )}
                       </AnimatePresence>
+                    </div>
+                  ) : c.projects ? (
+                    // The tile opens the Labs page; the four icons on top of it are links of their own, so the tile's link is a layer behind them.
+                    <div className={cardClassName}>
+                      <Link to={c.to} aria-label={c.label} className="absolute inset-0" />
+                      <div className="pointer-events-none">{inner}</div>
+                      <LabsProjects className="relative mt-2" />
                     </div>
                   ) : isExternal ? (
                     <a href={c.href} target="_blank" rel="noopener noreferrer" className={cardClassName}>

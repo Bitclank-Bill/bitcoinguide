@@ -1,7 +1,7 @@
 // The tab that holds EntropyLab, Ooga Booga Land, the Genesis Museum and Ooga Chat. Its name is still being settled: change it here only.
 export const LABS_LABEL = "OogaBooga Labs";
 export const LABS_PATH = "/labs";
-export const LABS_TAGLINE = "EntropyLab, Ooga Booga Land and Ooga Chat";
+export const LABS_TAGLINE = "Museum, island, voice chat and entropy tools";
 export const LABS_COLOR = "#65A30D";
 
 export const OOGA_CHAT = "https://ooga.chat";
